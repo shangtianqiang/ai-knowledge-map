@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>没有找到这个页面 | AI 大模型知识地图</title>
+<script>
+/* 课程页原来在最外层，2026 年 12 月移到 lessons/。旧网址自动转过去，保留 ? 和 # 后面的部分 */
+(function(){
+  var p; try { p = decodeURIComponent(location.pathname); } catch(e){ return; }
+  var m = /^(.*\/)(什么是[^\/]+?)(\.html)?$/.exec(p);
+  if (m && !/\/lessons\/$/.test(m[1])) location.replace(encodeURI(m[1] + 'lessons/' + m[2] + '.html') + location.search + location.hash);
+})();
+</script>
+<style>
+/*@CSS*/
+  main{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  main h1{font-size:clamp(34px,6vw,64px);margin-bottom:18px}
+  main p{margin-bottom:30px}
+</style>
+</head>
+<body>
+<main class="container">
+  <h1>没有找到这个页面</h1>
+  <p>网址可能写错了，或者页面已经移走。可以从首页重新找。</p>
+  <a class="btn btn-primary" id="home" href="/">回到首页 →</a>
+</main>
+<script>
+/* 404 页可能出现在任意一层网址下，所以按网站所在位置算首页地址 */
+document.getElementById('home').href = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
+</script>
+</body>
+</html>

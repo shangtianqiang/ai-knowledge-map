@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FBFAF7">
+<title>知识卡片 | AI 大模型知识地图</title>
+<meta name="description" content="@@NC@@ 张 AI 知识卡片，每张讲清一个概念：通俗解释、真实案例，以及它和其他知识的关系。支持全文搜索。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317151F'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' fill='%23FFD166' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<!-- 本文件由 tools/build.py 生成，请改 tools/templates/ 或 data/，不要直接改这里 -->
+<style>
+/*@CSS*/
+  /* ---------- 进度 / 地图 ---------- */
+  .hero{padding:60px 0 76px}
+  .hero-grid{grid-template-columns:1fr 1fr;align-items:start}
+  @media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .search{position:relative;margin-bottom:22px;max-width:34em}
+  .search input{
+    width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--line-strong);
+    background:var(--paper);color:var(--ink);border-radius:0;
+  }
+  .search input::placeholder{color:rgba(23,21,31,.6)}
+  .hits{
+    position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--paper);border:1.5px solid var(--line-strong);border-top:0;
+    list-style:none;max-height:min(420px,60vh);overflow:auto;box-shadow:var(--shadow-card);
+  }
+  .hits a,.hits p{display:block;padding:11px 16px;text-decoration:none;font-size:14px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line)}
+  .hits li:first-child a,.hits li:first-child p{border-top:0}
+  .hits b{color:var(--ink);font-size:15px;margin-right:8px}
+  .hits small{font-size:12px;color:var(--muted)}
+  .hits a:hover,.hits a.act{background:var(--yellow);color:var(--ink)}
+  .hits a:hover small,.hits a.act small{color:var(--ink)}
+
+  .map-body{padding:16px 18px 14px}
+  .map-row{display:grid;grid-template-columns:172px minmax(0,1fr);gap:12px;align-items:start;padding:6px 0}
+  .map-name{color:rgba(251,250,247,.82);text-decoration:none;font-size:13px;line-height:20px}
+  .map-name b{font-family:var(--mono);color:var(--yellow);margin-right:9px;font-weight:700}
+  .map-name:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .cells{display:flex;flex-wrap:wrap;gap:4px}
+  .cell{width:16px;height:20px;border-radius:3px;background:rgba(251,250,247,.17);transition:background .15s}
+  .cell-l{width:30px;background:rgba(251,250,247,.17);box-shadow:inset 0 0 0 1.5px rgba(251,250,247,.62)}
+  .cell:hover,.cell:focus-visible{background:var(--cream)}
+  .cell.on{background:var(--yellow);box-shadow:none}
+  .cell.on:hover{background:#ffe3a1}
+  .map-foot{border-top:1px solid var(--cream-line);padding:12px 18px 14px;font-size:13px;color:rgba(251,250,247,.78);line-height:1.6;min-height:66px}
+  .map-foot b{color:var(--yellow);font-weight:700}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:rgba(251,250,247,.78);padding:0 18px 16px}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend .cell{height:14px;width:12px}.legend .cell-l{width:22px}
+  @media (max-width:520px){.map-row{grid-template-columns:1fr;gap:4px;padding:8px 0}.cell{width:21px;height:24px}.cell-l{width:38px}}
+
+  /* ---------- 起步路线 ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .tabs button{font:inherit;font-size:15px;font-weight:700;padding:10px 20px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .tabs button:hover{background:rgba(23,21,31,.08)}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+  .roles [role=tabpanel]>p{margin-bottom:16px;font-size:16px}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+  .steps li{counter-increment:s}
+  .steps a{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:var(--paper);padding:15px 16px;text-decoration:none;border-radius:8px;height:100%}
+  .steps a:hover{box-shadow:0 0 0 2px var(--ink)}
+  .steps i{grid-row:span 2;font-style:normal;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono)}
+  .steps i::before{content:counter(s)}
+  .steps a.on i{background:var(--ink);color:var(--yellow)}
+  .steps a.on i::before{content:"✓"}
+  .steps span{font-weight:700;font-size:15px;line-height:1.4}
+  .steps em{font-style:normal;font-size:12px;color:var(--muted)}
+
+  /* ---------- 十站 ---------- */
+  .stage{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;margin-bottom:14px}
+  .stage summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 168px 26px;gap:18px;align-items:center;padding:20px 24px}
+  .stage summary::-webkit-details-marker{display:none}
+  .st-no{font:700 22px var(--mono);color:var(--sc)}
+  .st-t strong{display:block;font-size:19px;line-height:1.4}
+  .st-t em{font-style:normal;font-size:14px;color:var(--muted);line-height:1.6;display:block}
+  .st-c{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .bar{display:block;height:6px;background:rgba(23,21,31,.12);border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--sc,var(--ink));transition:width .3s}
+  .stage .plus{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;transition:transform .2s}
+  .stage[open] .plus{background:var(--ink);color:var(--yellow);transform:rotate(45deg)}
+  .st-body{padding:6px 24px 28px;border-top:1px solid var(--line)}
+  .st-can{margin:20px 0 4px}
+  .st-can h4,.st-h{font-size:15px;font-weight:800}
+  .st-can ul{padding-left:1.2em;margin:8px 0;font-size:15px}
+  .st-can p{font-size:13.5px;color:var(--muted)}
+  .st-h{margin:28px 0 14px;display:flex;gap:10px;align-items:baseline}
+  .st-h span{font-size:13px;font-weight:500;color:var(--muted)}
+  .stage .path-card{box-shadow:none}
+  .stage .path-card:hover{transform:none;box-shadow:0 0 0 2px var(--pc)}
+  .path-card.on .p-act::before{content:"✓ "}
+  .k-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  .k-list a{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px;line-height:1.65;color:var(--muted);height:100%}
+  .k-list i{width:16px;height:16px;border:1.5px solid rgba(23,21,31,.5);border-radius:4px;margin-top:4px;font:700 11px/13px var(--mono);text-align:center}
+  .k-list a.on i{background:var(--sc,var(--ink));border-color:var(--sc,var(--ink));color:#fff}
+  .k-list a.on i::before{content:"✓"}
+  .k-list b{display:block;color:var(--ink);font-size:15px}
+  .k-list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .st-quiz{margin-top:26px}
+  @media (max-width:760px){
+    .k-list{grid-template-columns:1fr}
+    .stage summary{grid-template-columns:34px minmax(0,1fr) 26px;gap:12px;padding:18px 16px}
+    .st-p{grid-column:2;grid-row:2}.stage .plus{grid-column:3;grid-row:1}
+    .st-body{padding:4px 16px 24px}
+  }
+  .linkbtn{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:inherit}
+
+  .lib-head{padding:56px 0 30px}
+  .lib-head h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+  .lib-head p{max-width:40em;color:var(--muted);margin-bottom:24px}
+  .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+  .tools .search{margin:0;flex:1 1 300px}
+  .seg{display:flex;border:1.5px solid var(--line-strong)}
+  .seg button{font:inherit;font-size:14px;padding:12px 16px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+  #count{font-size:14px;color:var(--muted);margin-top:14px;min-height:1.7em}
+  .grp{padding:0 0 44px}
+  .grp h2{font-size:24px;display:flex;gap:12px;align-items:baseline;margin-bottom:4px}
+  .grp h2 b{font:700 20px var(--mono);color:var(--sc)}
+  .grp>p{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+  .grp h3{font-size:15px;margin:20px 0 8px}
+  mark{background:var(--yellow);color:var(--ink)}
+  .reader{display:grid;grid-template-columns:248px minmax(0,720px);gap:64px;padding:44px 0 90px;align-items:start}
+  .side{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;font-size:14px}
+  .side>a{display:block;font-weight:700;margin-bottom:16px}
+  .side h2{font-size:15px;margin-bottom:8px}
+  .side ul{list-style:none}
+  .side li a{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:6px 8px 6px 4px;text-decoration:none;color:var(--muted);line-height:1.5}
+  .side li a:hover{color:var(--ink);background:rgba(23,21,31,.06)}
+  .side li a[aria-current]{color:var(--ink);font-weight:700;background:var(--yellow)}
+  .side li a::before{content:"";width:8px;height:8px;border:1.5px solid currentColor;border-radius:2px;margin:6px 0 0 3px}
+  .side li a.on::before{background:currentColor}
+  article h1{font-size:clamp(32px,4.6vw,46px);margin:10px 0 6px}
+  .meta{font-size:14px;color:var(--muted)}.meta a{color:var(--ink)}
+  .en{font-size:16px;color:var(--muted)}
+  .key{background:var(--ink);color:var(--cream);padding:22px 26px;margin:26px 0 8px;font-size:18px;line-height:1.75;font-weight:600}
+  .prose{font-size:17px;line-height:1.9}
+  .prose>h2{font-size:27px;margin:48px 0 16px}
+  .prose h3{font-size:20px;margin:34px 0 12px}
+  .prose h4{font-size:17px;margin:26px 0 8px}
+  .prose p{margin:0 0 16px}
+  .prose ul,.prose ol{padding-left:1.45em;margin:0 0 18px}
+  .prose li{margin-bottom:9px}.prose li>ul,.prose li>ol,.prose li>p{margin:8px 0 0}
+  .prose blockquote{background:rgba(255,209,102,.28);padding:16px 22px;margin:20px 0}
+  .prose blockquote>:last-child{margin-bottom:0}
+  .prose code{font-family:var(--mono);font-size:.88em;background:rgba(23,21,31,.07);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+  .prose a{font-weight:600;text-decoration-color:var(--sc);text-decoration-thickness:2px;text-underline-offset:4px}
+  .prose a:hover{background:var(--yellow)}
+  .rel{display:flex;flex-wrap:wrap;gap:10px;list-style:none!important;padding:0!important}
+  .rel a{display:block;border:1.5px solid var(--line-strong);padding:7px 14px;font-size:15px;text-decoration:none}
+  .end{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px;padding-top:28px;border-top:1.5px solid var(--ink)}
+  .note{font-size:13.5px;color:var(--muted);margin-top:22px;line-height:1.75}
+  .side details summary{cursor:pointer;font-weight:700}
+  @media (max-width:900px){.reader{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:24px}.side{position:static;max-height:none}.side ul{display:none}.side h2{display:none}.side>a{margin:0}}
+/*@ICONCSS*/
+  /* 左边选站，右边看卡片 */
+  .lib-nav{display:none}
+  .grp h2{align-items:center;gap:14px}
+  .grp h2 .st-ic{width:42px;height:42px;font-size:22px}
+  .grp>p{margin-top:8px}
+  .grp{scroll-margin-top:84px}
+  .side li a{grid-template-columns:18px minmax(0,1fr);gap:9px;padding:6px 8px}
+  .side li a::before{content:none}
+  .side .ic{font-size:17px;margin-top:2px}
+  .side li a.on .ic{color:var(--sc)}.side li a.on span::after{content:" ✓";color:var(--sc)}
+  .side li a[aria-current] .ic,.side li a[aria-current] span::after{color:inherit}
+  .rel a{display:inline-flex;align-items:center;gap:8px}.rel .ic{font-size:17px;color:var(--sc)}
+  @media (min-width:1100px){
+    .lib:has(.grp){display:grid;grid-template-columns:clamp(216px,15vw,300px) minmax(0,1fr);gap:clamp(40px,4vw,88px);align-items:start}
+    .lib-nav{display:block;position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;border-bottom:1px solid var(--line)}
+    .lib:not(:has(.grp)) .lib-nav{display:none}
+    .lib-nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:15.5px;font-weight:700;line-height:1.5;padding:12px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+    .lib-nav button:hover{background:rgba(23,21,31,.06)}
+    .lib-nav .ic{font-size:19px;color:var(--sc)}
+    .lib-nav span{margin-left:auto;font:700 13px var(--mono);color:var(--muted)}
+    .lib-nav button[aria-current]{background:var(--ink);color:var(--cream)}
+    .lib-nav button[aria-current] .ic{color:inherit}.lib-nav button[aria-current] span{color:var(--yellow)}
+  }
+/*@WIDE*/
+</style>
+</head>
+<body id="top">
+<!--SPRITE-->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">&gt;_</span>AI 大模型知识地图</a>
+    <ul class="nav-links">
+      <li class="hide-sm"><a href="index.html#path">学习路线</a></li>
+      <li><a href="知识卡片.html">知识卡片</a></li>
+      <li><a href="自测.html">自测</a></li>
+      <li class="hide-sm"><a href="index.html#glossary">术语速查</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container" id="main"><noscript><p style="padding:60px 0">知识卡片需要开启 JavaScript 才能阅读。</p></noscript></main>
+<script>
+/*@CORE*/
+var ST = /*@STAGES*/;
+var LS = /*@LESSONS*/;
+var C = /*@CARDS*/;
+var IC = /*@ICONS*/;
+var main = document.getElementById('main'), TITLE = document.title, filter = 'all', query = '';
+function h(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function ic(n){ return '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+function plain(c){ return c._p || (c._p = [c.x, c.c, c.l].join(' ').replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ')); }
+function hl(t, w){
+  if (!w) return h(t);
+  var o = '', i = 0, l = t.toLowerCase(), k;
+  while ((k = l.indexOf(w, i)) >= 0){ o += h(t.slice(i, k)) + '<mark>' + h(t.slice(k, k + w.length)) + '</mark>'; i = k + w.length; }
+  return o + h(t.slice(i));
+}
+function lib(){
+  document.title = TITLE;
+  main.innerHTML = '<header class="lib-head"><h1>知识卡片</h1><p>@@NC@@ 张卡片，每张讲清一个概念：通俗解释、真实案例，以及它和其他知识的关系。</p>'
+    + '<div class="tools"><div class="search"><input id="q" type="search" aria-label="搜索卡片全文" placeholder="搜索卡片标题和正文" autocomplete="off">' + ic('search') + '</div>'
+    + '<div class="seg" role="group" aria-label="按进度筛选"><button data-f="all">全部</button><button data-f="todo">未学</button><button data-f="done">已学</button></div></div><p id="count" role="status"></p></header><div class="lib"><nav class="lib-nav" id="nav" aria-label="按站点跳转"></nav><div id="list"></div></div>';
+  var q = document.getElementById('q'), t; q.value = query;
+  q.oninput = function(){ clearTimeout(t); t = setTimeout(function(){ query = q.value.trim(); history.replaceState(null, '', query ? '#q=' + encodeURIComponent(query) : location.pathname + location.search); list(); }, 120); };
+  main.querySelectorAll('.seg button').forEach(function(b){ b.onclick = function(){ filter = b.dataset.f; list(); }; });
+  document.getElementById('nav').onclick = function(e){ var b = e.target.closest('button'); if (b) document.getElementById('g' + b.dataset.i).scrollIntoView(); };
+  list();
+}
+function spy(){
+  var g = main.querySelectorAll('.grp'), k = 0;
+  if (!g.length) return;
+  g.forEach(function(x, i){ if (x.getBoundingClientRect().top <= 150) k = i; });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && window.scrollY > 0) k = g.length - 1;
+  main.querySelectorAll('.lib-nav button').forEach(function(b, i){ if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+}
+window.addEventListener('scroll', spy, { passive:true });
+function list(){
+  var w = query.toLowerCase(), n = 0, o = '', nav = '';
+  main.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.f === filter); });
+  ST.forEach(function(s, i){
+    var body = '', n0 = n;
+    s.g.forEach(function(g){
+      var li = '';
+      g[1].forEach(function(d){
+        var c = C[d], on = AKM.done('d' + d), sub = c.s;
+        if (filter === 'todo' && on || filter === 'done' && !on) return;
+        if (w && (c.n + ' ' + c.en + ' ' + c.s).toLowerCase().indexOf(w) < 0){
+          var p = plain(c), k = p.toLowerCase().indexOf(w); if (k < 0) return;
+          sub = (k > 24 ? '…' : '') + p.slice(Math.max(0, k - 24), k + w.length + 56) + '…';
+        }
+        n++; li += '<li><a href="#d' + d + '" class="' + (on ? 'on' : '') + '"><i>' + ic(IC.c[d]) + '</i><span><b>' + hl(c.n, w) + '</b>' + hl(sub, w) + '</span></a></li>';
+      });
+      if (li) body += (g[0] ? '<h3>' + h(g[0]) + '</h3>' : '') + '<ul class="k-list">' + li + '</ul>';
+    });
+    if (!body) return;
+    nav += '<button type="button" data-i="' + i + '" style="--sc:' + s.c + '">' + ic(IC.s[i]) + h(s.n) + '<span>' + (n - n0) + '</span></button>';
+    o += '<section class="grp" id="g' + i + '" style="--sc:' + s.c + '"><h2><span class="st-ic">' + ic(IC.s[i]) + '</span><b>' + (i < 9 ? '0' : '') + (i + 1) + '</b>' + h(s.n) + '</h2><p>' + h(s.goal) + '</p>' + body + '</section>';
+  });
+  document.getElementById('list').innerHTML = o;
+  document.getElementById('nav').innerHTML = nav;
+  spy();
+  document.getElementById('count').textContent = n ? (w || filter !== 'all' ? '找到 ' + n + ' 张卡片' : '') : (w ? '没有找到“' + query + '”。换个更短的词，或试试英文名。' : filter === 'done' ? '还没有学完的卡片。打开任意一张，读完后点“学会了”。' : '全部学完了。');
+}
+function read(d){
+  var c = C[d], id = 'd' + d, s = ST[c.g], seq = [].concat.apply([], s.g.map(function(g){ return g[1]; })), k = seq.indexOf(d);
+  var next = k + 1 < seq.length ? { t: C[seq[k + 1]].n, u: '#d' + seq[k + 1] } : { t: '第 ' + (c.g + 1) + ' 站自测', u: '自测.html#s' + (c.g + 1) };
+  document.title = c.n + ' | AI 大模型知识地图'; AKM.visit(id);
+  var ls = s.l.map(function(l){ return '<li><a href="' + h(LS[l].f) + '">' + ic(IC.l[l]) + h(LS[l].n) + '</a></li>'; }).join('');
+  var bk = c.b.map(function(x){ return '<li><a href="#d' + x + '">' + ic(IC.c[x]) + h(C[x].n) + '</a></li>'; }).join('');
+  main.innerHTML = '<div class="reader" style="--sc:' + s.c + '"><nav class="side" aria-label="本站卡片"><a href="#">← 全部卡片</a><h2>' + h(s.n) + '</h2><ul>'
+    + seq.map(function(x){ return '<li><a href="#d' + x + '" class="' + (AKM.done('d' + x) ? 'on' : '') + '"' + (x === d ? ' aria-current="page"' : '') + '>' + ic(IC.c[x]) + '<span>' + h(C[x].n) + '</span></a></li>'; }).join('')
+    + '</ul></nav><article><p class="meta"><a href="index.html#s' + (c.g + 1) + '">第 ' + (c.g + 1) + ' 站 ' + h(s.n) + '</a>　第 ' + (k + 1) + ' / ' + seq.length + ' 张　每日笔记第 ' + d + ' 天</p>'
+    + '<h1 tabindex="-1" style="outline:0">' + h(c.n) + '</h1>' + (c.en ? '<p class="en">' + h(c.en) + '</p>' : '') + '<p class="key">' + h(c.s) + '</p><div class="prose">'
+    + '<h2>通俗解释</h2>' + c.x + (c.c ? '<h2>真实案例</h2>' + c.c : '') + (c.l ? '<h2>和其他知识的关系</h2>' + c.l : '')
+    + '</div>' + (bk || ls ? '<div class="prose more">' : '') + (bk ? '<h2>还有哪些卡片提到它</h2><ul class="rel">' + bk + '</ul>' : '') + (ls ? '<h2>想系统地学</h2><ul class="rel">' + ls + '</ul>' : '') + (bk || ls ? '</div>' : '')
+    + '<div class="end"><button class="btn btn-primary" id="ok"></button><a class="btn btn-ghost" href="' + next.u + '">' + (AKM.done(id) ? '下一张：' : '先跳过，看') + h(next.t) + '</a></div>'
+    + '<p class="note">这张卡片来自作者 ' + h(c.t) + ' 的每日学习笔记，保留了原文语气，已做过一轮事实核对并更正了发现的问题，仍可能有遗漏，或随时间过时的说法。文中的数字、产品现状和法规请以官方信息为准；医疗、金融、法律问题请咨询专业人士。</p></article></div>';
+  var b = document.getElementById('ok'), was = AKM.done(id);
+  b.textContent = was ? '取消“已学”标记' : '学会了，下一步 →';
+  b.onclick = function(){ if (was){ AKM.set(id, false); read(d); } else { AKM.set(id, true); location.href = next.u; } };
+}
+function route(){
+  var m = /^#d(\d+)$/.exec(location.hash), q = /^#q=(.*)$/.exec(location.hash);
+  if (m && C[m[1]]){ read(+m[1]); window.scrollTo(0, 0); var t = main.querySelector('h1'); t.focus({ preventScroll:true }); return; }
+  if (q){ try { query = decodeURIComponent(q[1]); } catch(e){ query = ''; } }
+  lib(); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route); route();
+document.addEventListener('akm', function(){ if (document.getElementById('list')) list(); });
+</script>
+</body>
+</html>

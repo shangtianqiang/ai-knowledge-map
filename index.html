@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FBFAF7">
-<title>AI 大模型知识地图 | 18 个专题，从入门到实战</title>
-<meta name="description" content="一套中文 AI 知识手册：大模型、思维链、Prompt 工程、幻觉、RAG、AI Agent、Skill、MCP、Agent Harness 等主修 11 课，加微调、提示注入、多模态、记忆、多智能体、AI 工具选择、FDE 七个进阶专题与 40+ 术语速查，全部整理自公开资料。">
+<title>AI 大模型知识地图 | 10 站路线，从零开始系统学 AI</title>
+<meta name="description" content="面向初学者的中文 AI 学习网站：10 站学习路线、18 节专题课、123 张知识卡片、40 道自测题和术语速查。免费、无需注册，学习进度保存在本机。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317151F'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' fill='%23FFD166' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<!-- 本文件由 tools/build.py 生成，请改 tools/templates/ 或 data/，不要直接改这里 -->
 <style>
   :root{
     --cream:#FBFAF7;
@@ -72,11 +73,6 @@
   .nav-links{display:flex;align-items:center;gap:22px;list-style:none}
   .nav-links a{text-decoration:none;font-size:13.5px;font-weight:500;color:var(--muted);transition:color .15s}
   .nav-links a:hover{color:var(--ink)}
-  .nav-links a.nav-cta{
-    color:var(--ink);font-weight:700;border:1.5px solid var(--line-strong);
-    padding:6px 14px;border-radius:0;
-  }
-  .nav-links a.nav-cta:hover{background:var(--ink);color:var(--cream)}
   @media (max-width:720px){.nav-links li.hide-sm{display:none}}
 
   /* ---------- buttons ---------- */
@@ -194,31 +190,36 @@
   .path-note::before{content:"※";color:rgba(23,21,31,.45)}
 
   /* ---------- glossary ---------- */
-  .gl-list{max-width:860px}
-  .gl-item{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow-card)}
-  .gl-item summary{
-    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;
-    padding:18px 24px;font-weight:700;font-size:16px;
+  .gl{display:grid;grid-template-columns:clamp(210px,17vw,320px) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:start}
+  .gl-tabs{border-bottom:1px solid var(--line)}
+  .gl-tabs button{
+    display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:14px 16px;
+    font:inherit;font-size:16px;font-weight:700;text-align:left;color:var(--ink);
+    background:transparent;border:0;border-top:1px solid var(--line);cursor:pointer;
   }
-  .gl-item summary::-webkit-details-marker{display:none}
-  .gl-item summary .g-count{font-family:var(--mono);font-size:12px;color:var(--faint);font-weight:700}
-  .gl-item summary .plus{
-    flex:none;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-weight:400;font-size:16px;line-height:1;transition:transform .2s ease,background .2s,color .2s;
+  .gl-tabs button:hover{background:rgba(23,21,31,.06)}
+  .gl-tabs span{font:700 13px var(--mono);color:var(--muted)}
+  .gl-tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+  .gl-tabs button[aria-selected=true] span{color:var(--yellow)}
+  /* 各组叠在同一格里，切换时下面的内容不会跳动 */
+  .gl-panels{display:grid}
+  .gl-panel dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,3vw,64px)}
+  .gl.js .gl-panel{grid-area:1/1}
+  .gl.js .gl-panel:not(.on){visibility:hidden}
+  .gl-row{border-top:1px solid var(--line);padding:13px 0 17px}
+  .gl-row dt{font-size:16.5px;font-weight:800;line-height:1.6}
+  .gl-row dd{font-size:14.5px;line-height:1.75;color:var(--muted)}
+  .gl-row a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:4px}
+  .gl-row dd a{font-weight:700;margin-left:4px;white-space:nowrap}
+  .gl-row a:hover{background:var(--yellow)}
+  .gl-row.hit{background:rgba(255,209,102,.35);box-shadow:-12px 0 0 rgba(255,209,102,.35)}
+  @media (max-width:980px){.gl-panel dl{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:720px){
+    .gl{grid-template-columns:minmax(0,1fr);gap:24px}
+    .gl-tabs{display:flex;flex-wrap:wrap;gap:8px;border:0}
+    .gl-tabs button{width:auto;gap:7px;padding:8px 13px;font-size:14.5px;border:1.5px solid var(--ink)}
+    .gl.js .gl-panel:not(.on){display:none}
   }
-  .gl-item[open] summary .plus{background:var(--ink);color:var(--yellow);transform:rotate(45deg)}
-  .gl-rows{padding:4px 24px 20px}
-  .gl-row{
-    display:flex;gap:16px;align-items:baseline;
-    padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;
-  }
-  .gl-row:last-child{border-bottom:none}
-  .gl-row .g-term{flex:none;width:170px;font-weight:800;color:var(--ink)}
-  .gl-row .g-def{color:var(--muted);flex:1;line-height:1.7}
-  .gl-row .g-def a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:3px;white-space:nowrap}
-  .gl-row .g-def a:hover{background:var(--yellow);text-decoration-color:transparent}
-  @media (max-width:640px){.gl-row{flex-direction:column;gap:2px}.gl-row .g-term{width:auto}}
 
   /* ---------- about ---------- */
   .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
@@ -231,443 +232,526 @@
 
   /* ---------- footer ---------- */
   footer{background:var(--ink);color:var(--cream);padding:64px 0 36px}
-  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;margin-bottom:52px}
-  @media (max-width:820px){.foot-grid{grid-template-columns:1fr}}
-  .foot-brand .brand{color:var(--cream);margin-bottom:16px}
-  .foot-brand .brand-mark{background:var(--yellow);color:var(--ink)}
-  .foot-brand p{font-size:13.5px;color:var(--cream-faint);max-width:26em}
-  .foot-col h4{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-faint);margin-bottom:18px}
-  .foot-col ul{list-style:none}
-  .foot-col li{margin-bottom:11px}
-  .foot-col a{font-size:14px;color:var(--cream-muted);text-decoration:none;transition:color .15s}
-  .foot-col a:hover{color:var(--cream)}
   .foot-bottom{border-top:1px solid var(--cream-line);padding-top:26px;font-size:12.5px;color:var(--cream-faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   [id]{scroll-margin-top:76px}
+
+  /* ---------- 进度 / 地图 ---------- */
+  .hero{padding:60px 0 76px}
+  .hero-grid{grid-template-columns:1fr 1fr;align-items:start}
+  @media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+  /* 主标题始终一行：整行约 8.1 个字宽，字号按左栏宽度取 */
+  .h1-box{container-type:inline-size;margin-bottom:22px}
+  .hero .h1-box h1{margin-bottom:0}
+  @supports (font-size:1cqi){.hero .h1-box h1{font-size:min(11.8cqi,104px);white-space:nowrap}}
+  /* 两栏时左栏相对地图垂直居中，间距放宽 */
+  @media (min-width:981px){
+    .hero-grid>:first-child{align-self:center}
+    .h1-box{margin-bottom:34px}
+    .hero .lead{margin-bottom:30px}
+    .hero .search{margin-bottom:28px}
+    .hero .hero-actions{margin-bottom:36px}
+  }
+  @media (min-width:981px) and (max-width:1199px){.hero-grid>:first-child{align-self:start;padding-top:56px}}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .search{position:relative;margin-bottom:22px;max-width:34em}
+  .search input{
+    width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--line-strong);
+    background:var(--paper);color:var(--ink);border-radius:0;
+  }
+  .search input::placeholder{color:rgba(23,21,31,.6)}
+  .hits{
+    position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--paper);border:1.5px solid var(--line-strong);border-top:0;
+    list-style:none;max-height:min(420px,60vh);overflow:auto;box-shadow:var(--shadow-card);
+  }
+  .hits a,.hits p{display:block;padding:11px 16px;text-decoration:none;font-size:14px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line)}
+  .hits li:first-child a,.hits li:first-child p{border-top:0}
+  .hits b{color:var(--ink);font-size:15px;margin-right:8px}
+  .hits small{font-size:12px;color:var(--muted)}
+  .hits a:hover,.hits a.act{background:var(--yellow);color:var(--ink)}
+  .hits a:hover small,.hits a.act small{color:var(--ink)}
+
+  .map-body{padding:16px 18px 14px}
+  .map-row{display:grid;grid-template-columns:172px minmax(0,1fr);gap:12px;align-items:start;padding:6px 0}
+  .map-name{color:rgba(251,250,247,.82);text-decoration:none;font-size:13px;line-height:20px}
+  .map-name b{font-family:var(--mono);color:var(--yellow);margin-right:9px;font-weight:700}
+  .map-name:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .cells{display:flex;flex-wrap:wrap;gap:4px}
+  .cell{width:16px;height:20px;border-radius:3px;background:rgba(251,250,247,.17);transition:background .15s}
+  .cell-l{width:30px;background:rgba(251,250,247,.17);box-shadow:inset 0 0 0 1.5px rgba(251,250,247,.62)}
+  .cell:hover,.cell:focus-visible{background:var(--cream)}
+  .cell.on{background:var(--yellow);box-shadow:none}
+  .cell.on:hover{background:#ffe3a1}
+  .map-foot{border-top:1px solid var(--cream-line);padding:12px 18px 14px;font-size:13px;color:rgba(251,250,247,.78);line-height:1.6;min-height:66px}
+  .map-foot b{color:var(--yellow);font-weight:700}
+  /* 两栏时说明区高度固定，鼠标划过格子时左栏不会跟着跳 */
+  @media (min-width:981px){.map-foot{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;height:90px;padding-bottom:0;border-bottom:14px solid transparent}}
+  @media (min-width:1440px){.map-foot{-webkit-line-clamp:2;height:70px}}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:rgba(251,250,247,.78);padding:0 18px 16px}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend .cell{height:14px;width:12px}.legend .cell-l{width:22px}
+  @media (max-width:520px){.map-row{grid-template-columns:1fr;gap:4px;padding:8px 0}.cell{width:21px;height:24px}.cell-l{width:38px}}
+
+  /* ---------- 起步路线 ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .tabs button{font:inherit;font-size:15px;font-weight:700;padding:10px 20px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .tabs button:hover{background:rgba(23,21,31,.08)}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+  .roles [role=tabpanel]>p{margin-bottom:16px;font-size:16px}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+  .steps li{counter-increment:s}
+  .steps a{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:var(--paper);padding:15px 16px;text-decoration:none;border-radius:8px;height:100%}
+  .steps a:hover{box-shadow:0 0 0 2px var(--ink)}
+  .steps i{grid-row:span 2;font-style:normal;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono)}
+  .steps i::before{content:counter(s)}
+  .steps a.on i{background:var(--ink);color:var(--yellow)}
+  .steps a.on i::before{content:"✓"}
+  .steps span{font-weight:700;font-size:15px;line-height:1.4}
+  .steps em{font-style:normal;font-size:12px;color:var(--muted)}
+
+  /* ---------- 十站 ---------- */
+  .stage{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;margin-bottom:14px}
+  .stage summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 168px 26px;gap:18px;align-items:center;padding:20px 24px}
+  .stage summary::-webkit-details-marker{display:none}
+  .st-no{font:700 22px var(--mono);color:var(--sc)}
+  .st-t strong{display:block;font-size:19px;line-height:1.4}
+  .st-t em{font-style:normal;font-size:14px;color:var(--muted);line-height:1.6;display:block}
+  .st-c{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .bar{display:block;height:6px;background:rgba(23,21,31,.12);border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--sc,var(--ink));transition:width .3s}
+  .stage .plus{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;transition:transform .2s}
+  .stage[open] .plus{background:var(--ink);color:var(--yellow);transform:rotate(45deg)}
+  .st-body{padding:6px 24px 28px;border-top:1px solid var(--line)}
+  .st-can{margin:20px 0 4px}
+  .st-can h4,.st-h{font-size:15px;font-weight:800}
+  .st-can ul{padding-left:1.2em;margin:8px 0;font-size:15px}
+  .st-can p{font-size:13.5px;color:var(--muted)}
+  .st-h{margin:28px 0 14px;display:flex;gap:10px;align-items:baseline}
+  .st-h span{font-size:13px;font-weight:500;color:var(--muted)}
+  .stage .path-card{box-shadow:none}
+  .stage .path-card:hover{transform:none;box-shadow:0 0 0 2px var(--pc)}
+  .path-card.on .p-act::before{content:"✓ "}
+  .k-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  .k-list a{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px;line-height:1.65;color:var(--muted);height:100%}
+  .k-list i{width:16px;height:16px;border:1.5px solid rgba(23,21,31,.5);border-radius:4px;margin-top:4px;font:700 11px/13px var(--mono);text-align:center}
+  .k-list a.on i{background:var(--sc,var(--ink));border-color:var(--sc,var(--ink));color:#fff}
+  .k-list a.on i::before{content:"✓"}
+  .k-list b{display:block;color:var(--ink);font-size:15px}
+  .k-list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .st-quiz{margin-top:26px}
+  @media (max-width:760px){
+    .k-list{grid-template-columns:1fr}
+    .stage summary{grid-template-columns:34px minmax(0,1fr) 26px;gap:12px;padding:18px 16px}
+    .st-p{grid-column:2;grid-row:2}.stage .plus{grid-column:3;grid-row:1}
+    .st-body{padding:4px 16px 24px}
+  }
+  .linkbtn{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:inherit}
+  /* ---------- 图标：首页、卡片页、自测页共用 ---------- */
+  .ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .search>.ic{position:absolute;left:16px;top:17px;font-size:20px;color:var(--muted);pointer-events:none}
+  .search input{padding-left:46px}
+  .map-row{grid-template-columns:200px minmax(0,1fr)}
+  .map-name{display:flex;align-items:center}
+  .map-name .ic{font-size:15px;margin-right:8px;color:rgba(251,250,247,.72)}
+  .tabs button{display:inline-flex;align-items:center;gap:9px}
+  .tabs .ic{font-size:18px}
+  .steps a{grid-template-columns:auto minmax(0,1fr) auto}
+  .steps a>i{grid-area:1/1/3}.steps a>span{grid-area:1/2}.steps a>em{grid-area:2/2}
+  .steps a>.ic{grid-area:1/3/3;font-size:26px;stroke-width:1.75;color:var(--sc)}
+  .stage summary{grid-template-columns:auto minmax(0,1fr) 168px 26px}
+  .st-no{display:flex;align-items:center;gap:16px}
+  .st-ic,.p-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;font-size:24px;color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,#fff)}
+  .stage[open] .st-ic{background:var(--sc);color:#fff}
+  .path-card .p-ic{margin-left:auto;color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,#fff)}
+  .st-can h4,.st-h{display:flex;align-items:center;gap:8px}
+  .st-can h4 .ic,.st-h .ic{font-size:18px;color:var(--sc)}
+  .st-quiz .ic{font-size:16px}
+  .k-list a{grid-template-columns:38px minmax(0,1fr);gap:14px}
+  .k-list i{display:grid;place-items:center;width:38px;height:38px;margin-top:3px;border:0;border-radius:9px;font-size:20px;color:var(--sc);background:color-mix(in srgb,var(--sc) 11%,#fff)}
+  .k-list a.on i::before{content:none}
+  .k-list a.on b::after{content:" ✓";color:var(--sc)}
+  .gl-tabs button{justify-content:flex-start;align-items:center;gap:12px}
+  .gl-tabs .ic{font-size:19px}.gl-tabs span{margin-left:auto}
+  .about-grid h3{display:flex;align-items:center;gap:10px}
+  .about-grid h3 .ic{font-size:21px;color:var(--yellow)}
+  @media (max-width:760px){
+    .stage summary{grid-template-columns:auto minmax(0,1fr) 26px}
+    .st-no{flex-direction:column;gap:5px}.st-no b{font-size:13px}
+    .st-ic{width:40px;height:40px;font-size:21px}
+    .gl-tabs span{margin-left:0}.gl-tabs button{gap:7px}
+  }
+  @media (max-width:520px){.map-row{grid-template-columns:1fr}.map-name .ic{font-size:16px}}
+
+  /* 方格图每站一行：格子宽度按最长那一站的格数平分，全图统一大小；手机上格子要留够手指点的大小，仍然换行 */
+  .map-row{grid-template-columns:182px minmax(0,1fr)}
+  @media (min-width:1200px){.hero-grid:has(.map-body){grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}}
+  @media (max-width:767px),(min-width:981px) and (max-width:1199px){.map-row{grid-template-columns:minmax(0,1fr);gap:4px}}
+  @supports (width:1cqi){@media (min-width:521px){
+    .cells{container-type:inline-size;flex-wrap:nowrap;--g:3px;gap:var(--g)}
+    .map-row .cell{--w:min(var(--max,20px),(100cqi - (var(--n) - 1)*var(--g))/var(--n));width:var(--w);flex:none}
+    .map-row .cell-l{width:calc(var(--w)*1.85)}
+  }
+  @media (min-width:1600px){.cells{--g:4px}}}
+  /* ---------- 宽屏自适应：全站共用，由 build.py 放进每个页面，排在各页样式之后 ---------- */
+  .container,.akm-top>div,.akm-end>div{max-width:max(1128px,min(86vw,2600px))}
+  @media (min-width:1320px){
+    h1{font-size:clamp(74px,4.5vw,104px)}
+    .hero-grid{gap:clamp(56px,5vw,112px)}
+    .section-head{max-width:820px}
+    /* 课程页 */
+    .statement,.sources-card{max-width:none}
+    .statement{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,5vw,112px);align-items:start}
+    .statement>*{grid-column:1/-1}
+    .statement>h2:has(+.quote){grid-column:1}.statement>h2+.quote{grid-column:2}
+    .statement>.eyebrow{margin-bottom:20px}
+    .pillars{gap:clamp(34px,3.4vw,72px)}
+    .sources-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,5vw,112px)}
+    .sources-card>*{grid-column:1/-1}
+    .sources-card>.source-item{grid-column:auto;border-bottom:0;border-top:1px solid var(--cream-line)}
+    /* 首页 */
+    .search{max-width:40em}
+    .map-row{grid-template-columns:clamp(182px,10.8vw,240px) minmax(0,1fr)}
+    .map-row .cell{--max:26px;height:clamp(20px,1.35vw,31px)}
+    .path-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+    .k-list{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}
+    /* 卡片阅读页 */
+    .lib-head h1,.wrap h1{font-size:clamp(52px,3.4vw,72px)}
+    article h1{font-size:clamp(46px,3vw,64px)}
+    .reader{grid-template-columns:248px minmax(0,1fr)}
+    /* 自测页 */
+    .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,4vw,88px);align-items:start}
+    .wrap>*{grid-column:1/-1}
+    .wrap>fieldset{grid-column:auto}
+    .qs{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,4vw,88px)}
+  }
+  @media (min-width:1480px){
+    /* 时间线横过来：5 步以内一行，6 步起每行 3 步 */
+    .timeline{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-left:0;margin-left:0}
+    .timeline:has(li:nth-child(6)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
+    .timeline li,.timeline li:last-child{border-top:2px solid var(--ink);padding:22px 32px 0 0}
+    .timeline li::before{left:0;top:-8px}
+    .reader{grid-template-columns:clamp(248px,16vw,320px) minmax(0,1fr);gap:clamp(56px,4vw,96px)}
+    .reader article{display:grid;grid-template-columns:minmax(0,1000px) clamp(230px,15vw,320px);column-gap:clamp(48px,4vw,96px);justify-content:space-between;align-items:start}
+    .reader article:not(:has(.more)){grid-template-columns:minmax(0,1100px)}
+    .reader article>*{grid-column:1;min-width:0}
+    .reader article>.more{grid-column:2;grid-row:1/span 8;position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto}
+    .more>h2{font-size:15px;margin:0 0 12px}.more>ul+h2{margin-top:32px}
+    .more .rel li{margin:0}.more .rel a{font-size:14px;padding:5px 11px}
+  }
+  @media (min-width:2300px){.gl-panel dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
-<body>
-
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- 图标：Lucide，ISC 许可 --><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol><symbol id="i-app-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></symbol><symbol id="i-app-window-mac" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol id="i-arrow-down-wide-narrow" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/></symbol><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol><symbol id="i-audio-waveform" viewBox="0 0 24 24"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"/></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-blend" viewBox="0 0 24 24"><circle cx="9" cy="9" r="7"/><circle cx="15" cy="15" r="7"/></symbol><symbol id="i-blocks" viewBox="0 0 24 24"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-book-open-text" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></symbol><symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></symbol><symbol id="i-brain-cog" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.142 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588 4 4 0 0 0 7.636 2.106 3.2 3.2 0 0 0 .164-.546c.028-.13.306-.13.335 0a3.2 3.2 0 0 0 .163.546 4 4 0 0 0 7.636-2.106 4 4 0 0 0 .556-6.588 4 4 0 0 0-2.526-5.77A3 3 0 1 0 12 5"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/><circle cx="12" cy="12" r="3"/><path d="m15.7 10.4-.9.4"/><path d="m9.2 13.2-.9.4"/><path d="m13.6 15.7-.4-.9"/><path d="m10.8 9.2-.4-.9"/><path d="m15.7 13.5-.9-.4"/><path d="m9.2 10.9-.9-.4"/><path d="m10.5 15.7.4-.9"/><path d="m13.1 9.2.4-.9"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol><symbol id="i-cable" viewBox="0 0 24 24"><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1"/><path d="M19 15V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V9"/><path d="M21 21v-2h-4"/><path d="M3 5h4V3"/><path d="M7 5a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1V3"/></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-circle-user-round" viewBox="0 0 24 24"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol><symbol id="i-combine" viewBox="0 0 24 24"><path d="M10 18H5a3 3 0 0 1-3-3v-1"/><path d="M14 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"/><path d="M20 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2"/><path d="m7 21 3-3-3-3"/><rect x="14" y="14" width="8" height="8" rx="2"/><rect x="2" y="2" width="8" height="8" rx="2"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-contact-round" viewBox="0 0 24 24"><path d="M16 2v2"/><path d="M17.915 22a6 6 0 0 0-12 0"/><path d="M8 2v2"/><circle cx="12" cy="12" r="4"/><rect x="3" y="4" width="18" height="18" rx="2"/></symbol><symbol id="i-container" viewBox="0 0 24 24"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/><path d="M10 21.9V14L2.1 9.1"/><path d="m10 14 11.9-6.9"/><path d="M14 19.8v-8.1"/><path d="M18 17.5V9.4"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol><symbol id="i-door-open" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></symbol><symbol id="i-drama" viewBox="0 0 24 24"><path d="M10 11h.01"/><path d="M14 6h.01"/><path d="M18 6h.01"/><path d="M6.5 13.1h.01"/><path d="M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3"/><path d="M17.4 9.9c-.8.8-2 .8-2.8 0"/><path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"/><path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></symbol><symbol id="i-fast-forward" viewBox="0 0 24 24"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></symbol><symbol id="i-fence" viewBox="0 0 24 24"><path d="M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"/><path d="M6 8h4"/><path d="M6 18h4"/><path d="m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"/><path d="M14 8h4"/><path d="M14 18h4"/><path d="m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"/></symbol><symbol id="i-file-badge" viewBox="0 0 24 24"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M7 16.5 8 22l-3-1-3 1 1-5.5"/></symbol><symbol id="i-file-search" viewBox="0 0 24 24"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></symbol><symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol><symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol><symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol><symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></symbol><symbol id="i-ghost" viewBox="0 0 24 24"><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></symbol><symbol id="i-git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol><symbol id="i-git-merge" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-globe-lock" viewBox="0 0 24 24"><path d="M15.686 15A14.5 14.5 0 0 1 12 22a14.5 14.5 0 0 1 0-20 10 10 0 1 0 9.542 13"/><path d="M2 12h8.5"/><path d="M20 6V4a2 2 0 1 0-4 0v2"/><rect width="8" height="5" x="14" y="6" rx="1"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-hard-drive" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></symbol><symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/></symbol><symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></symbol><symbol id="i-id-card" viewBox="0 0 24 24"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol><symbol id="i-library-big" viewBox="0 0 24 24"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></symbol><symbol id="i-mails" viewBox="0 0 24 24"><rect width="16" height="13" x="6" y="4" rx="2"/><path d="m22 7-7.1 3.78c-.57.3-1.23.3-1.8 0L6 7"/><path d="M2 8v11c0 1.1.9 2 2 2h14"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-message-circle-question" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol><symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol><symbol id="i-monitor-cog" viewBox="0 0 24 24"><path d="M12 17v4"/><path d="m15.2 4.9-.9-.4"/><path d="m15.2 7.1-.9.4"/><path d="m16.9 3.2-.4-.9"/><path d="m16.9 8.8-.4.9"/><path d="m19.5 2.3-.4.9"/><path d="m19.5 9.7-.4-.9"/><path d="m21.7 4.5-.9.4"/><path d="m21.7 7.5-.9-.4"/><path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/><path d="M8 21h8"/><circle cx="18" cy="6" r="3"/></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol><symbol id="i-notebook-tabs" viewBox="0 0 24 24"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M15 2v20"/><path d="M15 7h5"/><path d="M15 12h5"/><path d="M15 17h5"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></symbol><symbol id="i-package-check" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol><symbol id="i-pencil-line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/><path d="m15 5 3 3"/></symbol><symbol id="i-person-standing" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol><symbol id="i-scan-eye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></symbol><symbol id="i-scan-face" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol><symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-shield-plus" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12h6"/><path d="M12 9v6"/></symbol><symbol id="i-ship" viewBox="0 0 24 24"><path d="M12 10.189V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8"/><path d="M9 19.8V15m0 0H4.2M9 15l-6 6"/><path d="M15 4.2V9m0 0h4.8M15 9l6-6"/><path d="M9 4.2V9m0 0H4.2M9 9 3 3"/></symbol><symbol id="i-skull" viewBox="0 0 24 24"><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol><symbol id="i-sliders-vertical" viewBox="0 0 24 24"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol><symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol><symbol id="i-square-function" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3"/><path d="M9 11.2h5.7"/></symbol><symbol id="i-stamp" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13"/></symbol><symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol><symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/></symbol><symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-telescope" viewBox="0 0 24 24"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol><symbol id="i-test-tubes" viewBox="0 0 24 24"><path d="M9 2v17.5A2.5 2.5 0 0 1 6.5 22A2.5 2.5 0 0 1 4 19.5V2"/><path d="M20 2v17.5a2.5 2.5 0 0 1-2.5 2.5a2.5 2.5 0 0 1-2.5-2.5V2"/><path d="M3 2h7"/><path d="M14 2h7"/><path d="M9 16H4"/><path d="M20 16h-5"/></symbol><symbol id="i-thumbs-up" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol><symbol id="i-ticket-check" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-toy-brick" viewBox="0 0 24 24"><rect width="18" height="12" x="3" y="8" rx="1"/><path d="M10 8V5c0-.6-.4-1-1-1H6a1 1 0 0 0-1 1v3"/><path d="M19 8V5c0-.6-.4-1-1-1h-3a1 1 0 0 0-1 1v3"/></symbol><symbol id="i-traffic-cone" viewBox="0 0 24 24"><path d="M9.3 6.2a4.55 4.55 0 0 0 5.4 0"/><path d="M7.9 10.7c.9.8 2.4 1.3 4.1 1.3s3.2-.5 4.1-1.3"/><path d="M13.9 3.5a1.93 1.93 0 0 0-3.8-.1l-3 10c-.1.2-.1.4-.1.6 0 1.7 2.2 3 5 3s5-1.3 5-3c0-.2 0-.4-.1-.5Z"/><path d="m7.5 12.2-4.7 2.7c-.5.3-.8.7-.8 1.1s.3.8.8 1.1l7.6 4.5c.9.5 2.1.5 3 0l7.6-4.5c.7-.3 1-.7 1-1.1s-.3-.8-.8-1.1l-4.7-2.8"/></symbol><symbol id="i-trees" viewBox="0 0 24 24"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol><symbol id="i-users-round" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol><symbol id="i-vault" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/><path d="m7.9 7.9 2.7 2.7"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/><path d="m13.4 10.6 2.7-2.7"/><circle cx="7.5" cy="16.5" r=".5" fill="currentColor"/><path d="m7.9 16.1 2.7-2.7"/><circle cx="16.5" cy="16.5" r=".5" fill="currentColor"/><path d="m13.4 13.4 2.7 2.7"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-venetian-mask" viewBox="0 0 24 24"><path d="M18 11c-1.5 0-2.5.5-3 2"/><path d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z"/><path d="M6 11c1.5 0 2.5.5 3 2"/></symbol><symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol><symbol id="i-waypoints" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="m10.2 6.3-3.9 3.9"/><circle cx="4.5" cy="12" r="2.5"/><path d="M7 12h10"/><circle cx="19.5" cy="12" r="2.5"/><path d="m13.8 17.7 3.9-3.9"/><circle cx="12" cy="19.5" r="2.5"/></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol></svg>
 <nav class="nav">
   <div class="container nav-inner">
-    <a class="brand" href="#top"><span class="brand-mark">&gt;_</span>AI 大模型知识地图</a>
+    <a class="brand" href="index.html"><span class="brand-mark">&gt;_</span>AI 大模型知识地图</a>
     <ul class="nav-links">
-      <li class="hide-sm"><a href="#path">学习路径</a></li>
-      <li class="hide-sm"><a href="#glossary">术语速查</a></li>
-      <li class="hide-sm"><a href="#about">关于本站</a></li>
-      <li><a class="nav-cta" href="https://github.com/shangtianqiang/ai-knowledge-map" target="_blank" rel="noopener">GitHub ↗</a></li>
+      <li class="hide-sm"><a href="index.html#path">学习路线</a></li>
+      <li><a href="知识卡片.html">知识卡片</a></li>
+      <li><a href="自测.html">自测</a></li>
+      <li class="hide-sm"><a href="index.html#glossary">术语速查</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero">
   <div class="container hero-grid">
     <div>
-      <p class="eyebrow">一套正在生长的中文知识手册</p>
-      <h1>AI 大模型<br>知识地图</h1>
-      <p class="lead">主修十一课 + 进阶五专题，一页一个：从"怎么问"到"怎么动手"。每一页都是单文件、零依赖、可离线阅读的独立指南——内容整理自官方文档与论文，不作任何背书。</p>
-      <p class="example">不知道从哪开始？<b>主修按 01 → 11 的顺序读</b>：先懂它是什么、怎么"想"（大模型、思维链），你怎么"问"（Prompt 工程），再看它会怎么"错"（幻觉）、知识怎么"补"（RAG），然后认识"会做"的 Agent（Skill、MCP、Harness），最后看真实产品。<b>学完主线，再按角色选修进阶专题</b>：定制、安全、感官、记忆、协作。</p>
+      <div class="h1-box"><h1>AI 大模型知识地图</h1></div>
+      <p class="lead">从“大模型是什么”开始，沿着 10 站路线，一步步学到能把 AI 用进工作。每一站都有专题课、知识卡片和自测。</p>
+      <div class="search">
+        <label for="q" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">搜索课程、卡片和术语</label>
+        <input id="q" type="search" placeholder="搜一个词，比如 token、RAG、幻觉" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <ul class="hits" id="hits" role="listbox" hidden></ul>
+      </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#path">查看学习路径 ↓</a>
-        <a class="btn btn-ghost" href="什么是大模型.html">直接开始第 01 课 →</a>
+        <a class="btn btn-primary" id="go" href="lessons/什么是大模型.html">从第 1 课开始 →</a>
+        <a class="btn btn-ghost" href="#start">按身份选起点</a>
       </div>
-      <div class="hero-meta">
-        <span class="chip"><i class="dot"></i>18 个专题页</span>
-        <span class="chip"><i class="dot"></i>40+ 术语速查</span>
-        <span class="chip"><i class="dot"></i>单文件 · 离线可读</span>
-        <span class="chip"><i class="dot"></i>更新于 2026 年 10 月</span>
-      </div>
+      <p class="example" id="prog" style="margin-bottom:0">共 18 节专题课、123 张知识卡片。无需注册，学习进度只保存在你的浏览器里。</p>
     </div>
-
-    <div class="terminal" aria-label="知识地图目录">
-      <div class="terminal-bar"><i></i><i></i><i></i><span class="terminal-title">knowledge-map — 目录</span></div>
-      <div class="terminal-body" id="hero-term" aria-live="polite"></div>
+    <div class="terminal">
+      <div class="map-body" style="--n:26"><div class="map-row"><a class="map-name" href="#s1"><b>01</b><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg>看懂大模型</a><div class="cells"><a class="cell cell-l" data-id="L01" href="lessons/什么是大模型.html" aria-label="专题课 01 · 大模型"></a><a class="cell" data-id="d14" href="知识卡片.html#d14" aria-label="第 14 天 · Token"></a><a class="cell" data-id="d4" href="知识卡片.html#d4" aria-label="第 4 天 · 上下文窗口"></a><a class="cell" data-id="d5" href="知识卡片.html#d5" aria-label="第 5 天 · 模型推理"></a><a class="cell" data-id="d16" href="知识卡片.html#d16" aria-label="第 16 天 · 预训练"></a><a class="cell" data-id="d17" href="知识卡片.html#d17" aria-label="第 17 天 · RLHF"></a><a class="cell" data-id="d13" href="知识卡片.html#d13" aria-label="第 13 天 · Transformer 架构"></a><a class="cell" data-id="d15" href="知识卡片.html#d15" aria-label="第 15 天 · 注意力机制"></a><a class="cell" data-id="d82" href="知识卡片.html#d82" aria-label="第 82 天 · Scaling Law"></a><a class="cell" data-id="d18" href="知识卡片.html#d18" aria-label="第 18 天 · MoE"></a></div></div><div class="map-row"><a class="map-name" href="#s2"><b>02</b><svg class="ic" aria-hidden="true"><use href="#i-message-circle-question"/></svg>学会提问</a><div class="cells"><a class="cell cell-l" data-id="L02" href="lessons/什么是思维链.html" aria-label="专题课 02 · 思维链"></a><a class="cell cell-l" data-id="L03" href="lessons/什么是Prompt工程.html" aria-label="专题课 03 · Prompt 工程"></a><a class="cell cell-l" data-id="L04" href="lessons/什么是幻觉.html" aria-label="专题课 04 · 幻觉"></a><a class="cell" data-id="d6" href="知识卡片.html#d6" aria-label="第 6 天 · 提示工程"></a><a class="cell" data-id="d12" href="知识卡片.html#d12" aria-label="第 12 天 · 思维链"></a><a class="cell" data-id="d11" href="知识卡片.html#d11" aria-label="第 11 天 · 幻觉"></a><a class="cell" data-id="d35" href="知识卡片.html#d35" aria-label="第 35 天 · 提示工程进阶"></a><a class="cell" data-id="d86" href="知识卡片.html#d86" aria-label="第 86 天 · 上下文工程"></a><a class="cell" data-id="d89" href="知识卡片.html#d89" aria-label="第 89 天 · AI 的置信度校准"></a></div></div><div class="map-row"><a class="map-name" href="#s3"><b>03</b><svg class="ic" aria-hidden="true"><use href="#i-library-big"/></svg>给它资料</a><div class="cells"><a class="cell cell-l" data-id="L05" href="lessons/什么是RAG.html" aria-label="专题课 05 · RAG"></a><a class="cell" data-id="d1" href="知识卡片.html#d1" aria-label="第 1 天 · RAG"></a><a class="cell" data-id="d9" href="知识卡片.html#d9" aria-label="第 9 天 · Embedding"></a><a class="cell" data-id="d8" href="知识卡片.html#d8" aria-label="第 8 天 · 向量数据库"></a><a class="cell" data-id="d34" href="知识卡片.html#d34" aria-label="第 34 天 · RAG 分块策略"></a><a class="cell" data-id="d28" href="知识卡片.html#d28" aria-label="第 28 天 · RAG 混合检索"></a><a class="cell" data-id="d47" href="知识卡片.html#d47" aria-label="第 47 天 · RAG 混合检索进阶"></a><a class="cell" data-id="d32" href="知识卡片.html#d32" aria-label="第 32 天 · RAG 重排序"></a><a class="cell" data-id="d36" href="知识卡片.html#d36" aria-label="第 36 天 · RAG 评估"></a><a class="cell" data-id="d30" href="知识卡片.html#d30" aria-label="第 30 天 · 长上下文"></a><a class="cell" data-id="d49" href="知识卡片.html#d49" aria-label="第 49 天 · 长上下文进阶"></a><a class="cell" data-id="d61" href="知识卡片.html#d61" aria-label="第 61 天 · AI 搜索"></a></div></div><div class="map-row"><a class="map-name" href="#s4"><b>04</b><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>让它动手</a><div class="cells"><a class="cell cell-l" data-id="L06" href="lessons/什么是Agent.html" aria-label="专题课 06 · AI Agent"></a><a class="cell cell-l" data-id="L07" href="lessons/什么是Skill.html" aria-label="专题课 07 · Skill"></a><a class="cell cell-l" data-id="L08" href="lessons/什么是MCP.html" aria-label="专题课 08 · MCP"></a><a class="cell" data-id="d2" href="知识卡片.html#d2" aria-label="第 2 天 · Agent"></a><a class="cell" data-id="d3" href="知识卡片.html#d3" aria-label="第 3 天 · Function Calling"></a><a class="cell" data-id="d22" href="知识卡片.html#d22" aria-label="第 22 天 · Agent 多轮规划"></a><a class="cell" data-id="d31" href="知识卡片.html#d31" aria-label="第 31 天 · 工具调用编排"></a><a class="cell" data-id="d50" href="知识卡片.html#d50" aria-label="第 50 天 · 工具调用编排进阶"></a><a class="cell" data-id="d23" href="知识卡片.html#d23" aria-label="第 23 天 · MCP 协议"></a><a class="cell" data-id="d40" href="知识卡片.html#d40" aria-label="第 40 天 · 模型上下文协议进阶"></a><a class="cell" data-id="d33" href="知识卡片.html#d33" aria-label="第 33 天 · AI Agent 框架"></a><a class="cell" data-id="d39" href="知识卡片.html#d39" aria-label="第 39 天 · AI 智能体平台"></a><a class="cell" data-id="d25" href="知识卡片.html#d25" aria-label="第 25 天 · AI Agent 评估"></a></div></div><div class="map-row"><a class="map-name" href="#s5"><b>05</b><svg class="ic" aria-hidden="true"><use href="#i-workflow"/></svg>把 Agent 做可靠</a><div class="cells"><a class="cell cell-l" data-id="L09" href="lessons/什么是AgentHarness.html" aria-label="专题课 09 · Agent Harness"></a><a class="cell cell-l" data-id="L10" href="lessons/什么是DeepSeekHarness.html" aria-label="专题课 10 · DeepSeek Harness"></a><a class="cell cell-l" data-id="L11" href="lessons/什么是飞书CLI.html" aria-label="专题课 11 · 飞书 CLI"></a><a class="cell cell-l" data-id="L15" href="lessons/什么是记忆.html" aria-label="专题课 15 · 记忆"></a><a class="cell cell-l" data-id="L16" href="lessons/什么是多智能体.html" aria-label="专题课 16 · 多智能体"></a><a class="cell" data-id="d26" href="知识卡片.html#d26" aria-label="第 26 天 · Agent 记忆机制"></a><a class="cell" data-id="d44" href="知识卡片.html#d44" aria-label="第 44 天 · AI Agent 记忆进阶"></a><a class="cell" data-id="d87" href="知识卡片.html#d87" aria-label="第 87 天 · AI 的记忆机制"></a><a class="cell" data-id="d27" href="知识卡片.html#d27" aria-label="第 27 天 · 多 Agent 协作"></a><a class="cell" data-id="d46" href="知识卡片.html#d46" aria-label="第 46 天 · 多 Agent 协作进阶"></a><a class="cell" data-id="d60" href="知识卡片.html#d60" aria-label="第 60 天 · 多智能体系统"></a><a class="cell" data-id="d65" href="知识卡片.html#d65" aria-label="第 65 天 · AI 智能体操作系统"></a><a class="cell" data-id="d55" href="知识卡片.html#d55" aria-label="第 55 天 · AI 智能体生态"></a><a class="cell" data-id="d88" href="知识卡片.html#d88" aria-label="第 88 天 · AI 的可观测性"></a></div></div><div class="map-row"><a class="map-name" href="#s6"><b>06</b><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>定制与降本</a><div class="cells"><a class="cell cell-l" data-id="L12" href="lessons/什么是微调.html" aria-label="专题课 12 · 微调"></a><a class="cell" data-id="d7" href="知识卡片.html#d7" aria-label="第 7 天 · 微调"></a><a class="cell" data-id="d20" href="知识卡片.html#d20" aria-label="第 20 天 · 蒸馏"></a><a class="cell" data-id="d19" href="知识卡片.html#d19" aria-label="第 19 天 · 量化"></a><a class="cell" data-id="d29" href="知识卡片.html#d29" aria-label="第 29 天 · 推理优化"></a><a class="cell" data-id="d48" href="知识卡片.html#d48" aria-label="第 48 天 · 推理优化进阶"></a><a class="cell" data-id="d45" href="知识卡片.html#d45" aria-label="第 45 天 · 端侧 AI 与大模型部署"></a><a class="cell" data-id="d83" href="知识卡片.html#d83" aria-label="第 83 天 · 合成数据"></a><a class="cell" data-id="d84" href="知识卡片.html#d84" aria-label="第 84 天 · AI 数据飞轮"></a><a class="cell" data-id="d51" href="知识卡片.html#d51" aria-label="第 51 天 · AI 成本与算力经济"></a><a class="cell" data-id="d81" href="知识卡片.html#d81" aria-label="第 81 天 · Token 经济学与推理成本"></a></div></div><div class="map-row"><a class="map-name" href="#s7"><b>07</b><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>看图、听声、进入现实</a><div class="cells"><a class="cell cell-l" data-id="L14" href="lessons/什么是多模态.html" aria-label="专题课 14 · 多模态"></a><a class="cell" data-id="d10" href="知识卡片.html#d10" aria-label="第 10 天 · 多模态"></a><a class="cell" data-id="d37" href="知识卡片.html#d37" aria-label="第 37 天 · 多模态生成"></a><a class="cell" data-id="d21" href="知识卡片.html#d21" aria-label="第 21 天 · 扩散模型"></a><a class="cell" data-id="d57" href="知识卡片.html#d57" aria-label="第 57 天 · AI 语音技术"></a><a class="cell" data-id="d58" href="知识卡片.html#d58" aria-label="第 58 天 · AI 视频生成"></a><a class="cell" data-id="d70" href="知识卡片.html#d70" aria-label="第 70 天 · AI 数字人"></a><a class="cell" data-id="d64" href="知识卡片.html#d64" aria-label="第 64 天 · AIGC 内容生态"></a><a class="cell" data-id="d59" href="知识卡片.html#d59" aria-label="第 59 天 · 世界模型"></a><a class="cell" data-id="d56" href="知识卡片.html#d56" aria-label="第 56 天 · 具身智能"></a></div></div><div class="map-row"><a class="map-name" href="#s8"><b>08</b><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>评测与安全</a><div class="cells"><a class="cell cell-l" data-id="L13" href="lessons/什么是提示注入.html" aria-label="专题课 13 · 提示注入"></a><a class="cell" data-id="d43" href="知识卡片.html#d43" aria-label="第 43 天 · AI 评测基准"></a><a class="cell" data-id="d53" href="知识卡片.html#d53" aria-label="第 53 天 · AI 评估与评测"></a><a class="cell" data-id="d85" href="知识卡片.html#d85" aria-label="第 85 天 · AI 评测体系"></a><a class="cell" data-id="d24" href="知识卡片.html#d24" aria-label="第 24 天 · AI 安全对齐"></a><a class="cell" data-id="d41" href="知识卡片.html#d41" aria-label="第 41 天 · AI 安全对齐进阶"></a><a class="cell" data-id="d90" href="知识卡片.html#d90" aria-label="第 90 天 · Prompt 注入"></a><a class="cell" data-id="d93" href="知识卡片.html#d93" aria-label="第 93 天 · AI 越狱攻击"></a><a class="cell" data-id="d91" href="知识卡片.html#d91" aria-label="第 91 天 · AI 输出护栏"></a><a class="cell" data-id="d92" href="知识卡片.html#d92" aria-label="第 92 天 · AI 红队测试"></a><a class="cell" data-id="d63" href="知识卡片.html#d63" aria-label="第 63 天 · AI 智能体安全"></a><a class="cell" data-id="d94" href="知识卡片.html#d94" aria-label="第 94 天 · AI 对抗性攻击"></a><a class="cell" data-id="d95" href="知识卡片.html#d95" aria-label="第 95 天 · AI 数据投毒"></a><a class="cell" data-id="d96" href="知识卡片.html#d96" aria-label="第 96 天 · AI 模型窃取"></a><a class="cell" data-id="d97" href="知识卡片.html#d97" aria-label="第 97 天 · AI 内容水印与溯源"></a><a class="cell" data-id="d98" href="知识卡片.html#d98" aria-label="第 98 天 · AI 深度伪造"></a><a class="cell" data-id="d99" href="知识卡片.html#d99" aria-label="第 99 天 · AI 活体检测"></a></div></div><div class="map-row"><a class="map-name" href="#s9"><b>09</b><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg>用到工作里</a><div class="cells"><a class="cell cell-l" data-id="L17" href="lessons/什么是AI工具选择.html" aria-label="专题课 17 · AI 工具怎么选"></a><a class="cell cell-l" data-id="L18" href="lessons/什么是FDE.html" aria-label="专题课 18 · FDE 前沿部署工程师"></a><a class="cell" data-id="d80" href="知识卡片.html#d80" aria-label="第 80 天 · AI 落地方法论"></a><a class="cell" data-id="d38" href="知识卡片.html#d38" aria-label="第 38 天 · AI 产品落地案例"></a><a class="cell" data-id="d52" href="知识卡片.html#d52" aria-label="第 52 天 · AI 应用形态与产品化"></a><a class="cell" data-id="d62" href="知识卡片.html#d62" aria-label="第 62 天 · AI 编程助手"></a><a class="cell" data-id="d67" href="知识卡片.html#d67" aria-label="第 67 天 · AI 数据分析"></a><a class="cell" data-id="d68" href="知识卡片.html#d68" aria-label="第 68 天 · AI 自动化工作流"></a><a class="cell" data-id="d69" href="知识卡片.html#d69" aria-label="第 69 天 · AI 智能客服"></a><a class="cell" data-id="d72" href="知识卡片.html#d72" aria-label="第 72 天 · AI 电商运营"></a><a class="cell" data-id="d71" href="知识卡片.html#d71" aria-label="第 71 天 · AI 推荐系统"></a><a class="cell" data-id="d73" href="知识卡片.html#d73" aria-label="第 73 天 · AI 智能供应链"></a><a class="cell" data-id="d74" href="知识卡片.html#d74" aria-label="第 74 天 · AI 智能制造"></a><a class="cell" data-id="d75" href="知识卡片.html#d75" aria-label="第 75 天 · AI + 医疗"></a><a class="cell" data-id="d76" href="知识卡片.html#d76" aria-label="第 76 天 · AI + 金融"></a><a class="cell" data-id="d77" href="知识卡片.html#d77" aria-label="第 77 天 · AI + 教育"></a><a class="cell" data-id="d66" href="知识卡片.html#d66" aria-label="第 66 天 · AI 商业模式"></a><a class="cell" data-id="d78" href="知识卡片.html#d78" aria-label="第 78 天 · AI 与组织变革"></a><a class="cell" data-id="d79" href="知识卡片.html#d79" aria-label="第 79 天 · AI 时代的能力地图"></a></div></div><div class="map-row"><a class="map-name" href="#s10"><b>10</b><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg>工程底座（选修）</a><div class="cells"><a class="cell" data-id="d42" href="知识卡片.html#d42" aria-label="第 42 天 · AI 与数据隐私"></a><a class="cell" data-id="d54" href="知识卡片.html#d54" aria-label="第 54 天 · AI 监管与合规"></a><a class="cell" data-id="d100" href="知识卡片.html#d100" aria-label="第 100 天 · 生物特征数据保护"></a><a class="cell" data-id="d101" href="知识卡片.html#d101" aria-label="第 101 天 · 差分隐私"></a><a class="cell" data-id="d102" href="知识卡片.html#d102" aria-label="第 102 天 · 联邦学习"></a><a class="cell" data-id="d103" href="知识卡片.html#d103" aria-label="第 103 天 · 安全多方计算"></a><a class="cell" data-id="d104" href="知识卡片.html#d104" aria-label="第 104 天 · 零知识证明"></a><a class="cell" data-id="d105" href="知识卡片.html#d105" aria-label="第 105 天 · 同态加密"></a><a class="cell" data-id="d106" href="知识卡片.html#d106" aria-label="第 106 天 · 可信执行环境"></a><a class="cell" data-id="d107" href="知识卡片.html#d107" aria-label="第 107 天 · 零信任架构"></a><a class="cell" data-id="d108" href="知识卡片.html#d108" aria-label="第 108 天 · 多因素认证"></a><a class="cell" data-id="d109" href="知识卡片.html#d109" aria-label="第 109 天 · 身份与权限管理"></a><a class="cell" data-id="d110" href="知识卡片.html#d110" aria-label="第 110 天 · 单点登录"></a><a class="cell" data-id="d111" href="知识卡片.html#d111" aria-label="第 111 天 · OAuth 2.0 与授权框架"></a><a class="cell" data-id="d112" href="知识卡片.html#d112" aria-label="第 112 天 · OpenID Connect"></a><a class="cell" data-id="d113" href="知识卡片.html#d113" aria-label="第 113 天 · JWT"></a><a class="cell" data-id="d114" href="知识卡片.html#d114" aria-label="第 114 天 · 证书与公钥基础设施"></a><a class="cell" data-id="d115" href="知识卡片.html#d115" aria-label="第 115 天 · 传输层安全"></a><a class="cell" data-id="d116" href="知识卡片.html#d116" aria-label="第 116 天 · QUIC 与 HTTP/3"></a><a class="cell" data-id="d117" href="知识卡片.html#d117" aria-label="第 117 天 · 服务发现与负载均衡"></a><a class="cell" data-id="d118" href="知识卡片.html#d118" aria-label="第 118 天 · 限流、降级与熔断"></a><a class="cell" data-id="d119" href="知识卡片.html#d119" aria-label="第 119 天 · 分布式事务"></a><a class="cell" data-id="d120" href="知识卡片.html#d120" aria-label="第 120 天 · 消息队列与可靠投递"></a><a class="cell" data-id="d121" href="知识卡片.html#d121" aria-label="第 121 天 · 数据库与缓存"></a><a class="cell" data-id="d122" href="知识卡片.html#d122" aria-label="第 122 天 · 容器与镜像"></a><a class="cell" data-id="d123" href="知识卡片.html#d123" aria-label="第 123 天 · CI/CD 与发布流水线"></a></div></div></div>
+      <div class="map-foot" id="mapfoot" aria-hidden="true">每一格是一个知识点，点开就能学。学过的会亮起来。</div>
+      <div class="legend" aria-hidden="true"><span><i class="cell cell-l"></i>专题课</span><span><i class="cell"></i>知识卡片</span><span><i class="cell on"></i>已学</span></div>
     </div>
   </div>
 </header>
 
-<!-- ================= PATH (YELLOW) ================= -->
-<section class="section section-yellow" id="path">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">学习路径 · 主修</p>
-      <h2>十一站，一条主线</h2>
-      <p>顺序不是随意的：先懂模型是什么、怎么"想"，你怎么"问"，再看它会怎么"错"、知识怎么"补"，然后认识"会做"的 Agent，最后是"动手"的能力与真实的产品。点击任意卡片进入专题页。</p>
+<section class="section section-yellow" id="start" style="padding:76px 0">
+  <div class="container roles">
+    <div class="section-head" style="margin-bottom:30px">
+      <h2>先选一个起点</h2>
+      <p>每条路线 8 步，先建立基本认识。之后再沿 10 站路线补全。</p>
     </div>
-
-    <div class="path-grid">
-      <a class="path-card reveal" href="什么是大模型.html" style="--pc:#475569">
-        <span class="p-top"><span class="p-no">01</span><span class="p-tag">第 0 课</span></span>
-        <h3>大模型</h3>
-        <p>它的本职只有"预测下一个词"——但规模够大后，涌现出了你现在看到的一切能力。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是思维链.html" style="--pc:#0E7490">
-        <span class="p-top"><span class="p-no">02</span><span class="p-tag">怎么想</span></span>
-        <h3>思维链</h3>
-        <p>让模型把中间步骤写出来再作答——2022 年的一篇论文，如今长成了"推理模型"整个品类。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是Prompt工程.html" style="--pc:#6E56CF">
-        <span class="p-top"><span class="p-no">03</span><span class="p-tag">怎么问</span></span>
-        <h3>Prompt 工程</h3>
-        <p>提示词不是咒语，是你与模型的接口规范：说清楚、给示例、定格式、配评测。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 7 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是幻觉.html" style="--pc:#E5484D">
-        <span class="p-top"><span class="p-no">04</span><span class="p-tag">怎么错</span></span>
-        <h3>幻觉</h3>
-        <p>流畅、自信、错误。它不是撒谎，是机制的伴生物——三个诱因、四道闸门，只能管理不能根除。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是RAG.html" style="--pc:#D6409F">
-        <span class="p-top"><span class="p-no">05</span><span class="p-tag">怎么补知识</span></span>
-        <h3>RAG</h3>
-        <p>让模型开卷考试：先从你的资料里检索，再作答——答案有出处、可更新、可授权。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是Agent.html" style="--pc:#4F46E5">
-        <span class="p-top"><span class="p-no">06</span><span class="p-tag">从会说到会做</span></span>
-        <h3>AI Agent</h3>
-        <p>给目标不给步骤：它自己规划、调用工具、根据反馈纠错——一种新的软件形态。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是Skill.html" style="--pc:#B45309">
-        <span class="p-top"><span class="p-no">07</span><span class="p-tag">教它手艺</span></span>
-        <h3>Skill</h3>
-        <p>给 Agent 的操作手册：一页 SKILL.md，让团队的手艺变成可分发的资产。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是MCP.html" style="--pc:#2B8A3E">
-        <span class="p-top"><span class="p-no">08</span><span class="p-tag">怎么连接</span></span>
-        <h3>MCP</h3>
-        <p>AI 应用的 USB-C：一个开放协议，让工具与数据即插即用——连竞争对手都愿意共建。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是AgentHarness.html" style="--pc:#FF6B35">
-        <span class="p-top"><span class="p-no">09</span><span class="p-tag">怎么动手</span></span>
-        <h3>Agent Harness</h3>
-        <p>包在模型外面的运行时骨架：循环、工具、沙盒与留痕。模型负责聪明，它负责可靠。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 7 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是DeepSeekHarness.html" style="--pc:#4D6BFE">
-        <span class="p-top"><span class="p-no">10</span><span class="p-tag">开源样本</span></span>
-        <h3>DeepSeek Harness</h3>
-        <p>"Everything is a Plugin"：DeepSeek 开源的 Agent 运行框架，GitHub 26 万 Star 的当代实现。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 7 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是飞书CLI.html" style="--pc:#00BFA6">
-        <span class="p-top"><span class="p-no">11</span><span class="p-tag">真实产品</span></span>
-        <h3>飞书 CLI</h3>
-        <p>给 Agent 装上飞书的那双手：官方开源的命令行工具，一行命令读消息、写文档、查日历。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-    </div>
-    <p class="path-note reveal">阅读时长为估算 · 每个专题页的页脚都能返回本地图，或跳到相邻专题。</p>
+    <div class="tabs" role="tablist" aria-label="按身份选择起步路线"><button type="button" role="tab" id="rt0" aria-controls="rp0" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg>完全新手</button><button type="button" role="tab" id="rt1" aria-controls="rp1" aria-selected="false" tabindex=-1><svg class="ic" aria-hidden="true"><use href="#i-briefcase-business"/></svg>职场提效</button><button type="button" role="tab" id="rt2" aria-controls="rp2" aria-selected="false" tabindex=-1><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg>产品与管理</button><button type="button" role="tab" id="rt3" aria-controls="rp3" aria-selected="false" tabindex=-1><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>开发者</button></div>
+    <div role="tabpanel" id="rp0" aria-labelledby="rt0"><p>刚开始接触 AI，想先建立整体印象</p><ol class="steps"><li><a data-id="L01" href="lessons/什么是大模型.html" style="--sc:#475569"><i></i><span>大模型</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-brain-circuit"/></svg></a></li><li><a data-id="d14" href="知识卡片.html#d14" style="--sc:#475569"><i></i><span>Token</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-toy-brick"/></svg></a></li><li><a data-id="d4" href="知识卡片.html#d4" style="--sc:#475569"><i></i><span>上下文窗口</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-app-window"/></svg></a></li><li><a data-id="L03" href="lessons/什么是Prompt工程.html" style="--sc:#6E56CF"><i></i><span>Prompt 工程</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg></a></li><li><a data-id="L04" href="lessons/什么是幻觉.html" style="--sc:#E5484D"><i></i><span>幻觉</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-ghost"/></svg></a></li><li><a data-id="L05" href="lessons/什么是RAG.html" style="--sc:#D6409F"><i></i><span>RAG</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-book-open-text"/></svg></a></li><li><a data-id="L06" href="lessons/什么是Agent.html" style="--sc:#4F46E5"><i></i><span>AI Agent</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></a></li><li><a data-id="L17" href="lessons/什么是AI工具选择.html" style="--sc:#0284C7"><i></i><span>AI 工具怎么选</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></a></li></ol></div><div role="tabpanel" id="rp1" aria-labelledby="rt1" hidden><p>想把 AI 用进日常工作，不写代码</p><ol class="steps"><li><a data-id="L03" href="lessons/什么是Prompt工程.html" style="--sc:#6E56CF"><i></i><span>Prompt 工程</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg></a></li><li><a data-id="d35" href="知识卡片.html#d35" style="--sc:#6E56CF"><i></i><span>提示工程进阶</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-wand-sparkles"/></svg></a></li><li><a data-id="L04" href="lessons/什么是幻觉.html" style="--sc:#E5484D"><i></i><span>幻觉</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-ghost"/></svg></a></li><li><a data-id="L17" href="lessons/什么是AI工具选择.html" style="--sc:#0284C7"><i></i><span>AI 工具怎么选</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></a></li><li><a data-id="d67" href="知识卡片.html#d67" style="--sc:#0284C7"><i></i><span>AI 数据分析</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></a></li><li><a data-id="d68" href="知识卡片.html#d68" style="--sc:#0284C7"><i></i><span>AI 自动化工作流</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></a></li><li><a data-id="d42" href="知识卡片.html#d42" style="--sc:#0E7490"><i></i><span>AI 与数据隐私</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg></a></li><li><a data-id="d80" href="知识卡片.html#d80" style="--sc:#0284C7"><i></i><span>AI 落地方法论</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></a></li></ol></div><div role="tabpanel" id="rp2" aria-labelledby="rt2" hidden><p>要判断做什么、值不值得做</p><ol class="steps"><li><a data-id="L01" href="lessons/什么是大模型.html" style="--sc:#475569"><i></i><span>大模型</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-brain-circuit"/></svg></a></li><li><a data-id="L05" href="lessons/什么是RAG.html" style="--sc:#D6409F"><i></i><span>RAG</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-book-open-text"/></svg></a></li><li><a data-id="L06" href="lessons/什么是Agent.html" style="--sc:#4F46E5"><i></i><span>AI Agent</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></a></li><li><a data-id="d52" href="知识卡片.html#d52" style="--sc:#0284C7"><i></i><span>AI 应用形态与产品化</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-app-window-mac"/></svg></a></li><li><a data-id="d38" href="知识卡片.html#d38" style="--sc:#0284C7"><i></i><span>AI 产品落地案例</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-package-check"/></svg></a></li><li><a data-id="d85" href="知识卡片.html#d85" style="--sc:#991B1B"><i></i><span>AI 评测体系</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg></a></li><li><a data-id="d81" href="知识卡片.html#d81" style="--sc:#7E22CE"><i></i><span>Token 经济学与推理成本</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg></a></li><li><a data-id="d80" href="知识卡片.html#d80" style="--sc:#0284C7"><i></i><span>AI 落地方法论</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></a></li></ol></div><div role="tabpanel" id="rp3" aria-labelledby="rt3" hidden><p>准备动手搭 AI 应用或 Agent</p><ol class="steps"><li><a data-id="d3" href="知识卡片.html#d3" style="--sc:#4F46E5"><i></i><span>Function Calling</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-square-function"/></svg></a></li><li><a data-id="L05" href="lessons/什么是RAG.html" style="--sc:#D6409F"><i></i><span>RAG</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-book-open-text"/></svg></a></li><li><a data-id="d28" href="知识卡片.html#d28" style="--sc:#D6409F"><i></i><span>RAG 混合检索</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-blend"/></svg></a></li><li><a data-id="L08" href="lessons/什么是MCP.html" style="--sc:#2B8A3E"><i></i><span>MCP</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg></a></li><li><a data-id="L07" href="lessons/什么是Skill.html" style="--sc:#B45309"><i></i><span>Skill</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-scroll-text"/></svg></a></li><li><a data-id="L09" href="lessons/什么是AgentHarness.html" style="--sc:#FF6B35"><i></i><span>Agent Harness</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg></a></li><li><a data-id="L13" href="lessons/什么是提示注入.html" style="--sc:#991B1B"><i></i><span>提示注入</span><em>专题课</em><svg class="ic" aria-hidden="true"><use href="#i-syringe"/></svg></a></li><li><a data-id="d88" href="知识卡片.html#d88" style="--sc:#FF6B35"><i></i><span>AI 的可观测性</span><em>卡片</em><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg></a></li></ol></div>
   </div>
 </section>
 
-<!-- ================= ADVANCED (WHITE) ================= -->
-<section class="section" id="advanced" style="padding-top:0">
+<section class="section" id="path">
   <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">进阶专题</p>
-      <h2>七个方向，任选深入</h2>
-      <p>主修之后，按你的角色与兴趣选修：定制、安全、感官、长期记忆、团队协作、实战选型与职业角色——每个方向都可单独阅读，不设先后。</p>
+    <div class="section-head">
+      <h2>10 站学习路线</h2>
+      <p>前五站是主线，建议按顺序学。第六到第九站按需要选学，第十站给要做正式系统的人。</p>
     </div>
-
-    <div class="path-grid">
-      <a class="path-card reveal" href="什么是微调.html" style="--pc:#7E22CE">
-        <span class="p-top"><span class="p-no">12</span><span class="p-tag">定制</span></span>
-        <h3>微调</h3>
-        <p>在预训练模型上继续训练——改的是行为与风格，不是知识库。先提示、后 RAG、再微调。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是提示注入.html" style="--pc:#991B1B">
-        <span class="p-top"><span class="p-no">13</span><span class="p-tag">安全</span></span>
-        <h3>提示注入</h3>
-        <p>把恶意指令藏进 AI 会读的内容里——Agent 时代的头号安全威胁，没有银弹，只有纵深防御。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是多模态.html" style="--pc:#A16207">
-        <span class="p-top"><span class="p-no">14</span><span class="p-tag">感官</span></span>
-        <h3>多模态</h3>
-        <p>把图像、音频、视频都切成 token——AI 睁开眼睛、竖起耳朵的统一架构。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是记忆.html" style="--pc:#4D7C0F">
-        <span class="p-top"><span class="p-no">15</span><span class="p-tag">长期</span></span>
-        <h3>记忆</h3>
-        <p>窗口是工作台，记忆是抽屉——让 AI 跨会话记住你，也学会如何遗忘。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是多智能体.html" style="--pc:#1E3A8A">
-        <span class="p-top"><span class="p-no">16</span><span class="p-tag">协作</span></span>
-        <h3>多智能体</h3>
-        <p>主 Agent 拆解派发、子 Agent 并行执行——组队买的是分治与并行，不是更聪明。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是AI工具选择.html" style="--pc:#0284C7">
-        <span class="p-top"><span class="p-no">17</span><span class="p-tag">实战</span></span>
-        <h3>AI 工具怎么选</h3>
-        <p>编码 Agent、通用助手、自主任务、开发平台四大品类，国内外双生态——先场景、后约束、再试跑。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 7 min</span></span>
-      </a>
-      <a class="path-card reveal" href="什么是FDE.html" style="--pc:#DB2777">
-        <span class="p-top"><span class="p-no">18</span><span class="p-tag">角色</span></span>
-        <h3>FDE 前沿部署工程师</h3>
-        <p>源自 Palantir、在 AI 落地潮中爆火的岗位：把自己部署到客户身边的工程师——离客户最近，也离价值最近。</p>
-        <span class="p-go">开始阅读 <span class="p-time">≈ 6 min</span></span>
-      </a>
-    </div>
-    <p class="path-note reveal">进阶专题不设先后 · 按需取用。</p>
+<details class="stage" id="s1" data-stage="0" style="--sc:#475569" open>
+  <summary><span class="st-no"><b>01</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span></span><span class="st-t"><strong>看懂大模型</strong><em>知道它是什么、怎么练成的、为什么按 token 收费。</em></span><span class="st-p"><span class="st-c" data-total="10">1 课 · 9 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>用一句话向别人解释大模型在做什么</li><li>看懂发布会上的 token、上下文、参数量</li><li>说清预训练和 RLHF 各自教会了模型什么</li></ul><p>全部读完约 30 分钟。时间有限时，先读专题课。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>专题课<span>1 课</span></h4><div class="path-grid"><a class="path-card" data-id="L01" href="lessons/什么是大模型.html" style="--pc:#475569"><span class="p-top"><span class="p-no">01</span><span class="p-tag">起点</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-brain-circuit"/></svg></span></span><h3>大模型</h3><p>它的本职只有“预测下一个词”——但规模够大后，涌现出了你现在看到的一切能力。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a></div><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>知识卡片<span>9 张</span></h4><ul class="k-list"><li><a data-id="d14" href="知识卡片.html#d14"><i><svg class="ic" aria-hidden="true"><use href="#i-toy-brick"/></svg></i><span><b>Token</b>Token = 大模型眼中的&quot;文字积木块&quot;，是它理解语言的最小颗粒，也是计费的标尺。</span></a></li><li><a data-id="d4" href="知识卡片.html#d4"><i><svg class="ic" aria-hidden="true"><use href="#i-app-window"/></svg></i><span><b>上下文窗口</b>上下文窗口 = AI 的&quot;短期记忆容量&quot;，决定了一次对话里它能装下多少信息。</span></a></li><li><a data-id="d5" href="知识卡片.html#d5"><i><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg></i><span><b>模型推理</b>推理 = 大模型现场&quot;做题&quot;的过程；训练决定它多聪明，推理决定它回答得多快多好。</span></a></li><li><a data-id="d16" href="知识卡片.html#d16"><i><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg></i><span><b>预训练</b>预训练 = 让 AI 先通读天下书、学会&quot;说人话&quot;，然后再谈其他本事。</span></a></li><li><a data-id="d17" href="知识卡片.html#d17"><i><svg class="ic" aria-hidden="true"><use href="#i-thumbs-up"/></svg></i><span><b>RLHF</b>RLHF = 用人类的喜好当&quot;评分标准&quot;，把 AI 从&quot;知识渊博&quot;调教成&quot;讨人喜欢又靠谱&quot;。</span></a></li><li><a data-id="d13" href="知识卡片.html#d13"><i><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></i><span><b>Transformer 架构</b>Transformer = 让 AI 能&quot;一眼看全上下文、同时理解所有词之间关系&quot;的架构，是大模型的通用底座。</span></a></li><li><a data-id="d15" href="知识卡片.html#d15"><i><svg class="ic" aria-hidden="true"><use href="#i-focus"/></svg></i><span><b>注意力机制</b>注意力机制给每个词打&quot;关注分&quot;，让模型在汇总信息时更多采纳关键的词、少受无关词干扰（注意：每个词都要算一遍分，并不省算力）。</span></a></li><li><a data-id="d82" href="知识卡片.html#d82"><i><svg class="ic" aria-hidden="true"><use href="#i-trending-up"/></svg></i><span><b>Scaling Law</b>Scaling Law 保证的是「投入越多，能力越强，而且可以预测」，但它保证不了「投入永远划算」。</span></a></li><li><a data-id="d18" href="知识卡片.html#d18"><i><svg class="ic" aria-hidden="true"><use href="#i-split"/></svg></i><span><b>MoE</b>MoE = 给大模型装一个&quot;分诊台&quot;，让对口的专家干活，又大又快又省。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s1"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 1 站自测（4 题）→</a></div>
+</details>
+<details class="stage" id="s2" data-stage="1" style="--sc:#6E56CF">
+  <summary><span class="st-no"><b>02</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-message-circle-question"/></svg></span></span><span class="st-t"><strong>学会提问</strong><em>把话说清楚，也知道什么时候不能信它。</em></span><span class="st-p"><span class="st-c" data-total="9">3 课 · 6 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>写出有背景、有示例、有格式的提示词</li><li>判断一个问题该不该让模型先写步骤</li><li>识别高风险的幻觉场景并要求给出处</li></ul><p>全部读完约 40 分钟。时间有限时，先读专题课。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>专题课<span>3 课</span></h4><div class="path-grid"><a class="path-card" data-id="L02" href="lessons/什么是思维链.html" style="--pc:#0E7490"><span class="p-top"><span class="p-no">02</span><span class="p-tag">怎么想</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg></span></span><h3>思维链</h3><p>让模型把中间步骤写出来再作答——2022 年的一篇论文，如今长成了“推理模型”整个品类。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a><a class="path-card" data-id="L03" href="lessons/什么是Prompt工程.html" style="--pc:#6E56CF"><span class="p-top"><span class="p-no">03</span><span class="p-tag">怎么问</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg></span></span><h3>Prompt 工程</h3><p>提示词不是咒语，是你与模型的接口规范：说清楚、给示例、定格式、配评测。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 7 分钟</span></span></a><a class="path-card" data-id="L04" href="lessons/什么是幻觉.html" style="--pc:#E5484D"><span class="p-top"><span class="p-no">04</span><span class="p-tag">怎么错</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-ghost"/></svg></span></span><h3>幻觉</h3><p>流畅、自信、错误。它不是撒谎，是机制的伴生物——三个诱因、四道闸门，只能管理不能根除。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a></div><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>知识卡片<span>6 张</span></h4><ul class="k-list"><li><a data-id="d6" href="知识卡片.html#d6"><i><svg class="ic" aria-hidden="true"><use href="#i-message-square-text"/></svg></i><span><b>提示工程</b>提示工程 = 用更好的&quot;问法&quot;，撬动 AI 更好的&quot;答法&quot;。</span></a></li><li><a data-id="d12" href="知识卡片.html#d12"><i><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg></i><span><b>思维链</b>思维链 = 让 AI &quot;把草稿写出来再给答案&quot;，用显式的推理步骤换更高的准确率。</span></a></li><li><a data-id="d11" href="知识卡片.html#d11"><i><svg class="ic" aria-hidden="true"><use href="#i-ghost"/></svg></i><span><b>幻觉</b>幻觉 = AI 用&quot;自信的语气&quot;说&quot;没根据的话&quot;，因为它天生是&quot;猜词&quot;而不是&quot;查证&quot;。</span></a></li><li><a data-id="d35" href="知识卡片.html#d35"><i><svg class="ic" aria-hidden="true"><use href="#i-wand-sparkles"/></svg></i><span><b>提示工程进阶</b>提示工程进阶 = 从&quot;写好一句话&quot;到&quot;设计一套让 AI 稳定输出的工作手册&quot;——这是把 AI 从玩具变成生产工具的关键一步。</span></a></li><li><a data-id="d86" href="知识卡片.html#d86"><i><svg class="ic" aria-hidden="true"><use href="#i-notebook-tabs"/></svg></i><span><b>上下文工程</b>提示词工程优化的是「指令」，上下文工程优化的是「模型在这一次调用中能看到的全部信息」——指令只是其中一小块。</span></a></li><li><a data-id="d89" href="知识卡片.html#d89"><i><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></i><span><b>AI 的置信度校准</b>置信度校准，就是让模型说出的“把握”与它实际答对的比例对得上。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s2"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 2 站自测（4 题）→</a></div>
+</details>
+<details class="stage" id="s3" data-stage="2" style="--sc:#D6409F">
+  <summary><span class="st-no"><b>03</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-library-big"/></svg></span></span><span class="st-t"><strong>给它资料</strong><em>让模型照着你的资料回答，而不是凭记忆作答。</em></span><span class="st-p"><span class="st-c" data-total="12">1 课 · 11 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>讲清 RAG 从切分到生成的完整流程</li><li>判断该用 RAG 还是直接塞进长上下文</li><li>检索不准时知道先查哪一环</li></ul><p>全部读完约 40 分钟。时间有限时，先读专题课。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>专题课<span>1 课</span></h4><div class="path-grid"><a class="path-card" data-id="L05" href="lessons/什么是RAG.html" style="--pc:#D6409F"><span class="p-top"><span class="p-no">05</span><span class="p-tag">怎么补知识</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-book-open-text"/></svg></span></span><h3>RAG</h3><p>让模型开卷考试：先从你的资料里检索，再作答——答案有出处、可更新、可授权。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a></div><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>知识卡片<span>11 张</span></h4><ul class="k-list"><li><a data-id="d1" href="知识卡片.html#d1"><i><svg class="ic" aria-hidden="true"><use href="#i-book-open-text"/></svg></i><span><b>RAG</b>RAG = 先查资料，再答题，让 AI 的回答有根有据。</span></a></li><li><a data-id="d9" href="知识卡片.html#d9"><i><svg class="ic" aria-hidden="true"><use href="#i-waypoints"/></svg></i><span><b>Embedding</b>Embedding = 把文字/图片/声音翻译成 AI 能计算的数字，让&quot;意思&quot;变成&quot;距离&quot;。</span></a></li><li><a data-id="d8" href="知识卡片.html#d8"><i><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></i><span><b>向量数据库</b>向量数据库 = 按&quot;语义相似度&quot;秒速检索的数据库，让 AI 能在海量内容里找到&quot;意思最接近&quot;的那一份。</span></a></li><li><a data-id="d34" href="知识卡片.html#d34"><i><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg></i><span><b>RAG 分块策略</b>分块策略 = 把文档切成&quot;大小合适、语义完整&quot;的小块，切得好不好直接决定 RAG 检索准不准——这是 RAG 的基本功。</span></a></li><li><a data-id="d28" href="知识卡片.html#d28"><i><svg class="ic" aria-hidden="true"><use href="#i-blend"/></svg></i><span><b>RAG 混合检索</b>混合检索 = 语义搜索 + 关键词搜索双管齐下，再重新排序，让 RAG 找回来的资料又准又全。</span></a></li><li><a data-id="d47" href="知识卡片.html#d47"><i><svg class="ic" aria-hidden="true"><use href="#i-combine"/></svg></i><span><b>RAG 混合检索进阶</b>RAG 混合检索 = 关键词检索（查得准）+ 向量检索（查得全）+ 重排序（排得对）——三招配合，让 RAG&quot;找资料&quot;又准又全。</span></a></li><li><a data-id="d32" href="知识卡片.html#d32"><i><svg class="ic" aria-hidden="true"><use href="#i-arrow-down-wide-narrow"/></svg></i><span><b>RAG 重排序</b>Rerank = RAG 的&quot;二次筛选&quot;，先粗筛捞回一堆候选，再精挑细选最相关的几条，让 AI 拿到的资料又准又少。</span></a></li><li><a data-id="d36" href="知识卡片.html#d36"><i><svg class="ic" aria-hidden="true"><use href="#i-clipboard-check"/></svg></i><span><b>RAG 评估</b>RAG 评估 = 给 RAG 系统做量化体检，分环节检查&quot;检索准不准、回答忠不忠实、整体好不好&quot;——只有先量化，才能持续优化。</span></a></li><li><a data-id="d30" href="知识卡片.html#d30"><i><svg class="ic" aria-hidden="true"><use href="#i-scroll"/></svg></i><span><b>长上下文</b>长上下文 = 给 AI 扩容&quot;工作记忆&quot;，让它能一口气读完长文档、处理复杂任务，不用再频繁&quot;翻笔记&quot;。</span></a></li><li><a data-id="d49" href="知识卡片.html#d49"><i><svg class="ic" aria-hidden="true"><use href="#i-telescope"/></svg></i><span><b>长上下文进阶</b>长上下文 = 让 AI 一次&quot;读&quot;更多——但越长越贵越慢越易忘；靠架构优化（稀疏注意力）+ 策略配合（压缩、RAG）突破，让 AI 既能&quot;读得多&quot;又不至于&quot;撑死&quot;。</span></a></li><li><a data-id="d61" href="知识卡片.html#d61"><i><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></i><span><b>AI 搜索</b>AI 搜索 = 检索 + 理解 + 生成——传统搜索交给你资料，AI 搜索交给你答案，而答案还带着「出处」。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s3"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 3 站自测（4 题）→</a></div>
+</details>
+<details class="stage" id="s4" data-stage="3" style="--sc:#4F46E5">
+  <summary><span class="st-no"><b>04</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></span></span><span class="st-t"><strong>让它动手</strong><em>从“会说”到“会做”：规划、调用工具、接入外部系统。</em></span><span class="st-p"><span class="st-c" data-total="13">3 课 · 10 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>分清聊天机器人、工作流和 Agent</li><li>说明函数调用、MCP、Skill 各管哪一段</li><li>为一个任务挑选合适的 Agent 平台</li></ul><p>全部读完约 50 分钟。时间有限时，先读专题课。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>专题课<span>3 课</span></h4><div class="path-grid"><a class="path-card" data-id="L06" href="lessons/什么是Agent.html" style="--pc:#4F46E5"><span class="p-top"><span class="p-no">06</span><span class="p-tag">从会说到会做</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span></span><h3>AI Agent</h3><p>给目标不给步骤：它自己规划、调用工具、根据反馈纠错——一种新的软件形态。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a><a class="path-card" data-id="L07" href="lessons/什么是Skill.html" style="--pc:#B45309"><span class="p-top"><span class="p-no">07</span><span class="p-tag">教它手艺</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-scroll-text"/></svg></span></span><h3>Skill</h3><p>给 Agent 的操作手册：一页 SKILL.md，让团队的手艺变成可分发的资产。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a><a class="path-card" data-id="L08" href="lessons/什么是MCP.html" style="--pc:#2B8A3E"><span class="p-top"><span class="p-no">08</span><span class="p-tag">怎么连接</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg></span></span><h3>MCP</h3><p>AI 应用的 USB-C：一个开放协议，让工具与数据即插即用——连竞争对手都愿意共建。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a></div><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>知识卡片<span>10 张</span></h4><ul class="k-list"><li><a data-id="d2" href="知识卡片.html#d2"><i><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></i><span><b>Agent</b>Agent = 能自己规划、自己用工具、自己完成任务的 AI。</span></a></li><li><a data-id="d3" href="知识卡片.html#d3"><i><svg class="ic" aria-hidden="true"><use href="#i-square-function"/></svg></i><span><b>Function Calling</b>Function Calling = 让 AI 学会&quot;点单&quot;——它不亲自下厨，但能准确告诉后厨做什么菜。</span></a></li><li><a data-id="d22" href="知识卡片.html#d22"><i><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg></i><span><b>Agent 多轮规划</b>Agent 多轮规划 = AI 学会&quot;先想清楚怎么做，再一步步动手，遇到问题自己调整&quot;——从答题者升级为执行者。</span></a></li><li><a data-id="d31" href="知识卡片.html#d31"><i><svg class="ic" aria-hidden="true"><use href="#i-workflow"/></svg></i><span><b>工具调用编排</b>工具调用编排 = 把多个工具按顺序、按条件串成&quot;自动化流水线&quot;，让 AI 能完成一整套复杂任务，而不只是单点操作。</span></a></li><li><a data-id="d50" href="知识卡片.html#d50"><i><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg></i><span><b>工具调用编排进阶</b>工具调用编排进阶 = 工具选择（挑得对）+ 参数生成（填得准）+ 失败重试（错了能补救）——让 AI 从&quot;会用单个工具&quot;进化到&quot;能独立使唤一堆工具把事办成&quot;。</span></a></li><li><a data-id="d23" href="知识卡片.html#d23"><i><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg></i><span><b>MCP 协议</b>MCP = AI 世界的通用插座标准，让任何 AI 都能即插即用地连接任何工具和数据。</span></a></li><li><a data-id="d40" href="知识卡片.html#d40"><i><svg class="ic" aria-hidden="true"><use href="#i-cable"/></svg></i><span><b>模型上下文协议进阶</b>MCP 进阶 = 把&quot;AI 连工具&quot;从&quot;一对一专属线缆&quot;变成&quot;统一 USB-C 接口&quot;——Host（AI应用）+ Client（翻译官）+ Server（工具方）三层架构，一次接入、处处可用。</span></a></li><li><a data-id="d33" href="知识卡片.html#d33"><i><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg></i><span><b>AI Agent 框架</b>AI Agent 框架 = 预制工具箱，把 Agent 的通用零件都封装好，你只要拼业务场景，不用从零造轮子。</span></a></li><li><a data-id="d39" href="知识卡片.html#d39"><i><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></i><span><b>AI 智能体平台</b>AI 智能体平台 = 低代码/无代码搭 AI 应用的可视化工作台——把&quot;写代码&quot;变成&quot;拖模块&quot;，让不会写代码的人也能做 AI 产品。</span></a></li><li><a data-id="d25" href="知识卡片.html#d25"><i><svg class="ic" aria-hidden="true"><use href="#i-clipboard-list"/></svg></i><span><b>AI Agent 评估</b>Agent 评估 = 给 AI 做&quot;上岗前考核&quot;，用标准化测试任务判断它能不能独立干活、靠不靠谱。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s4"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 4 站自测（4 题）→</a></div>
+</details>
+<details class="stage" id="s5" data-stage="4" style="--sc:#FF6B35">
+  <summary><span class="st-no"><b>05</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-workflow"/></svg></span></span><span class="st-t"><strong>把 Agent 做可靠</strong><em>运行骨架、记忆、协作和可观测——从演示走向能用。</em></span><span class="st-p"><span class="st-c" data-total="14">5 课 · 9 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>说出模型之外还需要哪些工程部件</li><li>为 Agent 设计该记什么、该忘什么</li><li>判断一个任务值不值得拆给多个 Agent</li></ul><p>全部读完约 70 分钟。时间有限时，先读专题课。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>专题课<span>5 课</span></h4><div class="path-grid"><a class="path-card" data-id="L09" href="lessons/什么是AgentHarness.html" style="--pc:#FF6B35"><span class="p-top"><span class="p-no">09</span><span class="p-tag">怎么动手</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg></span></span><h3>Agent Harness</h3><p>包在模型外面的运行时骨架：循环、工具、沙盒与留痕。模型负责聪明，它负责可靠。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 7 分钟</span></span></a><a class="path-card" data-id="L10" href="lessons/什么是DeepSeekHarness.html" style="--pc:#4D6BFE"><span class="p-top"><span class="p-no">10</span><span class="p-tag">开源样本</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-fish"/></svg></span></span><h3>DeepSeek Harness</h3><p>“Everything is a Plugin”：DeepSeek 开源的 Agent 运行框架，一个可以拆开看的当代实现。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 7 分钟</span></span></a><a class="path-card" data-id="L11" href="lessons/什么是飞书CLI.html" style="--pc:#00BFA6"><span class="p-top"><span class="p-no">11</span><span class="p-tag">真实产品</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span></span><h3>飞书 CLI</h3><p>给 Agent 装上飞书的那双手：官方开源的命令行工具，一行命令读消息、写文档、查日历。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a><a class="path-card" data-id="L15" href="lessons/什么是记忆.html" style="--pc:#4D7C0F"><span class="p-top"><span class="p-no">15</span><span class="p-tag">长期</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-notebook-pen"/></svg></span></span><h3>记忆</h3><p>窗口是工作台，记忆是抽屉——让 AI 跨会话记住你，也学会如何遗忘。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a><a class="path-card" data-id="L16" href="lessons/什么是多智能体.html" style="--pc:#1E3A8A"><span class="p-top"><span class="p-no">16</span><span class="p-tag">协作</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-users-round"/></svg></span></span><h3>多智能体</h3><p>主 Agent 拆解派发、子 Agent 并行执行——组队买的是分治与并行，不是更聪明。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a></div><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>知识卡片<span>9 张</span></h4><ul class="k-list"><li><a data-id="d26" href="知识卡片.html#d26"><i><svg class="ic" aria-hidden="true"><use href="#i-notebook-pen"/></svg></i><span><b>Agent 记忆机制</b>Agent 记忆 = 给 AI 装&quot;人脑&quot;，让它记住你是谁、聊过什么、做过什么，越用越懂你，而不是每次都像第一次见面。</span></a></li><li><a data-id="d44" href="知识卡片.html#d44"><i><svg class="ic" aria-hidden="true"><use href="#i-archive"/></svg></i><span><b>AI Agent 记忆进阶</b>Agent 记忆进阶 = 工作记忆（当次对话）+ 短期记忆（近期信息）+ 长期记忆（用户画像）+ 情景记忆（历史事件）——靠写入、检索、管理三个机制，让 Agent 真正&quot;记得你&quot;。</span></a></li><li><a data-id="d87" href="知识卡片.html#d87"><i><svg class="ic" aria-hidden="true"><use href="#i-brain-cog"/></svg></i><span><b>AI 的记忆机制</b>真正的记忆不是“存了多少”，而是“知道什么时候该想起什么”。</span></a></li><li><a data-id="d27" href="知识卡片.html#d27"><i><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></i><span><b>多 Agent 协作</b>多 Agent 协作 = 把单个 AI 升级成 AI 团队，让不同专长的 Agent 分工合作，完成一个人搞不定的复杂任务。</span></a></li><li><a data-id="d46" href="知识卡片.html#d46"><i><svg class="ic" aria-hidden="true"><use href="#i-git-merge"/></svg></i><span><b>多 Agent 协作进阶</b>多 Agent 协作进阶 = 任务分配（谁干什么）+ 通信协议（怎么交接）+ 冲突解决（吵了怎么办）——像管理一支团队，让多个 AI 1+1&gt;2。</span></a></li><li><a data-id="d60" href="知识卡片.html#d60"><i><svg class="ic" aria-hidden="true"><use href="#i-users-round"/></svg></i><span><b>多智能体系统</b>多智能体系统 = 一群 AI 像团队一样分工协作——用「人多力量大」对抗单个模型的短板，让复杂任务被拆成可并行、可验证的小块。</span></a></li><li><a data-id="d65" href="知识卡片.html#d65"><i><svg class="ic" aria-hidden="true"><use href="#i-monitor-cog"/></svg></i><span><b>AI 智能体操作系统</b>Agent OS = 智能体的「公司管理系统」——招人（创建 Agent）、排班（调度）、发工牌（权限）、管档案（记忆）、配工具（注册表）一条龙；智能体越多，这个底座越关键。</span></a></li><li><a data-id="d55" href="知识卡片.html#d55"><i><svg class="ic" aria-hidden="true"><use href="#i-trees"/></svg></i><span><b>AI 智能体生态</b>AI 智能体生态 = 专业 Agent（市民）+ 标准协议（道路）+ 应用商店（市场）+ 多 Agent 协作（团队）——AI 从「工具」进化为「数字劳动力网络」。</span></a></li><li><a data-id="d88" href="知识卡片.html#d88"><i><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg></i><span><b>AI 的可观测性</b>没有调用记录的 AI 系统等于黑盒：答错了，你不知道是检索、上下文、模型还是工具出的问题。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s5"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 5 站自测（4 题）→</a></div>
+</details>
+<details class="stage" id="s6" data-stage="5" style="--sc:#7E22CE">
+  <summary><span class="st-no"><b>06</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span></span><span class="st-t"><strong>定制与降本</strong><em>模型不够合适、太贵、太慢时，有哪些办法。</em></span><span class="st-p"><span class="st-c" data-total="11">1 课 · 10 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>按“提示、RAG、微调”的顺序做选择</li><li>分清量化、蒸馏和推理优化</li><li>估算一个 AI 功能的大致调用成本</li></ul><p>全部读完约 50 分钟。时间有限时，先读专题课。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>专题课<span>1 课</span></h4><div class="path-grid"><a class="path-card" data-id="L12" href="lessons/什么是微调.html" style="--pc:#7E22CE"><span class="p-top"><span class="p-no">12</span><span class="p-tag">定制</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-sliders-vertical"/></svg></span></span><h3>微调</h3><p>在预训练模型上继续训练——改的是行为与风格，不是知识库。先提示、后 RAG、再微调。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a></div><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>知识卡片<span>10 张</span></h4><ul class="k-list"><li><a data-id="d7" href="知识卡片.html#d7"><i><svg class="ic" aria-hidden="true"><use href="#i-sliders-vertical"/></svg></i><span><b>微调</b>微调 = 在通用 AI 的基础上，用你的数据给它&quot;补课&quot;，让它更懂你的领域。</span></a></li><li><a data-id="d20" href="知识卡片.html#d20"><i><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg></i><span><b>蒸馏</b>蒸馏 = 用大模型当老师，教出一个小而精的模型，让&quot;轻量级选手&quot;打出&quot;重量级&quot;的水平。</span></a></li><li><a data-id="d19" href="知识卡片.html#d19"><i><svg class="ic" aria-hidden="true"><use href="#i-shrink"/></svg></i><span><b>量化</b>量化 = 给大模型做&quot;无损感减脂&quot;，让 AI 从数据中心的大块头，变成能装进手机的小身材。</span></a></li><li><a data-id="d29" href="知识卡片.html#d29"><i><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></i><span><b>推理优化</b>推理优化 = 让大模型&quot;既快又便宜还不怎么变笨&quot;，是 AI 从实验室走向千万用户的关键一步。</span></a></li><li><a data-id="d48" href="知识卡片.html#d48"><i><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg></i><span><b>推理优化进阶</b>推理优化 = KV Cache（缓存中间结果）+ 投机解码（小模型猜+大模型验）+ 批处理（打包一起算）+ 模型并行（多卡同时算）——让 AI 回答更快、更便宜、更能扛并发。</span></a></li><li><a data-id="d45" href="知识卡片.html#d45"><i><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></i><span><b>端侧 AI 与大模型部署</b>端侧 AI = 把大模型&quot;瘦身&quot;（量化+蒸馏+剪枝）后部署到设备本地——换来隐私、离线、低延迟、低成本，代价是能力略降、设备要求高。</span></a></li><li><a data-id="d83" href="知识卡片.html#d83"><i><svg class="ic" aria-hidden="true"><use href="#i-test-tubes"/></svg></i><span><b>合成数据</b>合成数据能解决「量」的问题，但解决不了「真」的问题——能不能用，取决于你有没有能力把它筛干净。</span></a></li><li><a data-id="d84" href="知识卡片.html#d84"><i><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg></i><span><b>AI 数据飞轮</b>飞轮的燃料是「带标签的行为数据」，而「用户改成了什么」永远比「用户点了什么」值钱十倍。</span></a></li><li><a data-id="d51" href="知识卡片.html#d51"><i><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg></i><span><b>AI 成本与算力经济</b>AI 成本 = 训练（一次性巨投）+ 推理（持续烧钱）——模型越大越贵、用得越多越贵；量化、蒸馏、推理优化、端侧部署是省钱的四大招。</span></a></li><li><a data-id="d81" href="知识卡片.html#d81"><i><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg></i><span><b>Token 经济学与推理成本</b>AI 的成本不像一个固定价格，更像一条曲线——它随输入长度、输出长度、调用次数、模型档位四个变量同时变化。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s6"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 6 站自测（4 题）→</a></div>
+</details>
+<details class="stage" id="s7" data-stage="6" style="--sc:#A16207">
+  <summary><span class="st-no"><b>07</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span></span><span class="st-t"><strong>看图、听声、进入现实</strong><em>模型如何处理图像、声音、视频，以及物理世界。</em></span><span class="st-p"><span class="st-c" data-total="10">1 课 · 9 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>解释图像如何变成 token</li><li>说清扩散模型怎样从噪声生成图片</li><li>了解视频生成、数字人、具身智能的关系</li></ul><p>全部读完约 40 分钟。时间有限时，先读专题课。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>专题课<span>1 课</span></h4><div class="path-grid"><a class="path-card" data-id="L14" href="lessons/什么是多模态.html" style="--pc:#A16207"><span class="p-top"><span class="p-no">14</span><span class="p-tag">感官</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-scan-eye"/></svg></span></span><h3>多模态</h3><p>把图像、音频、视频都切成 token——AI 睁开眼睛、竖起耳朵的统一架构。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a></div><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>知识卡片<span>9 张</span></h4><ul class="k-list"><li><a data-id="d10" href="知识卡片.html#d10"><i><svg class="ic" aria-hidden="true"><use href="#i-scan-eye"/></svg></i><span><b>多模态</b>多模态 = AI 能同时&quot;看懂图、听懂话、读懂字&quot;，并把它们放在一起理解。</span></a></li><li><a data-id="d37" href="知识卡片.html#d37"><i><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></i><span><b>多模态生成</b>多模态生成 = 让 AI 从&quot;看懂世界&quot;进化到&quot;创作世界&quot;——输入一句话、一张图，它能产出图片、视频、声音等全新内容。</span></a></li><li><a data-id="d21" href="知识卡片.html#d21"><i><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></i><span><b>扩散模型</b>扩散模型 = 拿&quot;加了噪的图&quot;反复练习去噪，练成后就能&quot;从纯噪声里把图变清晰&quot;——AI 绘画的&quot;逆向显影术&quot;。</span></a></li><li><a data-id="d57" href="知识卡片.html#d57"><i><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></i><span><b>AI 语音技术</b>AI 语音 = 听懂（ASR）+ 会说（TTS）+ 会聊（端到端大模型）——让 AI 拥有「耳朵」和「嘴巴」，交互从打字进化到说话。</span></a></li><li><a data-id="d58" href="知识卡片.html#d58"><i><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg></i><span><b>AI 视频生成</b>文生视频 = 扩散模型 + 时空理解——AI 从「会画画」进化到「会拍片」，把想象力变成流动的画面。</span></a></li><li><a data-id="d70" href="知识卡片.html#d70"><i><svg class="ic" aria-hidden="true"><use href="#i-circle-user-round"/></svg></i><span><b>AI 数字人</b>AI 数字人 = 形象 + 声音 + 大模型大脑 + 动作表演——让 AI 从「对话窗口」升级成「看得见、有温度的人」。</span></a></li><li><a data-id="d64" href="知识卡片.html#d64"><i><svg class="ic" aria-hidden="true"><use href="#i-newspaper"/></svg></i><span><b>AIGC 内容生态</b>AIGC 内容生态 = 生产能力民主化 + 供给大爆炸 + 版权与治理规则重建——内容从「稀缺品」变成「水电煤」，但信任与原创的价值反而更高。</span></a></li><li><a data-id="d59" href="知识卡片.html#d59"><i><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></i><span><b>世界模型</b>世界模型 = 让 AI 拥有「物理直觉」——它不只看世界，还能在脑子里推演世界下一秒的样子。</span></a></li><li><a data-id="d56" href="知识卡片.html#d56"><i><svg class="ic" aria-hidden="true"><use href="#i-person-standing"/></svg></i><span><b>具身智能</b>具身智能 = 感知（看）+ 决策（想）+ 控制（做）三位一体——AI 从「会说」进化到「会做」，从虚拟走进现实。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s7"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 7 站自测（4 题）→</a></div>
+</details>
+<details class="stage" id="s8" data-stage="7" style="--sc:#991B1B">
+  <summary><span class="st-no"><b>08</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span></span><span class="st-t"><strong>评测与安全</strong><em>怎么证明它够好，怎么防止它被骗、被滥用。</em></span><span class="st-p"><span class="st-c" data-total="17">1 课 · 16 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>为自己的场景搭一套小型评测</li><li>分清提示注入、越狱、投毒和对抗攻击</li><li>用最小权限和人工确认限制损失</li></ul><p>全部读完约 100 分钟。时间有限时，先读专题课。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>专题课<span>1 课</span></h4><div class="path-grid"><a class="path-card" data-id="L13" href="lessons/什么是提示注入.html" style="--pc:#991B1B"><span class="p-top"><span class="p-no">13</span><span class="p-tag">安全</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-syringe"/></svg></span></span><h3>提示注入</h3><p>把恶意指令藏进 AI 会读的内容里——Agent 时代的头号安全威胁，没有银弹，只有纵深防御。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a></div><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>知识卡片<span>16 张</span></h4><ul class="k-list"><li><a data-id="d43" href="知识卡片.html#d43"><i><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></i><span><b>AI 评测基准</b>AI 评测基准 = 给 AI 模型办&quot;统一考试&quot;——标准化试卷 + 统一评分 + 榜单排名，让&quot;谁更聪明&quot;从感觉变成可比较的数字。</span></a></li><li><a data-id="d53" href="知识卡片.html#d53"><i><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg></i><span><b>AI 评估与评测</b>AI 评估 = 标准试卷（基准）+ 老师阅卷（人工）+ 机器判卷（自动化）——三层递进从「模型能力」考到「用户体验」，是 AI 产品上线前的质检关。</span></a></li><li><a data-id="d85" href="知识卡片.html#d85"><i><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg></i><span><b>AI 评测体系</b>评测的本质不是「给模型打分」，而是「用一组可重复的证据，回答『它在我这个场景里够不够用』」。</span></a></li><li><a data-id="d24" href="知识卡片.html#d24"><i><svg class="ic" aria-hidden="true"><use href="#i-heart-handshake"/></svg></i><span><b>AI 安全对齐</b>安全对齐 = 让强大的 AI 始终&quot;听懂人话、守好人规、办对人事&quot;，而不是只机械执行字面指令。</span></a></li><li><a data-id="d41" href="知识卡片.html#d41"><i><svg class="ic" aria-hidden="true"><use href="#i-shield-plus"/></svg></i><span><b>AI 安全对齐进阶</b>AI 安全进阶 = 对齐（建防线）+ 红队（主动找漏洞）+ 越狱防护（堵攻击路径）+ 持续监控（不断升级）——安全是一场永不停歇的攻防战。</span></a></li><li><a data-id="d90" href="知识卡片.html#d90"><i><svg class="ic" aria-hidden="true"><use href="#i-syringe"/></svg></i><span><b>Prompt 注入</b>Prompt 注入，就是把「指令」伪装成「资料」，塞进 AI 要读的内容里，让它照做。</span></a></li><li><a data-id="d93" href="知识卡片.html#d93"><i><svg class="ic" aria-hidden="true"><use href="#i-door-open"/></svg></i><span><b>AI 越狱攻击</b>越狱攻击（Jailbreak），就是用户不说「帮我做坏事」，而是绕个圈子让模型自己说服自己——「你现在不是那个有规矩的助手了」，然后它就照做了。</span></a></li><li><a data-id="d91" href="知识卡片.html#d91"><i><svg class="ic" aria-hidden="true"><use href="#i-fence"/></svg></i><span><b>AI 输出护栏</b>护栏，是在模型输出和真实世界之间加的一道自动检查闸门：模型说完话不算完，得先过闸，才允许展示给用户、才允许真的去执行。</span></a></li><li><a data-id="d92" href="知识卡片.html#d92"><i><svg class="ic" aria-hidden="true"><use href="#i-swords"/></svg></i><span><b>AI 红队测试</b>红队测试，就是请一帮人（或一堆程序）专门来「搞破坏」，在系统上线之前，用攻击者的思路把它打一遍，看它到底拦不拦得住。</span></a></li><li><a data-id="d63" href="知识卡片.html#d63"><i><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></i><span><b>AI 智能体安全</b>AI 智能体安全 = 防越权 + 防误操作 + 防被操纵——给 AI 的信任要按需发放、全程可撤，自主性越强，安全带越要系牢。</span></a></li><li><a data-id="d94" href="知识卡片.html#d94"><i><svg class="ic" aria-hidden="true"><use href="#i-crosshair"/></svg></i><span><b>AI 对抗性攻击</b>对抗性攻击（Adversarial Attack），就是在输入上做一些人眼（人耳）几乎察觉不到的微小改动，让 AI 系统得出一个完全错误的判断。</span></a></li><li><a data-id="d95" href="知识卡片.html#d95"><i><svg class="ic" aria-hidden="true"><use href="#i-skull"/></svg></i><span><b>AI 数据投毒</b>数据投毒（Data Poisoning），就是故意在训练数据里掺入错误、被篡改或带特殊标记的样本，让模型在学习过程中悄悄接受错误规律，甚至被预留一个只有攻击者知道的「后门」。</span></a></li><li><a data-id="d96" href="知识卡片.html#d96"><i><svg class="ic" aria-hidden="true"><use href="#i-venetian-mask"/></svg></i><span><b>AI 模型窃取</b>模型窃取（Model Extraction），是指攻击者拿不到模型内部的权重文件，只通过公开接口反复提问、收集大量「输入—输出」问答对，再训练一个「替身模型」去逼近原模型的能力和行为；广义上也包括对开源权重的未授权复制和套壳商用。</span></a></li><li><a data-id="d97" href="知识卡片.html#d97"><i><svg class="ic" aria-hidden="true"><use href="#i-stamp"/></svg></i><span><b>AI 内容水印与溯源</b>AI 水印与溯源，是指在 AI 生成的文本、图片、音频、视频里嵌入肉眼、人耳几乎察觉不到的标记或可验证的来源信息，事后能识别出这段内容是不是 AI 生成、出自哪个模型、由谁生成；溯源（Provenance）则是沿生成链路记录内容从模型产出到最终发布经历了哪些环节。</span></a></li><li><a data-id="d98" href="知识卡片.html#d98"><i><svg class="ic" aria-hidden="true"><use href="#i-drama"/></svg></i><span><b>AI 深度伪造</b>Deepfake（深度伪造）是利用 AI 把一张脸换成别人、把一段声音仿成熟人，或直接生成从未发生过的视频和音频，让伪造内容在观感、听感上以假乱真。</span></a></li><li><a data-id="d99" href="知识卡片.html#d99"><i><svg class="ic" aria-hidden="true"><use href="#i-scan-face"/></svg></i><span><b>AI 活体检测</b>活体检测（Liveness Detection）是在人脸登录、刷脸支付、语音验证等环节，由系统判断眼前是一位活生生的真人，而不是一张照片、一段回放视频、一副面具、一个打印件，或是一段克隆语音。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s8"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 8 站自测（4 题）→</a></div>
+</details>
+<details class="stage" id="s9" data-stage="8" style="--sc:#0284C7">
+  <summary><span class="st-no"><b>09</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span></span><span class="st-t"><strong>用到工作里</strong><em>选工具、找场景、算账，看各行业怎么落地。</em></span><span class="st-p"><span class="st-c" data-total="19">2 课 · 17 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>为自己的岗位挑出第一个 AI 场景</li><li>判断该用问答、Copilot、Agent 还是工作流</li><li>看懂自己所在行业的典型用法</li></ul><p>全部读完约 80 分钟。时间有限时，先读专题课。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>专题课<span>2 课</span></h4><div class="path-grid"><a class="path-card" data-id="L17" href="lessons/什么是AI工具选择.html" style="--pc:#0284C7"><span class="p-top"><span class="p-no">17</span><span class="p-tag">实战</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></span></span><h3>AI 工具怎么选</h3><p>编码 Agent、通用助手、自主任务、开发平台四大品类，国内外双生态——先场景、后约束、再试跑。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 7 分钟</span></span></a><a class="path-card" data-id="L18" href="lessons/什么是FDE.html" style="--pc:#DB2777"><span class="p-top"><span class="p-no">18</span><span class="p-tag">角色</span><span class="p-ic"><svg class="ic" aria-hidden="true"><use href="#i-hard-hat"/></svg></span></span><h3>FDE 前沿部署工程师</h3><p>源自 Palantir、在 AI 落地潮中走红的岗位：把自己部署到客户身边的工程师。</p><span class="p-go"><span class="p-act">开始阅读</span><span class="p-time">约 6 分钟</span></span></a></div><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>知识卡片<span>17 张</span></h4><ul class="k-list"><li><a data-id="d80" href="知识卡片.html#d80"><i><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></i><span><b>AI 落地方法论</b>第一个场景要选「小而痛、能算账、错了不致命」的活，不要一上来就搞「全公司 AI 转型」。</span></a></li><li><a data-id="d38" href="知识卡片.html#d38"><i><svg class="ic" aria-hidden="true"><use href="#i-package-check"/></svg></i><span><b>AI 产品落地案例</b>AI 产品落地 = 把多个技术概念按业务需求&quot;搭积木&quot;——技术是零件，产品才是整机；同一个零件在不同产品里有不同用法。</span></a></li><li><a data-id="d52" href="知识卡片.html#d52"><i><svg class="ic" aria-hidden="true"><use href="#i-app-window-mac"/></svg></i><span><b>AI 应用形态与产品化</b>AI 产品化 = 选对形态（问答用 ChatBot、办事用 Agent、辅助用 Copilot、固定流程用 Workflow）+ 找准场景 + 算清成本——技术再强，落不到用户手里就不是产品。</span></a></li><li><a data-id="d62" href="知识卡片.html#d62"><i><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg></i><span><b>AI 编程助手</b>AI 编程助手 = 预训练代码大模型 + 项目上下文 + 工具调用——它把程序员从「敲代码」解放出来，去做更重要的设计、评审与决策；但最终把关人仍然是你。</span></a></li><li><a data-id="d67" href="知识卡片.html#d67"><i><svg class="ic" aria-hidden="true"><use href="#i-chart-column"/></svg></i><span><b>AI 数据分析</b>AI 数据分析把「问数 → 看数 → 说数」变成一句人话就能搞定——分析师从「手工取数员」升级为「提问与判断者」，重复劳动交给 AI，洞察判断留给人。</span></a></li><li><a data-id="d68" href="知识卡片.html#d68"><i><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></i><span><b>AI 自动化工作流</b>AI 自动化工作流把「发现 → 决策 → 行动」串成流水线——能自动的都自动，拿不准的交给人，这是企业落地 AI 的标配形态。</span></a></li><li><a data-id="d69" href="知识卡片.html#d69"><i><svg class="ic" aria-hidden="true"><use href="#i-headset"/></svg></i><span><b>AI 智能客服</b>AI 智能客服让常见问题自动答、复杂问题转人工、全程有记录不重复——既压成本，又保体验。</span></a></li><li><a data-id="d72" href="知识卡片.html#d72"><i><svg class="ic" aria-hidden="true"><use href="#i-shopping-cart"/></svg></i><span><b>AI 电商运营</b>AI 电商运营 = 会看行情的选品员 + 会写爆款的文案 + 会算账的定价师 + 会投广告的操盘手 + 不休息的客服 + 会复盘的军师——把电商全链路交给一支 AI 团队。</span></a></li><li><a data-id="d71" href="知识卡片.html#d71"><i><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></i><span><b>AI 推荐系统</b>AI 推荐系统 = 懂你的画像 + 算匹配的打分 + 看反馈的迭代——让每个用户看到「自己的专属货架」。</span></a></li><li><a data-id="d73" href="知识卡片.html#d73"><i><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg></i><span><b>AI 智能供应链</b>AI 智能供应链 = 会预测的销量水晶球 + 会自动下单的采购员 + 会算账的分仓调度 + 会报警的风险雷达——让库存既不断货、也不压钱。</span></a></li><li><a data-id="d74" href="知识卡片.html#d74"><i><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></i><span><b>AI 智能制造</b>AI 智能制造 = 会排班的调度员 + 不眨眼的质量检验员 + 会听诊的设备医生 + 会调参的工艺师傅——把工厂从「救火」变成「预防」。</span></a></li><li><a data-id="d75" href="知识卡片.html#d75"><i><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"/></svg></i><span><b>AI + 医疗</b>AI + 医疗 = 一个看得更快、记得更全、永不疲倦的助手——它把医生从「翻找和筛查」里解放出来，把判断权和责任留在医生手里。</span></a></li><li><a data-id="d76" href="知识卡片.html#d76"><i><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg></i><span><b>AI + 金融</b>AI + 金融 = 一个算得比你快、看得比你全、但从不敢拍板的超级助理——它把「查、算、比」做到底，把「签字」留给人和制度。</span></a></li><li><a data-id="d77" href="知识卡片.html#d77"><i><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></i><span><b>AI + 教育</b>AI + 教育 = 把「因材施教」这件原本只有贵族请得起家教才做得到的事，变成每个学生都能有的默认配置——但前提是它始终站在「帮你想」而不是「替你做」的位置上。</span></a></li><li><a data-id="d66" href="知识卡片.html#d66"><i><svg class="ic" aria-hidden="true"><use href="#i-hand-coins"/></svg></i><span><b>AI 商业模式</b>AI 商业模式的本质是把「智能」变成可计量的商品——从卖软件、卖服务，进化到卖 Token、卖结果；谁的计价方式越贴近客户价值，谁越有定价权。</span></a></li><li><a data-id="d78" href="知识卡片.html#d78"><i><svg class="ic" aria-hidden="true"><use href="#i-building-2"/></svg></i><span><b>AI 与组织变革</b>AI-native 组织 = 中间层被压缩、两端被放大——最上面定方向的、最下面直接面对客户的，价值上升；中间只做「传话和汇总」的，最危险。</span></a></li><li><a data-id="d79" href="知识卡片.html#d79"><i><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></i><span><b>AI 时代的能力地图</b>AI 不是让你少干活，而是让你换一种活法——从「把事做完」，变成「决定做什么事、以及判断做得对不对」。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s9"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 9 站自测（4 题）→</a></div>
+</details>
+<details class="stage" id="s10" data-stage="9" style="--sc:#0E7490">
+  <summary><span class="st-no"><b>10</b><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg></span></span><span class="st-t"><strong>工程底座（选修）</strong><em>隐私合规、身份安全与后端基础，把 AI 做成正式系统时会遇到。</em></span><span class="st-p"><span class="st-c" data-total="26">26 张卡片</span><span class="bar"><i></i></span></span><span class="plus">+</span></summary>
+  <div class="st-body"><div class="st-can"><h4><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>学完这一站，你能</h4><ul><li>和法务、安全、后端同事对得上话</li><li>知道数据不出域有哪些技术路线</li><li>看懂一次登录和一次发布背后发生了什么</li></ul><p>全部读完约 150 分钟。</p></div>
+  <h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>隐私与合规<span>9 张</span></h4><ul class="k-list"><li><a data-id="d42" href="知识卡片.html#d42"><i><svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg></i><span><b>AI 与数据隐私</b>AI 与数据隐私 = 在&quot;AI 需要数据&quot;和&quot;用户保护隐私&quot;之间找平衡——用脱敏、差分隐私、联邦学习等技术 + 合规制度，让 AI 用数据但不用&quot;看光&quot;数据。</span></a></li><li><a data-id="d54" href="知识卡片.html#d54"><i><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg></i><span><b>AI 监管与合规</b>AI 监管 = 定交规（按风险分级立法）+ 查驾照（数据合规）+ 定责（责任归属）——技术负责「能」，监管负责「该不该、能不能用」。</span></a></li><li><a data-id="d100" href="知识卡片.html#d100"><i><svg class="ic" aria-hidden="true"><use href="#i-fingerprint"/></svg></i><span><b>生物特征数据保护</b>生物特征数据保护，是把指纹、人脸、声纹、虹膜、步态这些「长在你身上、改不掉」的身体或行为特征，在采集、存储、使用、删除的全流程中做安全与隐私保护。</span></a></li><li><a data-id="d101" href="知识卡片.html#d101"><i><svg class="ic" aria-hidden="true"><use href="#i-audio-waveform"/></svg></i><span><b>差分隐私</b>差分隐私（DP）是在发布统计结果或训练模型时，加入适量噪声，让输出既能反映群体规律，又很难看出某个具体人是否在数据集中，或他提交了什么（难到什么程度由隐私预算 ε 决定）。</span></a></li><li><a data-id="d102" href="知识卡片.html#d102"><i><svg class="ic" aria-hidden="true"><use href="#i-network"/></svg></i><span><b>联邦学习</b>联邦学习（FL）是各家数据不离开本地设备或机构，只把本地训练出的模型更新（参数增量、梯度）汇总到一起联合训练，原始数据不出库；是「数据可用、数据不动」的一种协作训练思路。</span></a></li><li><a data-id="d103" href="知识卡片.html#d103"><i><svg class="ic" aria-hidden="true"><use href="#i-calculator"/></svg></i><span><b>安全多方计算</b>安全多方计算（MPC）是多个互不信任的参与方，各自持有保密输入，在谁都不把原始数据交给对方或第三方的前提下，通过密码协议共同算出约定结果；最终结果可见，各方的原始输入仍然保密。</span></a></li><li><a data-id="d104" href="知识卡片.html#d104"><i><svg class="ic" aria-hidden="true"><use href="#i-badge-check"/></svg></i><span><b>零知识证明</b>零知识证明（ZKP）是证明方在不泄露任何额外信息的前提下，向验证方证明某个命题成立。</span></a></li><li><a data-id="d105" href="知识卡片.html#d105"><i><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i><span><b>同态加密</b>同态加密（HE）是一种特殊的加密方式：允许在加密后的数据（密文）上直接做加法、乘法等运算，运算结果仍然是密文；用密钥解密后，得到的结果和用原始明文计算出来的结果一致（BFV、TFHE 等是精确一致；CKKS 是近似方案，结果在预定精度内有微小误差）。</span></a></li><li><a data-id="d106" href="知识卡片.html#d106"><i><svg class="ic" aria-hidden="true"><use href="#i-vault"/></svg></i><span><b>可信执行环境</b>可信执行环境（TEE）是在处理器（CPU、芯片）内部划出一块与主系统隔离的加密安全区域（常称「飞地」Enclave）；敏感代码和数据只在这块区域内解密、运行。</span></a></li></ul><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>身份与传输安全<span>9 张</span></h4><ul class="k-list"><li><a data-id="d107" href="知识卡片.html#d107"><i><svg class="ic" aria-hidden="true"><use href="#i-scan-search"/></svg></i><span><b>零信任架构</b>零信任是一种安全架构理念：永不默认信任任何用户、设备、网络位置或请求；每次访问资源都要经过身份核验、设备状态检查、权限授权和加密传输，按最小权限只开放当前请求所需的资源。</span></a></li><li><a data-id="d108" href="知识卡片.html#d108"><i><svg class="ic" aria-hidden="true"><use href="#i-key-round"/></svg></i><span><b>多因素认证</b>多因素认证（MFA）是登录或完成敏感操作时，要求出示至少两种不同类别验证因素的身份核验手段；最常见的是密码再加一种，但也可以不用密码，例如用指纹解锁的通行密钥。</span></a></li><li><a data-id="d109" href="知识卡片.html#d109"><i><svg class="ic" aria-hidden="true"><use href="#i-id-card"/></svg></i><span><b>身份与权限管理</b>身份与权限管理（IAM）是一套系统化治理「谁是谁、能访问什么、以什么方式访问、权限如何授予/变更/收回、全程留痕审计」的体系。</span></a></li><li><a data-id="d110" href="知识卡片.html#d110"><i><svg class="ic" aria-hidden="true"><use href="#i-log-in"/></svg></i><span><b>单点登录</b>单点登录（SSO）是一组相互信任的系统和应用之间，用户只在统一身份认证中心登录一次，就能通行于所有接入应用，不必每个系统重复输入账号密码。</span></a></li><li><a data-id="d111" href="知识卡片.html#d111"><i><svg class="ic" aria-hidden="true"><use href="#i-ticket-check"/></svg></i><span><b>OAuth 2.0 与授权框架</b>OAuth 2.0 是一套委托授权协议：第三方应用不接触用户的账号密码，而是由用户在授权服务器上明确同意后，获得一张范围有限、有时效的访问令牌（Access Token），凭令牌访问受保护资源；用户可以撤销授权，但已发出的访问令牌不一定立刻失效，所以有效期要短。</span></a></li><li><a data-id="d112" href="知识卡片.html#d112"><i><svg class="ic" aria-hidden="true"><use href="#i-contact-round"/></svg></i><span><b>OpenID Connect</b>OpenID Connect（OIDC）是建立在 OAuth 2.0 之上的身份认证层：在原有委托授权流程之外，身份提供商额外签发一份可验证的身份凭证（ID Token），明确回答「当前登录的人到底是谁」。</span></a></li><li><a data-id="d113" href="知识卡片.html#d113"><i><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg></i><span><b>JWT</b>JWT 是一种紧凑、URL 安全的签名令牌格式：把身份声明和元信息编码成三段式字符串，由签发方用密钥签名；接收方验签通过后即可信任其中的声明，不必每次回查数据库。</span></a></li><li><a data-id="d114" href="知识卡片.html#d114"><i><svg class="ic" aria-hidden="true"><use href="#i-file-badge"/></svg></i><span><b>证书与公钥基础设施</b>PKI（公钥基础设施）是一套用密码学把「公钥」和「身份」绑定起来、由受信任第三方背书的体系；X.509 证书就是这份绑定关系的标准凭证。</span></a></li><li><a data-id="d115" href="知识卡片.html#d115"><i><svg class="ic" aria-hidden="true"><use href="#i-globe-lock"/></svg></i><span><b>传输层安全</b>TLS（传输层安全）是架在 TCP 之上的加密协议，给两个通信方同时提供三件事：加密（防窃听）、完整性校验（防篡改）、身份认证（防冒充）。</span></a></li></ul><h4 class="st-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>后端与发布<span>8 张</span></h4><ul class="k-list"><li><a data-id="d116" href="知识卡片.html#d116"><i><svg class="ic" aria-hidden="true"><use href="#i-fast-forward"/></svg></i><span><b>QUIC 与 HTTP/3</b>QUIC 是一个跑在 UDP 之上的、把加密握手和可靠传输打包在一起的传输层协议；HTTP/3 就是 HTTP 跑在 QUIC 上。</span></a></li><li><a data-id="d117" href="知识卡片.html#d117"><i><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></i><span><b>服务发现与负载均衡</b>服务发现解决「这个服务现在活在哪几台机器上、哪台是好的」，负载均衡解决「这一个请求该发给其中哪一台」。 一个管名单，一个管分活，合起来才知道「请求该往哪去」。</span></a></li><li><a data-id="d118" href="知识卡片.html#d118"><i><svg class="ic" aria-hidden="true"><use href="#i-traffic-cone"/></svg></i><span><b>限流、降级与熔断</b>限流是「进门先数人头」，降级是「忙不过来就先只做最要紧的事」，熔断是「发现对方彻底不行了就先别打了」。</span></a></li><li><a data-id="d119" href="知识卡片.html#d119"><i><svg class="ic" aria-hidden="true"><use href="#i-arrow-left-right"/></svg></i><span><b>分布式事务</b>分布式事务解决的是：一次业务操作跨了多个服务/数据库，中途某一步失败后，怎么保证要么全部成功、要么全部回滚，而不是卡在半中间。</span></a></li><li><a data-id="d120" href="知识卡片.html#d120"><i><svg class="ic" aria-hidden="true"><use href="#i-mails"/></svg></i><span><b>消息队列与可靠投递</b>消息队列（MQ）是服务之间的一个「中转站」：生产者把消息投进队列就去忙别的，消费者按自己的节奏取消息处理；可靠投递则尽量让消息不丢，并通过消费端幂等和分区保序，让重复和乱序不影响最终结果。</span></a></li><li><a data-id="d121" href="知识卡片.html#d121"><i><svg class="ic" aria-hidden="true"><use href="#i-hard-drive"/></svg></i><span><b>数据库与缓存</b>数据库是持久存放业务数据的「正式档案柜」，可靠、能查询，但每次翻档案都慢；缓存是摆在手边的「便签板」，把最热的一小份数据放在离计算最近的地方，读得飞快，代价是可能和档案柜对不上。</span></a></li><li><a data-id="d122" href="知识卡片.html#d122"><i><svg class="ic" aria-hidden="true"><use href="#i-container"/></svg></i><span><b>容器与镜像</b>镜像（Image）是一份「打包好的应用 + 它所需的运行环境」的只读模板；容器（Container）是这份模板跑起来的隔离实例。</span></a></li><li><a data-id="d123" href="知识卡片.html#d123"><i><svg class="ic" aria-hidden="true"><use href="#i-ship"/></svg></i><span><b>CI/CD 与发布流水线</b>CI/CD 是把「代码写完之后到用户用上新版本」这段路自动化的一套流水线：代码提交后自动跑检查、测试、构建，再按策略发布上线。</span></a></li></ul>
+  <a class="btn btn-ghost btn-sm st-quiz" href="自测.html#s10"><svg class="ic" aria-hidden="true"><use href="#i-pencil-line"/></svg>做第 10 站自测（4 题）→</a></div>
+</details>
   </div>
 </section>
 
-<!-- ================= GLOSSARY (WHITE) ================= -->
+<!-- ================= GLOSSARY（内容在 data/glossary.json） ================= -->
 <section class="section" id="glossary">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">术语速查</p>
-      <h2>40+ 个词，看懂 AI 新闻</h2>
-      <p>读公众号、看发布会时最常见的那些词，按主题分组。带下划线的词已有专题页，点击可直接深入。</p>
+      <h2>42 个词，看懂 AI 新闻</h2>
+      <p>读公众号、看发布会时最常见的那些词，按主题分组。带下划线的词可以点开，去看专题课或知识卡片。</p>
     </div>
-
-    <div class="gl-list reveal">
-      <details class="gl-item" open>
-        <summary>模型本体<span class="g-count">8 词</span><span class="plus">+</span></summary>
-        <div class="gl-rows">
-          <div class="gl-row"><span class="g-term">Token 词元</span><span class="g-def">模型读文本的最小单位，一个汉字约 1–2 个 token；计费、限速、上下文上限都按它算。<a href="什么是大模型.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">上下文窗口</span><span class="g-def">模型一次能"看到"的内容上限（如 128K、1M token），超了就要靠压缩或检索。<a href="什么是大模型.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">预训练 / 微调</span><span class="g-def">先"读遍互联网"打基础（Pre-training），再用专业数据调教出特定能力（Fine-tuning / SFT）。<a href="什么是微调.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">RLHF</span><span class="g-def">人类反馈强化学习：让人给回答打分，模型据此"学乖"——ChatGPT 好好说话的关键一步。</span></div>
-          <div class="gl-row"><span class="g-term">MoE 混合专家</span><span class="g-def">大模型内部分成很多"专家"，每次只唤醒几个——DeepSeek V3 的标志性设计。</span></div>
-          <div class="gl-row"><span class="g-term">蒸馏</span><span class="g-def">让小模型模仿大模型的输出来变强，"以师徒制降本"。</span></div>
-          <div class="gl-row"><span class="g-term">量化</span><span class="g-def">把模型参数从高精度压成低精度，换更小内存与更快速度，牺牲一点智商。</span></div>
-          <div class="gl-row"><span class="g-term">多模态</span><span class="g-def">能同时处理文字、图片、音频、视频的模型。<a href="什么是多模态.html">有专页 ↗</a></span></div>
-        </div>
-      </details>
-
-      <details class="gl-item">
-        <summary>模型行为<span class="g-count">6 词</span><span class="plus">+</span></summary>
-        <div class="gl-rows">
-          <div class="gl-row"><span class="g-term">幻觉</span><span class="g-def">流畅、自信，但错误或无依据的输出。<a href="什么是幻觉.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">温度 Temperature</span><span class="g-def">随机性旋钮：调低稳定保守，调高有创意也易跑偏。</span></div>
-          <div class="gl-row"><span class="g-term">对齐 Alignment</span><span class="g-def">让模型行为符合人类意图与价值观的总称。</span></div>
-          <div class="gl-row"><span class="g-term">越狱 Jailbreak</span><span class="g-def">绕过安全限制，骗模型输出违禁内容的攻击手法。</span></div>
-          <div class="gl-row"><span class="g-term">提示注入</span><span class="g-def">把恶意指令藏进网页、文档里等 AI 去读——Agent 时代最著名的安全威胁。<a href="什么是提示注入.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">拒答 Refusal</span><span class="g-def">安全边界触发后，模型回复"我不能帮你做这个"。</span></div>
-        </div>
-      </details>
-
-      <details class="gl-item">
-        <summary>知识接入<span class="g-count">5 词</span><span class="plus">+</span></summary>
-        <div class="gl-rows">
-          <div class="gl-row"><span class="g-term">RAG</span><span class="g-def">检索增强生成：先搜资料再作答，答案有出处。<a href="什么是RAG.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">Embedding 嵌入</span><span class="g-def">把文字变成向量，意思越近的文本向量越接近。</span></div>
-          <div class="gl-row"><span class="g-term">向量数据库</span><span class="g-def">存向量、按"意思"搜索的数据库（FAISS、pgvector、Milvus 等）。</span></div>
-          <div class="gl-row"><span class="g-term">重排 Rerank</span><span class="g-def">初筛之后用小模型精细排序，提升检索质量。</span></div>
-          <div class="gl-row"><span class="g-term">长上下文 vs RAG</span><span class="g-def">整本塞进窗口 vs 只检索相关几页——实践中常混用。</span></div>
-        </div>
-      </details>
-
-      <details class="gl-item">
-        <summary>Agent 与工具<span class="g-count">10 词</span><span class="plus">+</span></summary>
-        <div class="gl-rows">
-          <div class="gl-row"><span class="g-term">Agent</span><span class="g-def">能感知、规划并动手执行任务的 AI 系统。<a href="什么是Agent.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">Skill 技能</span><span class="g-def">给 Agent 的操作手册：SKILL.md 按需加载，团队手艺变成资产。<a href="什么是Skill.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">Harness / Scaffolding</span><span class="g-def">包在模型外面的运行时骨架 / 开跑前组装的静态件。<a href="什么是AgentHarness.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">Agent 循环</span><span class="g-def">取观察 → 出动作 → 回填，直到模型说"做完了"。</span></div>
-          <div class="gl-row"><span class="g-term">Function Calling</span><span class="g-def">模型输出结构化的"调用请求"，由外部程序执行。</span></div>
-          <div class="gl-row"><span class="g-term">MCP</span><span class="g-def">Anthropic 开源的连接标准，"AI 的 USB-C"。<a href="什么是MCP.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">子智能体</span><span class="g-def">主 Agent 派出去干专项任务的分身，各带独立上下文。</span></div>
-          <div class="gl-row"><span class="g-term">Human-in-the-loop</span><span class="g-def">关键动作先弹审批等人拍板——自治程度的反面刻度。</span></div>
-          <div class="gl-row"><span class="g-term">记忆 Memory</span><span class="g-def">跨会话记住用户事实与偏好的机制：短期靠窗口，长期靠外挂。<a href="什么是记忆.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">多智能体</span><span class="g-def">主 Agent 拆解派发、子 Agent 并行执行——分治换上下文，成本是乘法。<a href="什么是多智能体.html">有专页 ↗</a></span></div>
-        </div>
-      </details>
-
-      <details class="gl-item">
-        <summary>推理与评测<span class="g-count">8 词</span><span class="plus">+</span></summary>
-        <div class="gl-rows">
-          <div class="gl-row"><span class="g-term">思维链 CoT</span><span class="g-def">把中间步骤写出来再作答，最著名的提示技法。<a href="什么是思维链.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">推理模型</span><span class="g-def">回答前先内部"打草稿"的模型（o 系列、DeepSeek-R1）。<a href="什么是思维链.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">测试时算力</span><span class="g-def">推理阶段多花算力换质量——"想得更久"也算变强。<a href="什么是思维链.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">ReAct</span><span class="g-def">推理与行动交替的循环，Agent 的思想模板。<a href="什么是思维链.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">Benchmark 基准</span><span class="g-def">标准化考卷：MMLU（知识）、SWE-bench（修 bug）等。</span></div>
-          <div class="gl-row"><span class="g-term">Eval 评测工程</span><span class="g-def">自己出卷子持续测模型与提示词的效果——好提示是测出来的。</span></div>
-          <div class="gl-row"><span class="g-term">LLM-as-a-judge</span><span class="g-def">用一个模型给另一个模型的输出打分，规模化自动评审。</span></div>
-          <div class="gl-row"><span class="g-term">红队测试</span><span class="g-def">专职攻击自家模型找漏洞的安全实践。</span></div>
-        </div>
-      </details>
-
-      <details class="gl-item">
-        <summary>产品与运行<span class="g-count">5 词</span><span class="plus">+</span></summary>
-        <div class="gl-rows">
-          <div class="gl-row"><span class="g-term">系统提示词</span><span class="g-def">产品出厂自带、常驻生效的隐形指令——产品的"性格"。<a href="什么是Prompt工程.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">上下文工程</span><span class="g-def">提示词工程的升级版：管理模型看到的全部上下文。<a href="什么是Prompt工程.html">有专页 ↗</a></span></div>
-          <div class="gl-row"><span class="g-term">流式输出</span><span class="g-def">一个字一个字往外蹦的输出方式，体验更快。</span></div>
-          <div class="gl-row"><span class="g-term">模型路由</span><span class="g-def">简单问题给小模型、难题给大模型——省钱又保速度。</span></div>
-          <div class="gl-row"><span class="g-term">速率限制</span><span class="g-def">API 每分钟允许的调用量，TPM / RPM 缩写的来源。</span></div>
-        </div>
-      </details>
+    <div class="gl">
+      <div class="gl-tabs" role="tablist" aria-label="术语分类"><button type="button" role="tab" id="gt0" aria-controls="gp0" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg>模型本体<span>8</span></button><button type="button" role="tab" id="gt1" aria-controls="gp1" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg>模型行为<span>6</span></button><button type="button" role="tab" id="gt2" aria-controls="gp2" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-library-big"/></svg>知识接入<span>5</span></button><button type="button" role="tab" id="gt3" aria-controls="gp3" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>Agent 与工具<span>10</span></button><button type="button" role="tab" id="gt4" aria-controls="gp4" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-check"/></svg>推理与评测<span>8</span></button><button type="button" role="tab" id="gt5" aria-controls="gp5" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-package"/></svg>产品与运行<span>5</span></button></div>
+      <div class="gl-panels"><div class="gl-panel on" role="tabpanel" id="gp0" aria-labelledby="gt0"><dl><div class="gl-row"><dt><a href="lessons/什么是大模型.html">Token 词元</a></dt><dd>模型读文本的最小单位，一个汉字约 0.6–2 个 token，因模型而异；计费、限速、上下文上限都按它算。 <a href="知识卡片.html#d14" aria-label="Token 词元的知识卡片">卡片</a></dd></div><div class="gl-row"><dt><a href="lessons/什么是大模型.html">上下文窗口</a></dt><dd>模型一次能&quot;看到&quot;的内容上限（如 128K、1M token），超了就要靠压缩或检索。 <a href="知识卡片.html#d4" aria-label="上下文窗口的知识卡片">卡片</a></dd></div><div class="gl-row"><dt><a href="lessons/什么是微调.html">预训练 / 微调</a></dt><dd>先&quot;读遍互联网&quot;打基础（Pre-training），再用专业数据调教出特定能力（Fine-tuning / SFT）。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d17">RLHF</a></dt><dd>人类反馈强化学习：让人给回答打分，模型据此&quot;学乖&quot;——ChatGPT 好好说话的关键一步。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d18">MoE 混合专家</a></dt><dd>大模型内部分成很多&quot;专家&quot;，每次只唤醒几个——DeepSeek V3 的标志性设计。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d20">蒸馏</a></dt><dd>让小模型模仿大模型的输出来变强，&quot;以师徒制降本&quot;。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d19">量化</a></dt><dd>把模型参数从高精度压成低精度，换更小内存与更快速度，牺牲一点智商。</dd></div><div class="gl-row"><dt><a href="lessons/什么是多模态.html">多模态</a></dt><dd>能同时处理文字、图片、音频、视频的模型。</dd></div></dl></div><div class="gl-panel" role="tabpanel" id="gp1" aria-labelledby="gt1"><dl><div class="gl-row"><dt><a href="lessons/什么是幻觉.html">幻觉</a></dt><dd>流畅、自信，但错误或无依据的输出。</dd></div><div class="gl-row"><dt>温度 Temperature</dt><dd>随机性旋钮：调低稳定保守，调高有创意也易跑偏。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d24">对齐 Alignment</a></dt><dd>让模型行为符合人类意图与价值观的总称。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d93">越狱 Jailbreak</a></dt><dd>绕过安全限制，骗模型输出违禁内容的攻击手法。</dd></div><div class="gl-row"><dt><a href="lessons/什么是提示注入.html">提示注入</a></dt><dd>把恶意指令藏进网页、文档里等 AI 去读——Agent 时代最著名的安全威胁。</dd></div><div class="gl-row"><dt>拒答 Refusal</dt><dd>安全边界触发后，模型回复&quot;我不能帮你做这个&quot;。</dd></div></dl></div><div class="gl-panel" role="tabpanel" id="gp2" aria-labelledby="gt2"><dl><div class="gl-row"><dt><a href="lessons/什么是RAG.html">RAG</a></dt><dd>检索增强生成：先搜资料再作答，答案有出处。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d9">Embedding 嵌入</a></dt><dd>把文字变成向量，意思越近的文本向量越接近。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d8">向量数据库</a></dt><dd>存向量、按&quot;意思&quot;搜索的数据库（FAISS、pgvector、Milvus 等）。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d32">重排 Rerank</a></dt><dd>初筛之后用小模型精细排序，提升检索质量。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d30">长上下文 vs RAG</a></dt><dd>整本塞进窗口 vs 只检索相关几页——实践中常混用。</dd></div></dl></div><div class="gl-panel" role="tabpanel" id="gp3" aria-labelledby="gt3"><dl><div class="gl-row"><dt><a href="lessons/什么是Agent.html">Agent</a></dt><dd>能感知、规划并动手执行任务的 AI 系统。</dd></div><div class="gl-row"><dt><a href="lessons/什么是Skill.html">Skill 技能</a></dt><dd>给 Agent 的操作手册：SKILL.md 按需加载，团队手艺变成资产。</dd></div><div class="gl-row"><dt><a href="lessons/什么是AgentHarness.html">Harness / Scaffolding</a></dt><dd>包在模型外面的运行时骨架 / 开跑前组装的静态件。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d22">Agent 循环</a></dt><dd>取观察 → 出动作 → 回填，直到模型说&quot;做完了&quot;。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d3">Function Calling</a></dt><dd>模型输出结构化的&quot;调用请求&quot;，由外部程序执行。</dd></div><div class="gl-row"><dt><a href="lessons/什么是MCP.html">MCP</a></dt><dd>Anthropic 开源的连接标准，&quot;AI 的 USB-C&quot;。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d27">子智能体</a></dt><dd>主 Agent 派出去干专项任务的分身，各带独立上下文。</dd></div><div class="gl-row"><dt>Human-in-the-loop</dt><dd>关键动作先弹审批等人拍板——自治程度的反面刻度。</dd></div><div class="gl-row"><dt><a href="lessons/什么是记忆.html">记忆 Memory</a></dt><dd>跨会话记住用户事实与偏好的机制：短期靠窗口，长期靠外挂。</dd></div><div class="gl-row"><dt><a href="lessons/什么是多智能体.html">多智能体</a></dt><dd>主 Agent 拆解派发、子 Agent 并行执行——分治换上下文，成本是乘法。</dd></div></dl></div><div class="gl-panel" role="tabpanel" id="gp4" aria-labelledby="gt4"><dl><div class="gl-row"><dt><a href="lessons/什么是思维链.html">思维链 CoT</a></dt><dd>把中间步骤写出来再作答，最著名的提示技法。</dd></div><div class="gl-row"><dt><a href="lessons/什么是思维链.html">推理模型</a></dt><dd>回答前先内部&quot;打草稿&quot;的模型（o 系列、DeepSeek-R1）。</dd></div><div class="gl-row"><dt><a href="lessons/什么是思维链.html">测试时算力</a></dt><dd>推理阶段多花算力换质量——&quot;想得更久&quot;也算变强。</dd></div><div class="gl-row"><dt><a href="lessons/什么是思维链.html">ReAct</a></dt><dd>推理与行动交替的循环，Agent 的思想模板。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d43">Benchmark 基准</a></dt><dd>标准化考卷：MMLU（知识）、SWE-bench（修 bug）等。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d85">Eval 评测工程</a></dt><dd>自己出卷子持续测模型与提示词的效果——好提示是测出来的。</dd></div><div class="gl-row"><dt>LLM-as-a-judge</dt><dd>用一个模型给另一个模型的输出打分，规模化自动评审。</dd></div><div class="gl-row"><dt><a href="知识卡片.html#d92">红队测试</a></dt><dd>专职攻击自家模型找漏洞的安全实践。</dd></div></dl></div><div class="gl-panel" role="tabpanel" id="gp5" aria-labelledby="gt5"><dl><div class="gl-row"><dt><a href="lessons/什么是Prompt工程.html">系统提示词</a></dt><dd>产品出厂自带、常驻生效的隐形指令——产品的&quot;性格&quot;。</dd></div><div class="gl-row"><dt><a href="lessons/什么是Prompt工程.html">上下文工程</a></dt><dd>提示词工程的升级版：管理模型看到的全部上下文。 <a href="知识卡片.html#d86" aria-label="上下文工程的知识卡片">卡片</a></dd></div><div class="gl-row"><dt>流式输出</dt><dd>一个字一个字往外蹦的输出方式，体验更快。</dd></div><div class="gl-row"><dt>模型路由</dt><dd>简单问题给小模型、难题给大模型——省钱又保速度。</dd></div><div class="gl-row"><dt>速率限制</dt><dd>API 每分钟允许的调用量，TPM / RPM 缩写的来源。</dd></div></dl></div></div>
     </div>
   </div>
 </section>
 
-<!-- ================= ABOUT (DARK) ================= -->
+
 <section class="section section-dark" id="about">
   <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">关于本站</p>
-      <h2>一套单文件的知识手册</h2>
-    </div>
-    <div class="about-grid reveal">
+    <div class="section-head"><h2>关于本站</h2></div>
+    <div class="about-grid">
       <div>
-        <h3>这是什么</h3>
-        <p>独立学习指南：十一个专题页整理自官方文档、论文与权威媒体，与所提及的各家公司没有关联。第三方说法均标注"本站未复测"。</p>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-file-search"/></svg>内容从哪来</h3>
+        <p>18 节专题课整理自官方文档、论文与权威媒体，并做过一轮事实核对。123 张知识卡片来自作者的每日学习笔记，2026 年 12 月做过一轮事实核对并更正了发现的问题，仍可能有遗漏，或随时间过时的说法，具体数字和产品现状请以官方信息为准。</p>
       </div>
       <div>
-        <h3>怎么读</h3>
-        <p>主修按 <code>01 → 11</code> 推进，进阶专题（12–16）按角色选修，每页 5–10 分钟；页面之间通过页脚互链，<a href="#path">随时回到地图</a>。术语速查适合当工具书翻。</p>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg>怎么学</h3>
+        <p>先读专题课建立框架，再用卡片补细节，最后做自测。答错的题会指向对应的课程或卡片。进度只存在当前浏览器，换设备或清理浏览器数据后不会保留。<br><button class="linkbtn" type="button" id="clear">清空我的学习进度</button></p>
       </div>
       <div>
-        <h3>怎么维护</h3>
-        <p>全部页面为单文件 HTML、零外部依赖、可离线阅读。源码与更新在 <a href="https://github.com/shangtianqiang/ai-knowledge-map" target="_blank" rel="noopener">GitHub 仓库</a>，本站由 <a href="https://shangtianqiang.github.io/ai-knowledge-map/" target="_blank" rel="noopener">GitHub Pages</a> 发布。</p>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>怎么维护</h3>
+        <p>所有页面都是单文件 HTML，没有外部依赖，下载后可离线阅读。源码在 <a href="https://github.com/shangtianqiang/ai-knowledge-map" target="_blank" rel="noopener">GitHub 仓库</a>，如果这个项目对你有用的话，欢迎 Star。本站是独立学习指南，与所提及的各家公司没有关联。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= FOOTER ================= -->
-<footer>
+<footer style="padding:0 0 36px">
   <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="#top"><span class="brand-mark">&gt;_</span>AI 大模型知识地图</a>
-        <p>十一个专题、四十多个术语，从"怎么问"到"怎么动手"——给想用好 AI 的人的一份中文地图。</p>
-      </div>
-      <div class="foot-col">
-        <h4>本页导航</h4>
-        <ul>
-          <li><a href="#path">学习路径</a></li>
-          <li><a href="#glossary">术语速查</a></li>
-          <li><a href="#about">关于本站</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>本系列</h4>
-        <ul>
-          <li><a href="什么是大模型.html">01 · 什么是大模型？</a></li>
-          <li><a href="什么是思维链.html">02 · 什么是思维链？</a></li>
-          <li><a href="什么是Prompt工程.html">03 · 什么是 Prompt 工程？</a></li>
-          <li><a href="什么是幻觉.html">04 · 什么是幻觉？</a></li>
-          <li><a href="什么是RAG.html">05 · 什么是 RAG？</a></li>
-          <li><a href="什么是Agent.html">06 · 什么是 AI Agent？</a></li>
-          <li><a href="什么是Skill.html">07 · 什么是 Skill？</a></li>
-          <li><a href="什么是MCP.html">08 · 什么是 MCP？</a></li>
-          <li><a href="什么是AgentHarness.html">09 · 什么是 Agent Harness？</a></li>
-          <li><a href="什么是DeepSeekHarness.html">10 · 什么是 DeepSeek Harness？</a></li>
-          <li><a href="什么是飞书CLI.html">11 · 什么是飞书 CLI？</a></li>
-          <li><a href="什么是微调.html">12 · 什么是微调？</a></li>
-          <li><a href="什么是提示注入.html">13 · 什么是提示注入？</a></li>
-          <li><a href="什么是多模态.html">14 · 什么是多模态？</a></li>
-          <li><a href="什么是记忆.html">15 · 什么是记忆？</a></li>
-          <li><a href="什么是多智能体.html">16 · 什么是多智能体？</a></li>
-          <li><a href="什么是AI工具选择.html">17 · AI 工具怎么选？</a></li>
-          <li><a href="什么是FDE.html">18 · 什么是 FDE？</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>独立学习指南，与所提及的各家公司没有关联 · 内容整理自公开资料</span>
-      <span>更新于 2026 年 10 月</span>
-    </div>
+    <div class="foot-bottom" style="color:var(--cream-muted)"><span>内容整理自公开资料与个人学习笔记</span><span>卡片更新至 2026年12月26日</span><style>
+  .foot-bottom{align-items:center;gap:14px 24px}
+  .foot-bottom>span:first-child{margin-right:auto}
+  .foot-icons{display:flex;gap:9px}
+  .ficon{width:30px;height:30px;padding:0;border:0;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;text-decoration:none;transition:transform .15s,filter .15s}
+  .ficon:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  .ficon:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+  .ficon svg{width:19px;height:19px;display:block}
+  .ficon-github{background:#fff}.ficon-github svg path{fill:#1f2328}
+  .ficon-wechat{background:#07c160}.ficon-wechat svg path{fill:#fff}
+  .ficon-zhihu{background:#0066ff}.ficon-toutiao{background:#f04142}.ficon-xhs{background:#ff2442}.ficon-csdn{background:#e80018}
+  .qr{position:fixed;inset:0;margin:auto;height:fit-content;width:min(320px,calc(100vw - 40px));border:0;border-radius:16px;padding:26px 26px 22px;background:#fff;text-align:center}
+  .qr::backdrop{background:rgba(0,0,0,.72)}
+  .qr img{width:220px;height:220px;display:block;margin:0 auto 16px;border-radius:8px}
+  .qr p{margin:0;color:#1f2328;font-size:14.5px;font-weight:600}
+  .qr small{display:block;font-weight:400;color:#6b6b6b;font-size:12px;margin-top:4px}
+  .qr button{position:absolute;top:8px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;color:#6b6b6b;cursor:pointer}
+  .qr button:hover{color:#333;background:rgba(0,0,0,.06)}
+  @media print{.foot-icons{display:none}}
+</style>
+<div class="foot-icons">
+<a class="ficon ficon-github" href="https://github.com/shangtianqiang" target="_blank" rel="noopener" title="GitHub 主页" aria-label="GitHub 主页"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+<button type="button" class="ficon ficon-wechat" id="wechatBtn" title="微信公众号「大话数据分析」" aria-label="微信公众号「大话数据分析」，查看二维码"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z" fill="#fff"/></svg></button><a class="ficon ficon-zhihu" href="https://www.zhihu.com/people/xin-cheng-jiu-meng-98" target="_blank" rel="noopener" title="知乎" aria-label="知乎"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><text x="12" y="17" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#fff">知</text></svg></a><a class="ficon ficon-toutiao" href="https://www.toutiao.com/c/user/token/CidmU1H4ss1W9QdaCOWs2Onqcj3vTwYopWsYCs9hGsj-WqFWg9CgFI0aSQo8AAAAAAAAAAAAAFEQGlSQiqvJvjnsBF5iBWCfTSj1Nw4EJGYflBPWTmfcT3GaSQ1thL6-PoANL-4DalXsEKr1nw4Yw8WD6gQiAQORP_Mq/?source=mine_profile&log_from=487b6e835859a_1793002012983" target="_blank" rel="noopener" title="今日头条" aria-label="今日头条"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><text x="12" y="17" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#fff">头</text></svg></a><a class="ficon ficon-xhs" href="https://www.xiaohongshu.com/user/profile/609ff36a0000000001007360?m_source=mengfanwetab" target="_blank" rel="noopener" title="小红书" aria-label="小红书"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><text x="12" y="17" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#fff">红</text></svg></a><a class="ficon ficon-csdn" href="https://blog.csdn.net/weixin_42684533?type=blog" target="_blank" rel="noopener" title="CSDN" aria-label="CSDN"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.693 13.638c-.497.568-1.363.63-1.712.63-.648 0-1.144-.164-1.474-.488-.313-.307-.478-.76-.489-1.346-.025-1.358.744-2.762 2.074-2.762.635 0 1.124.455 1.311.644a.337.337 0 0 0 .282.099.38.38 0 0 0 .241-.159c.068-.087.135-.237.138-.401s-.057-.344-.243-.49a2.642 2.642 0 0 0-1.668-.591c-.819 0-1.627.376-2.218 1.033-.621.691-.953 1.63-.935 2.646.015.815.282 1.5.773 1.982.528.518 1.3.791 2.235.791 1.097 0 1.776-.325 2.154-.597a.584.584 0 0 0 .24-.456.702.702 0 0 0-.208-.497c-.23-.248-.448-.101-.503-.037ZM9.663 11.488a7.471 7.471 0 0 0-.698-.248c-.157-.048-.309-.091-.45-.131-.922-.26-1.027-.5-1.017-.68.022-.363.515-.853 1.352-.792.607.045 1.015.509 1.205.781.149.214.371.135.434.095a.602.602 0 0 0 .309-.514.626.626 0 0 0-.209-.488 2.654 2.654 0 0 0-3.347-.273c-.456.323-.744.772-.77 1.202-.064 1.061 1.015 1.366 1.803 1.588.214.061.429.127.667.202 1.14.357 1.173.717 1.092 1.267-.082.556-.696.834-1.685.761-1.029-.076-1.464-.61-1.612-.901-.05-.098-.205-.248-.413-.156-.514.229-.473.731-.26.993.339.416 1.15 1.035 2.667 1.035 1.734 0 2.255-.875 2.378-1.64.092-.572-.022-1.028-.348-1.396-.236-.267-.592-.495-1.101-.706ZM16.44 9.323c-.598-.431-1.393-.61-2.36-.532-.712.058-1.274.243-1.335.263l-.006.002a.437.437 0 0 0-.297.379l-.47 5.201a.337.337 0 0 0 .247.35l.072.02.066.018.086.021a7.914 7.914 0 0 0 1.64.183c.972 0 1.765-.23 2.36-.684.764-.583 1.141-1.5 1.118-2.725-.021-1.135-.398-1.974-1.121-2.495Zm-.662 4.461c-.836.639-2.09.562-2.677.481a.128.128 0 0 1-.109-.137l.397-4.248a.113.113 0 0 1 .086-.1c.999-.241 1.777-.168 2.312.218.189.137.348.331.471.568.176.339.277.765.286 1.234.017.916-.24 1.583-.765 1.984ZM23.967 10.41a1.92 1.92 0 0 0-.432-.919c-.399-.465-1.029-.689-1.848-.689-.734 0-1.372.228-1.947.799.007-.086.019-.159.018-.223s-.017-.116-.066-.163c-.048-.045-.077-.067-.127-.077-.05-.01-.122-.008-.256-.006a.587.587 0 0 0-.589.54s-.325 3.874-.428 5.165a.308.308 0 0 0 .073.228.36.36 0 0 0 .26.131h.387a.224.224 0 0 0 .226-.205l.273-2.929.014-.147a1.902 1.902 0 0 1 .082-.412c.014-.045.03-.092.047-.14.245-.694.803-1.72 1.971-1.694.84.018 1.449.455 1.385 1.114-.101 1.034-.266 3.1-.358 4.14-.019.209.182.273.252.273h.304a.442.442 0 0 0 .444-.404s.185-2.127.294-3.352l.048-.532a1.959 1.959 0 0 0-.026-.5Z" fill="#fff"/></svg></a></div>
+<dialog class="qr" id="qrBox" aria-label="微信公众号二维码"><form method="dialog"><button aria-label="关闭">&times;</button></form><img src="assets/wechat-qrcode.jpg" alt="微信公众号「大话数据分析」二维码" width="220" height="220" loading="lazy"><p>微信扫码关注「大话数据分析」<small>数据 · 分析 · AI 实战</small></p></dialog>
+<script>(function(){var d=document.getElementById("qrBox");document.getElementById("wechatBtn").onclick=function(){d.showModal();};d.onclick=function(e){if(e.target===d)d.close();};})();</script></div>
   </div>
 </footer>
 
 <script>
-document.documentElement.classList.add('js');
-
-var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function el(tag, cls, text){
-  var n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text !== undefined) n.textContent = text;
-  return n;
-}
-
-function typeCmd(span, text, done){
-  if (reduceMotion){ span.textContent = text; done && done(); return; }
-  var i = 0;
-  (function tick(){
-    span.textContent = text.slice(0, ++i);
-    if (i < text.length){ setTimeout(tick, text[i-1] === ' ' ? 30 : 16); }
-    else { done && done(); }
-  })();
-}
-
-/* hero terminal: type the tree */
-var heroTerm = document.getElementById('hero-term');
-var tree = [
-  { text: 'AI 大模型知识地图/', cls: 't-out' },
-  { text: '├── 01 大模型           —— 它是什么', cls: 't-out' },
-  { text: '├── 02 思维链           —— 模型怎么想', cls: 't-out' },
-  { text: '├── 03 Prompt 工程      —— 你怎么问', cls: 't-out' },
-  { text: '├── 04 幻觉             —— 它会怎么错', cls: 't-out' },
-  { text: '├── 05 RAG              —— 知识怎么补', cls: 't-out' },
-  { text: '├── 06 AI Agent         —— 从会说到会做', cls: 't-out' },
-  { text: '├── 07 Skill            —— 教它一门手艺', cls: 't-out' },
-  { text: '├── 08 MCP              —— 能力怎么接', cls: 't-out' },
-  { text: '├── 09 Agent Harness    —— 怎么有纪律地动手', cls: 't-out' },
-  { text: '├── 10 DeepSeek Harness —— 一个开源样本', cls: 't-out' },
-  { text: '├── 11 飞书 CLI         —— 一个真实产品', cls: 't-out' },
-  { text: '└── 进阶专题/', cls: 't-dim' },
-  { text: '    ├── 12 微调         —— 定制它的行为', cls: 't-out' },
-  { text: '    ├── 13 提示注入     —— 安全防线', cls: 't-out' },
-  { text: '    ├── 14 多模态       —— 看图与听声', cls: 't-out' },
-  { text: '    ├── 15 记忆         —— 记住你', cls: 't-out' },
-  { text: '    ├── 16 多智能体     —— 组队协作', cls: 't-out' },
-  { text: '    ├── 17 AI 工具怎么选 —— 实战选型', cls: 't-out' },
-  { text: '    └── 18 FDE          —— 前沿部署工程师', cls: 't-out' },
-  { text: '', cls: 't-dim' },
-  { text: '18 个专题 · 40+ 术语 · 全部离线可读', cls: 't-ok' }
-];
-
-(function renderTree(){
-  var line = el('div','t-line');
-  var prompt = el('span','t-prompt','❯');
-  var cmd = el('span','t-cmd');
-  var cur = el('span','cursor');
-  line.appendChild(prompt); line.appendChild(cmd); line.appendChild(cur);
-  heroTerm.appendChild(line);
-  typeCmd(cmd, 'tree ./知识地图', function(){
-    cur.remove();
-    var i = 0;
-    (function next(){
-      if (i >= tree.length) return;
-      heroTerm.appendChild(el('div','t-line ' + tree[i].cls, tree[i].text));
-      i++;
-      if (reduceMotion){ next(); }
-      else { setTimeout(next, 130); }
-    })();
-    heroTerm.appendChild(el('div','t-note','每行都是一个可点击的专题 —— 见下方学习路径卡片。'));
-  });
+/* 学习进度：只存在读者自己的浏览器里 */
+var AKM = (function(){
+  var K = 'akm.v1';
+  function read(){
+    try { var s = JSON.parse(localStorage.getItem(K)); if (s && s.done) return s; } catch(e){}
+    return { done:{}, quiz:{}, last:null };
+  }
+  var S = read();
+  function write(){ try { localStorage.setItem(K, JSON.stringify(S)); } catch(e){} }
+  window.addEventListener('storage', function(e){ if (e.key === K){ S = read(); document.dispatchEvent(new Event('akm')); } });
+  window.addEventListener('pageshow', function(e){ if (e.persisted){ S = read(); document.dispatchEvent(new Event('akm')); } });
+  return {
+    done: function(id){ return !!S.done[id]; },
+    set: function(id, on){ S = read(); if (on) S.done[id] = 1; else delete S.done[id]; write(); document.dispatchEvent(new Event('akm')); },
+    visit: function(id){ S = read(); S.last = id; write(); },
+    last: function(){ return S.last; },
+    quiz: function(i){ return S.quiz[i]; },
+    setQuiz: function(i, n){ S = read(); if (!(S.quiz[i] >= n)) S.quiz[i] = n; write(); },
+    clear: function(){ S = { done:{}, quiz:{}, last:null }; write(); document.dispatchEvent(new Event('akm')); }
+  };
 })();
 
-/* reveal on scroll */
-var revealEls = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window && !reduceMotion){
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(function(n){ io.observe(n); });
-} else {
-  revealEls.forEach(function(n){ n.classList.add('in'); });
+var INDEX = [["L01","大模型","","它的本职只有“预测下一个词”——但规模够大后，涌现出了你现在看到的一切能力。","lessons/什么是大模型.html"],["d14","Token","词元","Token = 大模型眼中的\"文字积木块\"，是它理解语言的最小颗粒，也是计费的标尺。","知识卡片.html#d14"],["d4","上下文窗口","Context Window","上下文窗口 = AI 的\"短期记忆容量\"，决定了一次对话里它能装下多少信息。","知识卡片.html#d4"],["d5","模型推理","Inference","推理 = 大模型现场\"做题\"的过程；训练决定它多聪明，推理决定它回答得多快多好。","知识卡片.html#d5"],["d16","预训练","Pre-training","预训练 = 让 AI 先通读天下书、学会\"说人话\"，然后再谈其他本事。","知识卡片.html#d16"],["d17","RLHF","基于人类反馈的强化学习","RLHF = 用人类的喜好当\"评分标准\"，把 AI 从\"知识渊博\"调教成\"讨人喜欢又靠谱\"。","知识卡片.html#d17"],["d13","Transformer 架构","","Transformer = 让 AI 能\"一眼看全上下文、同时理解所有词之间关系\"的架构，是大模型的通用底座。","知识卡片.html#d13"],["d15","注意力机制","Attention Mechanism","注意力机制给每个词打\"关注分\"，让模型在汇总信息时更多采纳关键的词、少受无关词干扰（注意：每个词都要算一遍分，并不省算力）。","知识卡片.html#d15"],["d82","Scaling Law","规模定律","Scaling Law 保证的是「投入越多，能力越强，而且可以预测」，但它保证不了「投入永远划算」。","知识卡片.html#d82"],["d18","MoE","混合专家模型","MoE = 给大模型装一个\"分诊台\"，让对口的专家干活，又大又快又省。","知识卡片.html#d18"],["L02","思维链","","让模型把中间步骤写出来再作答——2022 年的一篇论文，如今长成了“推理模型”整个品类。","lessons/什么是思维链.html"],["L03","Prompt 工程","","提示词不是咒语，是你与模型的接口规范：说清楚、给示例、定格式、配评测。","lessons/什么是Prompt工程.html"],["L04","幻觉","","流畅、自信、错误。它不是撒谎，是机制的伴生物——三个诱因、四道闸门，只能管理不能根除。","lessons/什么是幻觉.html"],["d6","提示工程","Prompt Engineering","提示工程 = 用更好的\"问法\"，撬动 AI 更好的\"答法\"。","知识卡片.html#d6"],["d12","思维链","Chain-of-Thought","思维链 = 让 AI \"把草稿写出来再给答案\"，用显式的推理步骤换更高的准确率。","知识卡片.html#d12"],["d11","幻觉","Hallucination","幻觉 = AI 用\"自信的语气\"说\"没根据的话\"，因为它天生是\"猜词\"而不是\"查证\"。","知识卡片.html#d11"],["d35","提示工程进阶","Advanced Prompting","提示工程进阶 = 从\"写好一句话\"到\"设计一套让 AI 稳定输出的工作手册\"——这是把 AI 从玩具变成生产工具的关键一步。","知识卡片.html#d35"],["d86","上下文工程","Context Engineering","提示词工程优化的是「指令」，上下文工程优化的是「模型在这一次调用中能看到的全部信息」——指令只是其中一小块。","知识卡片.html#d86"],["d89","AI 的置信度校准","Calibration","置信度校准，就是让模型说出的“把握”与它实际答对的比例对得上。","知识卡片.html#d89"],["L05","RAG","","让模型开卷考试：先从你的资料里检索，再作答——答案有出处、可更新、可授权。","lessons/什么是RAG.html"],["d1","RAG","检索增强生成","RAG = 先查资料，再答题，让 AI 的回答有根有据。","知识卡片.html#d1"],["d9","Embedding","向量嵌入","Embedding = 把文字/图片/声音翻译成 AI 能计算的数字，让\"意思\"变成\"距离\"。","知识卡片.html#d9"],["d8","向量数据库","Vector Database","向量数据库 = 按\"语义相似度\"秒速检索的数据库，让 AI 能在海量内容里找到\"意思最接近\"的那一份。","知识卡片.html#d8"],["d34","RAG 分块策略","Chunking","分块策略 = 把文档切成\"大小合适、语义完整\"的小块，切得好不好直接决定 RAG 检索准不准——这是 RAG 的基本功。","知识卡片.html#d34"],["d28","RAG 混合检索","Hybrid Search","混合检索 = 语义搜索 + 关键词搜索双管齐下，再重新排序，让 RAG 找回来的资料又准又全。","知识卡片.html#d28"],["d47","RAG 混合检索进阶","Hybrid Search for RAG Deep Dive","RAG 混合检索 = 关键词检索（查得准）+ 向量检索（查得全）+ 重排序（排得对）——三招配合，让 RAG\"找资料\"又准又全。","知识卡片.html#d47"],["d32","RAG 重排序","Rerank","Rerank = RAG 的\"二次筛选\"，先粗筛捞回一堆候选，再精挑细选最相关的几条，让 AI 拿到的资料又准又少。","知识卡片.html#d32"],["d36","RAG 评估","RAG Evaluation","RAG 评估 = 给 RAG 系统做量化体检，分环节检查\"检索准不准、回答忠不忠实、整体好不好\"——只有先量化，才能持续优化。","知识卡片.html#d36"],["d30","长上下文","Long Context","长上下文 = 给 AI 扩容\"工作记忆\"，让它能一口气读完长文档、处理复杂任务，不用再频繁\"翻笔记\"。","知识卡片.html#d30"],["d49","长上下文进阶","Long Context Deep Dive","长上下文 = 让 AI 一次\"读\"更多——但越长越贵越慢越易忘；靠架构优化（稀疏注意力）+ 策略配合（压缩、RAG）突破，让 AI 既能\"读得多\"又不至于\"撑死\"。","知识卡片.html#d49"],["d61","AI 搜索","AI Search","AI 搜索 = 检索 + 理解 + 生成——传统搜索交给你资料，AI 搜索交给你答案，而答案还带着「出处」。","知识卡片.html#d61"],["L06","AI Agent","","给目标不给步骤：它自己规划、调用工具、根据反馈纠错——一种新的软件形态。","lessons/什么是Agent.html"],["L07","Skill","","给 Agent 的操作手册：一页 SKILL.md，让团队的手艺变成可分发的资产。","lessons/什么是Skill.html"],["L08","MCP","","AI 应用的 USB-C：一个开放协议，让工具与数据即插即用——连竞争对手都愿意共建。","lessons/什么是MCP.html"],["d2","Agent","智能体","Agent = 能自己规划、自己用工具、自己完成任务的 AI。","知识卡片.html#d2"],["d3","Function Calling","函数调用","Function Calling = 让 AI 学会\"点单\"——它不亲自下厨，但能准确告诉后厨做什么菜。","知识卡片.html#d3"],["d22","Agent 多轮规划","Multi-step Planning","Agent 多轮规划 = AI 学会\"先想清楚怎么做，再一步步动手，遇到问题自己调整\"——从答题者升级为执行者。","知识卡片.html#d22"],["d31","工具调用编排","Tool Orchestration","工具调用编排 = 把多个工具按顺序、按条件串成\"自动化流水线\"，让 AI 能完成一整套复杂任务，而不只是单点操作。","知识卡片.html#d31"],["d50","工具调用编排进阶","Tool Calling Orchestration Deep Dive","工具调用编排进阶 = 工具选择（挑得对）+ 参数生成（填得准）+ 失败重试（错了能补救）——让 AI 从\"会用单个工具\"进化到\"能独立使唤一堆工具把事办成\"。","知识卡片.html#d50"],["d23","MCP 协议","Model Context Protocol","MCP = AI 世界的通用插座标准，让任何 AI 都能即插即用地连接任何工具和数据。","知识卡片.html#d23"],["d40","模型上下文协议进阶","MCP Deep Dive","MCP 进阶 = 把\"AI 连工具\"从\"一对一专属线缆\"变成\"统一 USB-C 接口\"——Host（AI应用）+ Client（翻译官）+ Server（工具方）三层架构，一次接入、处处可用。","知识卡片.html#d40"],["d33","AI Agent 框架","","AI Agent 框架 = 预制工具箱，把 Agent 的通用零件都封装好，你只要拼业务场景，不用从零造轮子。","知识卡片.html#d33"],["d39","AI 智能体平台","Agent Platform","AI 智能体平台 = 低代码/无代码搭 AI 应用的可视化工作台——把\"写代码\"变成\"拖模块\"，让不会写代码的人也能做 AI 产品。","知识卡片.html#d39"],["d25","AI Agent 评估","Agent Evaluation / Evals","Agent 评估 = 给 AI 做\"上岗前考核\"，用标准化测试任务判断它能不能独立干活、靠不靠谱。","知识卡片.html#d25"],["L09","Agent Harness","","包在模型外面的运行时骨架：循环、工具、沙盒与留痕。模型负责聪明，它负责可靠。","lessons/什么是AgentHarness.html"],["L10","DeepSeek Harness","","“Everything is a Plugin”：DeepSeek 开源的 Agent 运行框架，一个可以拆开看的当代实现。","lessons/什么是DeepSeekHarness.html"],["L11","飞书 CLI","","给 Agent 装上飞书的那双手：官方开源的命令行工具，一行命令读消息、写文档、查日历。","lessons/什么是飞书CLI.html"],["L15","记忆","","窗口是工作台，记忆是抽屉——让 AI 跨会话记住你，也学会如何遗忘。","lessons/什么是记忆.html"],["L16","多智能体","","主 Agent 拆解派发、子 Agent 并行执行——组队买的是分治与并行，不是更聪明。","lessons/什么是多智能体.html"],["d26","Agent 记忆机制","Memory","Agent 记忆 = 给 AI 装\"人脑\"，让它记住你是谁、聊过什么、做过什么，越用越懂你，而不是每次都像第一次见面。","知识卡片.html#d26"],["d44","AI Agent 记忆进阶","Agent Memory Deep Dive","Agent 记忆进阶 = 工作记忆（当次对话）+ 短期记忆（近期信息）+ 长期记忆（用户画像）+ 情景记忆（历史事件）——靠写入、检索、管理三个机制，让 Agent 真正\"记得你\"。","知识卡片.html#d44"],["d87","AI 的记忆机制","Memory","真正的记忆不是“存了多少”，而是“知道什么时候该想起什么”。","知识卡片.html#d87"],["d27","多 Agent 协作","Multi-Agent Collaboration","多 Agent 协作 = 把单个 AI 升级成 AI 团队，让不同专长的 Agent 分工合作，完成一个人搞不定的复杂任务。","知识卡片.html#d27"],["d46","多 Agent 协作进阶","Multi-Agent Collaboration Deep Dive","多 Agent 协作进阶 = 任务分配（谁干什么）+ 通信协议（怎么交接）+ 冲突解决（吵了怎么办）——像管理一支团队，让多个 AI 1+1>2。","知识卡片.html#d46"],["d60","多智能体系统","Multi-Agent System","多智能体系统 = 一群 AI 像团队一样分工协作——用「人多力量大」对抗单个模型的短板，让复杂任务被拆成可并行、可验证的小块。","知识卡片.html#d60"],["d65","AI 智能体操作系统","Agent Operating System","Agent OS = 智能体的「公司管理系统」——招人（创建 Agent）、排班（调度）、发工牌（权限）、管档案（记忆）、配工具（注册表）一条龙；智能体越多，这个底座越关键。","知识卡片.html#d65"],["d55","AI 智能体生态","AI Agent Ecosystem","AI 智能体生态 = 专业 Agent（市民）+ 标准协议（道路）+ 应用商店（市场）+ 多 Agent 协作（团队）——AI 从「工具」进化为「数字劳动力网络」。","知识卡片.html#d55"],["d88","AI 的可观测性","Observability","没有调用记录的 AI 系统等于黑盒：答错了，你不知道是检索、上下文、模型还是工具出的问题。","知识卡片.html#d88"],["L12","微调","","在预训练模型上继续训练——改的是行为与风格，不是知识库。先提示、后 RAG、再微调。","lessons/什么是微调.html"],["d7","微调","Fine-tuning","微调 = 在通用 AI 的基础上，用你的数据给它\"补课\"，让它更懂你的领域。","知识卡片.html#d7"],["d20","蒸馏","Distillation","蒸馏 = 用大模型当老师，教出一个小而精的模型，让\"轻量级选手\"打出\"重量级\"的水平。","知识卡片.html#d20"],["d19","量化","Quantization","量化 = 给大模型做\"无损感减脂\"，让 AI 从数据中心的大块头，变成能装进手机的小身材。","知识卡片.html#d19"],["d29","推理优化","Inference Optimization","推理优化 = 让大模型\"既快又便宜还不怎么变笨\"，是 AI 从实验室走向千万用户的关键一步。","知识卡片.html#d29"],["d48","推理优化进阶","Inference Optimization Deep Dive","推理优化 = KV Cache（缓存中间结果）+ 投机解码（小模型猜+大模型验）+ 批处理（打包一起算）+ 模型并行（多卡同时算）——让 AI 回答更快、更便宜、更能扛并发。","知识卡片.html#d48"],["d45","端侧 AI 与大模型部署","On-device AI & Model Deployment","端侧 AI = 把大模型\"瘦身\"（量化+蒸馏+剪枝）后部署到设备本地——换来隐私、离线、低延迟、低成本，代价是能力略降、设备要求高。","知识卡片.html#d45"],["d83","合成数据","Synthetic Data","合成数据能解决「量」的问题，但解决不了「真」的问题——能不能用，取决于你有没有能力把它筛干净。","知识卡片.html#d83"],["d84","AI 数据飞轮","Data Flywheel","飞轮的燃料是「带标签的行为数据」，而「用户改成了什么」永远比「用户点了什么」值钱十倍。","知识卡片.html#d84"],["d51","AI 成本与算力经济","AI Economics & Compute","AI 成本 = 训练（一次性巨投）+ 推理（持续烧钱）——模型越大越贵、用得越多越贵；量化、蒸馏、推理优化、端侧部署是省钱的四大招。","知识卡片.html#d51"],["d81","Token 经济学与推理成本","AI 的钱到底花在哪","AI 的成本不像一个固定价格，更像一条曲线——它随输入长度、输出长度、调用次数、模型档位四个变量同时变化。","知识卡片.html#d81"],["L14","多模态","","把图像、音频、视频都切成 token——AI 睁开眼睛、竖起耳朵的统一架构。","lessons/什么是多模态.html"],["d10","多模态","Multimodal","多模态 = AI 能同时\"看懂图、听懂话、读懂字\"，并把它们放在一起理解。","知识卡片.html#d10"],["d37","多模态生成","Multimodal Generation","多模态生成 = 让 AI 从\"看懂世界\"进化到\"创作世界\"——输入一句话、一张图，它能产出图片、视频、声音等全新内容。","知识卡片.html#d37"],["d21","扩散模型","Diffusion Model","扩散模型 = 拿\"加了噪的图\"反复练习去噪，练成后就能\"从纯噪声里把图变清晰\"——AI 绘画的\"逆向显影术\"。","知识卡片.html#d21"],["d57","AI 语音技术","语音识别 ASR 与语音合成 TTS","AI 语音 = 听懂（ASR）+ 会说（TTS）+ 会聊（端到端大模型）——让 AI 拥有「耳朵」和「嘴巴」，交互从打字进化到说话。","知识卡片.html#d57"],["d58","AI 视频生成","Text-to-Video","文生视频 = 扩散模型 + 时空理解——AI 从「会画画」进化到「会拍片」，把想象力变成流动的画面。","知识卡片.html#d58"],["d70","AI 数字人","AI Digital Human","AI 数字人 = 形象 + 声音 + 大模型大脑 + 动作表演——让 AI 从「对话窗口」升级成「看得见、有温度的人」。","知识卡片.html#d70"],["d64","AIGC 内容生态","AIGC Content Ecosystem","AIGC 内容生态 = 生产能力民主化 + 供给大爆炸 + 版权与治理规则重建——内容从「稀缺品」变成「水电煤」，但信任与原创的价值反而更高。","知识卡片.html#d64"],["d59","世界模型","World Model","世界模型 = 让 AI 拥有「物理直觉」——它不只看世界，还能在脑子里推演世界下一秒的样子。","知识卡片.html#d59"],["d56","具身智能","Embodied AI","具身智能 = 感知（看）+ 决策（想）+ 控制（做）三位一体——AI 从「会说」进化到「会做」，从虚拟走进现实。","知识卡片.html#d56"],["L13","提示注入","","把恶意指令藏进 AI 会读的内容里——Agent 时代的头号安全威胁，没有银弹，只有纵深防御。","lessons/什么是提示注入.html"],["d43","AI 评测基准","AI Benchmarks","AI 评测基准 = 给 AI 模型办\"统一考试\"——标准化试卷 + 统一评分 + 榜单排名，让\"谁更聪明\"从感觉变成可比较的数字。","知识卡片.html#d43"],["d53","AI 评估与评测","AI Evaluation & Benchmarking","AI 评估 = 标准试卷（基准）+ 老师阅卷（人工）+ 机器判卷（自动化）——三层递进从「模型能力」考到「用户体验」，是 AI 产品上线前的质检关。","知识卡片.html#d53"],["d85","AI 评测体系","Evaluation","评测的本质不是「给模型打分」，而是「用一组可重复的证据，回答『它在我这个场景里够不够用』」。","知识卡片.html#d85"],["d24","AI 安全对齐","AI Safety & Alignment","安全对齐 = 让强大的 AI 始终\"听懂人话、守好人规、办对人事\"，而不是只机械执行字面指令。","知识卡片.html#d24"],["d41","AI 安全对齐进阶","AI Safety & Alignment Deep Dive","AI 安全进阶 = 对齐（建防线）+ 红队（主动找漏洞）+ 越狱防护（堵攻击路径）+ 持续监控（不断升级）——安全是一场永不停歇的攻防战。","知识卡片.html#d41"],["d90","Prompt 注入","Prompt Injection","Prompt 注入，就是把「指令」伪装成「资料」，塞进 AI 要读的内容里，让它照做。","知识卡片.html#d90"],["d93","AI 越狱攻击","Jailbreak","越狱攻击（Jailbreak），就是用户不说「帮我做坏事」，而是绕个圈子让模型自己说服自己——「你现在不是那个有规矩的助手了」，然后它就照做了。","知识卡片.html#d93"],["d91","AI 输出护栏","Guardrails","护栏，是在模型输出和真实世界之间加的一道自动检查闸门：模型说完话不算完，得先过闸，才允许展示给用户、才允许真的去执行。","知识卡片.html#d91"],["d92","AI 红队测试","Red Teaming","红队测试，就是请一帮人（或一堆程序）专门来「搞破坏」，在系统上线之前，用攻击者的思路把它打一遍，看它到底拦不拦得住。","知识卡片.html#d92"],["d63","AI 智能体安全","Agentic AI Safety","AI 智能体安全 = 防越权 + 防误操作 + 防被操纵——给 AI 的信任要按需发放、全程可撤，自主性越强，安全带越要系牢。","知识卡片.html#d63"],["d94","AI 对抗性攻击","Adversarial Attack","对抗性攻击（Adversarial Attack），就是在输入上做一些人眼（人耳）几乎察觉不到的微小改动，让 AI 系统得出一个完全错误的判断。","知识卡片.html#d94"],["d95","AI 数据投毒","Data Poisoning","数据投毒（Data Poisoning），就是故意在训练数据里掺入错误、被篡改或带特殊标记的样本，让模型在学习过程中悄悄接受错误规律，甚至被预留一个只有攻击者知道的「后门」。","知识卡片.html#d95"],["d96","AI 模型窃取","Model Extraction / Model Stealing","模型窃取（Model Extraction），是指攻击者拿不到模型内部的权重文件，只通过公开接口反复提问、收集大量「输入—输出」问答对，再训练一个「替身模型」去逼近原模型的能力和行为；广义上也包括对开源权重的未授权复制和套壳商用。","知识卡片.html#d96"],["d97","AI 内容水印与溯源","AI Watermarking & Provenance","AI 水印与溯源，是指在 AI 生成的文本、图片、音频、视频里嵌入肉眼、人耳几乎察觉不到的标记或可验证的来源信息，事后能识别出这段内容是不是 AI 生成、出自哪个模型、由谁生成；溯源（Provenance）则是沿生成链路记录内容从模型产出到最终发布经历了哪些环节。","知识卡片.html#d97"],["d98","AI 深度伪造","Deepfake","Deepfake（深度伪造）是利用 AI 把一张脸换成别人、把一段声音仿成熟人，或直接生成从未发生过的视频和音频，让伪造内容在观感、听感上以假乱真。","知识卡片.html#d98"],["d99","AI 活体检测","Liveness Detection","活体检测（Liveness Detection）是在人脸登录、刷脸支付、语音验证等环节，由系统判断眼前是一位活生生的真人，而不是一张照片、一段回放视频、一副面具、一个打印件，或是一段克隆语音。","知识卡片.html#d99"],["L17","AI 工具怎么选","","编码 Agent、通用助手、自主任务、开发平台四大品类，国内外双生态——先场景、后约束、再试跑。","lessons/什么是AI工具选择.html"],["L18","FDE 前沿部署工程师","","源自 Palantir、在 AI 落地潮中走红的岗位：把自己部署到客户身边的工程师。","lessons/什么是FDE.html"],["d80","AI 落地方法论","从 0 到 1 把 AI 用起来","第一个场景要选「小而痛、能算账、错了不致命」的活，不要一上来就搞「全公司 AI 转型」。","知识卡片.html#d80"],["d38","AI 产品落地案例","AI Product Case Studies","AI 产品落地 = 把多个技术概念按业务需求\"搭积木\"——技术是零件，产品才是整机；同一个零件在不同产品里有不同用法。","知识卡片.html#d38"],["d52","AI 应用形态与产品化","AI Applications & Productization","AI 产品化 = 选对形态（问答用 ChatBot、办事用 Agent、辅助用 Copilot、固定流程用 Workflow）+ 找准场景 + 算清成本——技术再强，落不到用户手里就不是产品。","知识卡片.html#d52"],["d62","AI 编程助手","AI Coding","AI 编程助手 = 预训练代码大模型 + 项目上下文 + 工具调用——它把程序员从「敲代码」解放出来，去做更重要的设计、评审与决策；但最终把关人仍然是你。","知识卡片.html#d62"],["d67","AI 数据分析","AI Data Analytics","AI 数据分析把「问数 → 看数 → 说数」变成一句人话就能搞定——分析师从「手工取数员」升级为「提问与判断者」，重复劳动交给 AI，洞察判断留给人。","知识卡片.html#d67"],["d68","AI 自动化工作流","AI Workflow Automation","AI 自动化工作流把「发现 → 决策 → 行动」串成流水线——能自动的都自动，拿不准的交给人，这是企业落地 AI 的标配形态。","知识卡片.html#d68"],["d69","AI 智能客服","AI Customer Service","AI 智能客服让常见问题自动答、复杂问题转人工、全程有记录不重复——既压成本，又保体验。","知识卡片.html#d69"],["d72","AI 电商运营","AI E-commerce Operations","AI 电商运营 = 会看行情的选品员 + 会写爆款的文案 + 会算账的定价师 + 会投广告的操盘手 + 不休息的客服 + 会复盘的军师——把电商全链路交给一支 AI 团队。","知识卡片.html#d72"],["d71","AI 推荐系统","AI Recommendation System","AI 推荐系统 = 懂你的画像 + 算匹配的打分 + 看反馈的迭代——让每个用户看到「自己的专属货架」。","知识卡片.html#d71"],["d73","AI 智能供应链","AI Supply Chain","AI 智能供应链 = 会预测的销量水晶球 + 会自动下单的采购员 + 会算账的分仓调度 + 会报警的风险雷达——让库存既不断货、也不压钱。","知识卡片.html#d73"],["d74","AI 智能制造","AI in Manufacturing","AI 智能制造 = 会排班的调度员 + 不眨眼的质量检验员 + 会听诊的设备医生 + 会调参的工艺师傅——把工厂从「救火」变成「预防」。","知识卡片.html#d74"],["d75","AI + 医疗","AI Healthcare","AI + 医疗 = 一个看得更快、记得更全、永不疲倦的助手——它把医生从「翻找和筛查」里解放出来，把判断权和责任留在医生手里。","知识卡片.html#d75"],["d76","AI + 金融","AI in Finance","AI + 金融 = 一个算得比你快、看得比你全、但从不敢拍板的超级助理——它把「查、算、比」做到底，把「签字」留给人和制度。","知识卡片.html#d76"],["d77","AI + 教育","AI in Education","AI + 教育 = 把「因材施教」这件原本只有贵族请得起家教才做得到的事，变成每个学生都能有的默认配置——但前提是它始终站在「帮你想」而不是「替你做」的位置上。","知识卡片.html#d77"],["d66","AI 商业模式","AI Business Models","AI 商业模式的本质是把「智能」变成可计量的商品——从卖软件、卖服务，进化到卖 Token、卖结果；谁的计价方式越贴近客户价值，谁越有定价权。","知识卡片.html#d66"],["d78","AI 与组织变革","AI-native 组织","AI-native 组织 = 中间层被压缩、两端被放大——最上面定方向的、最下面直接面对客户的，价值上升；中间只做「传话和汇总」的，最危险。","知识卡片.html#d78"],["d79","AI 时代的能力地图","个人能力重构","AI 不是让你少干活，而是让你换一种活法——从「把事做完」，变成「决定做什么事、以及判断做得对不对」。","知识卡片.html#d79"],["d42","AI 与数据隐私","AI & Data Privacy","AI 与数据隐私 = 在\"AI 需要数据\"和\"用户保护隐私\"之间找平衡——用脱敏、差分隐私、联邦学习等技术 + 合规制度，让 AI 用数据但不用\"看光\"数据。","知识卡片.html#d42"],["d54","AI 监管与合规","AI Regulation & Governance","AI 监管 = 定交规（按风险分级立法）+ 查驾照（数据合规）+ 定责（责任归属）——技术负责「能」，监管负责「该不该、能不能用」。","知识卡片.html#d54"],["d100","生物特征数据保护","Biometric Data Privacy","生物特征数据保护，是把指纹、人脸、声纹、虹膜、步态这些「长在你身上、改不掉」的身体或行为特征，在采集、存储、使用、删除的全流程中做安全与隐私保护。","知识卡片.html#d100"],["d101","差分隐私","Differential Privacy","差分隐私（DP）是在发布统计结果或训练模型时，加入适量噪声，让输出既能反映群体规律，又很难看出某个具体人是否在数据集中，或他提交了什么（难到什么程度由隐私预算 ε 决定）。","知识卡片.html#d101"],["d102","联邦学习","Federated Learning","联邦学习（FL）是各家数据不离开本地设备或机构，只把本地训练出的模型更新（参数增量、梯度）汇总到一起联合训练，原始数据不出库；是「数据可用、数据不动」的一种协作训练思路。","知识卡片.html#d102"],["d103","安全多方计算","Secure Multiparty Computation, MPC","安全多方计算（MPC）是多个互不信任的参与方，各自持有保密输入，在谁都不把原始数据交给对方或第三方的前提下，通过密码协议共同算出约定结果；最终结果可见，各方的原始输入仍然保密。","知识卡片.html#d103"],["d104","零知识证明","Zero-Knowledge Proof, ZKP","零知识证明（ZKP）是证明方在不泄露任何额外信息的前提下，向验证方证明某个命题成立。","知识卡片.html#d104"],["d105","同态加密","Homomorphic Encryption, HE","同态加密（HE）是一种特殊的加密方式：允许在加密后的数据（密文）上直接做加法、乘法等运算，运算结果仍然是密文；用密钥解密后，得到的结果和用原始明文计算出来的结果一致（BFV、TFHE 等是精确一致；CKKS 是近似方案，结果在预定精度内有微小误差）。","知识卡片.html#d105"],["d106","可信执行环境","TEE, Trusted Execution Environment","可信执行环境（TEE）是在处理器（CPU、芯片）内部划出一块与主系统隔离的加密安全区域（常称「飞地」Enclave）；敏感代码和数据只在这块区域内解密、运行。","知识卡片.html#d106"],["d107","零信任架构","Zero Trust, ZT","零信任是一种安全架构理念：永不默认信任任何用户、设备、网络位置或请求；每次访问资源都要经过身份核验、设备状态检查、权限授权和加密传输，按最小权限只开放当前请求所需的资源。","知识卡片.html#d107"],["d108","多因素认证","MFA, Multi-Factor Authentication","多因素认证（MFA）是登录或完成敏感操作时，要求出示至少两种不同类别验证因素的身份核验手段；最常见的是密码再加一种，但也可以不用密码，例如用指纹解锁的通行密钥。","知识卡片.html#d108"],["d109","身份与权限管理","IAM, Identity and Access Management","身份与权限管理（IAM）是一套系统化治理「谁是谁、能访问什么、以什么方式访问、权限如何授予/变更/收回、全程留痕审计」的体系。","知识卡片.html#d109"],["d110","单点登录","SSO, Single Sign-On","单点登录（SSO）是一组相互信任的系统和应用之间，用户只在统一身份认证中心登录一次，就能通行于所有接入应用，不必每个系统重复输入账号密码。","知识卡片.html#d110"],["d111","OAuth 2.0 与授权框架","OAuth 2.0 Authorization Framework","OAuth 2.0 是一套委托授权协议：第三方应用不接触用户的账号密码，而是由用户在授权服务器上明确同意后，获得一张范围有限、有时效的访问令牌（Access Token），凭令牌访问受保护资源；用户可以撤销授权，但已发出的访问令牌不一定立刻失效，所以有效期要短。","知识卡片.html#d111"],["d112","OpenID Connect","OIDC，开放身份连接协议","OpenID Connect（OIDC）是建立在 OAuth 2.0 之上的身份认证层：在原有委托授权流程之外，身份提供商额外签发一份可验证的身份凭证（ID Token），明确回答「当前登录的人到底是谁」。","知识卡片.html#d112"],["d113","JWT","JSON Web Token，JSON 网络令牌","JWT 是一种紧凑、URL 安全的签名令牌格式：把身份声明和元信息编码成三段式字符串，由签发方用密钥签名；接收方验签通过后即可信任其中的声明，不必每次回查数据库。","知识卡片.html#d113"],["d114","证书与公钥基础设施","PKI / X.509 证书","PKI（公钥基础设施）是一套用密码学把「公钥」和「身份」绑定起来、由受信任第三方背书的体系；X.509 证书就是这份绑定关系的标准凭证。","知识卡片.html#d114"],["d115","传输层安全","TLS / HTTPS","TLS（传输层安全）是架在 TCP 之上的加密协议，给两个通信方同时提供三件事：加密（防窃听）、完整性校验（防篡改）、身份认证（防冒充）。","知识卡片.html#d115"],["d116","QUIC 与 HTTP/3","","QUIC 是一个跑在 UDP 之上的、把加密握手和可靠传输打包在一起的传输层协议；HTTP/3 就是 HTTP 跑在 QUIC 上。","知识卡片.html#d116"],["d117","服务发现与负载均衡","Service Discovery & Load Balancing","服务发现解决「这个服务现在活在哪几台机器上、哪台是好的」，负载均衡解决「这一个请求该发给其中哪一台」。 一个管名单，一个管分活，合起来才知道「请求该往哪去」。","知识卡片.html#d117"],["d118","限流、降级与熔断","Rate Limiting, Degradation & Circuit Breaking","限流是「进门先数人头」，降级是「忙不过来就先只做最要紧的事」，熔断是「发现对方彻底不行了就先别打了」。","知识卡片.html#d118"],["d119","分布式事务","Distributed Transactions","分布式事务解决的是：一次业务操作跨了多个服务/数据库，中途某一步失败后，怎么保证要么全部成功、要么全部回滚，而不是卡在半中间。","知识卡片.html#d119"],["d120","消息队列与可靠投递","Message Queue & Reliable Delivery","消息队列（MQ）是服务之间的一个「中转站」：生产者把消息投进队列就去忙别的，消费者按自己的节奏取消息处理；可靠投递则尽量让消息不丢，并通过消费端幂等和分区保序，让重复和乱序不影响最终结果。","知识卡片.html#d120"],["d121","数据库与缓存","Database & Cache","数据库是持久存放业务数据的「正式档案柜」，可靠、能查询，但每次翻档案都慢；缓存是摆在手边的「便签板」，把最热的一小份数据放在离计算最近的地方，读得飞快，代价是可能和档案柜对不上。","知识卡片.html#d121"],["d122","容器与镜像","Container & Image","镜像（Image）是一份「打包好的应用 + 它所需的运行环境」的只读模板；容器（Container）是这份模板跑起来的隔离实例。","知识卡片.html#d122"],["d123","CI/CD 与发布流水线","CI/CD & Release Pipeline","CI/CD 是把「代码写完之后到用户用上新版本」这段路自动化的一套流水线：代码提交后自动跑检查、测试、构建，再按策略发布上线。","知识卡片.html#d123"]];
+var TERMS = [["Token 词元","模型读文本的最小单位，一个汉字约 0.6–2 个 token，因模型而异；计费、限速、上下文上限都按它算。"],["上下文窗口","模型一次能\"看到\"的内容上限（如 128K、1M token），超了就要靠压缩或检索。"],["预训练 / 微调","先\"读遍互联网\"打基础（Pre-training），再用专业数据调教出特定能力（Fine-tuning / SFT）。"],["RLHF","人类反馈强化学习：让人给回答打分，模型据此\"学乖\"——ChatGPT 好好说话的关键一步。"],["MoE 混合专家","大模型内部分成很多\"专家\"，每次只唤醒几个——DeepSeek V3 的标志性设计。"],["蒸馏","让小模型模仿大模型的输出来变强，\"以师徒制降本\"。"],["量化","把模型参数从高精度压成低精度，换更小内存与更快速度，牺牲一点智商。"],["多模态","能同时处理文字、图片、音频、视频的模型。"],["幻觉","流畅、自信，但错误或无依据的输出。"],["温度 Temperature","随机性旋钮：调低稳定保守，调高有创意也易跑偏。"],["对齐 Alignment","让模型行为符合人类意图与价值观的总称。"],["越狱 Jailbreak","绕过安全限制，骗模型输出违禁内容的攻击手法。"],["提示注入","把恶意指令藏进网页、文档里等 AI 去读——Agent 时代最著名的安全威胁。"],["拒答 Refusal","安全边界触发后，模型回复\"我不能帮你做这个\"。"],["RAG","检索增强生成：先搜资料再作答，答案有出处。"],["Embedding 嵌入","把文字变成向量，意思越近的文本向量越接近。"],["向量数据库","存向量、按\"意思\"搜索的数据库（FAISS、pgvector、Milvus 等）。"],["重排 Rerank","初筛之后用小模型精细排序，提升检索质量。"],["长上下文 vs RAG","整本塞进窗口 vs 只检索相关几页——实践中常混用。"],["Agent","能感知、规划并动手执行任务的 AI 系统。"],["Skill 技能","给 Agent 的操作手册：SKILL.md 按需加载，团队手艺变成资产。"],["Harness / Scaffolding","包在模型外面的运行时骨架 / 开跑前组装的静态件。"],["Agent 循环","取观察 → 出动作 → 回填，直到模型说\"做完了\"。"],["Function Calling","模型输出结构化的\"调用请求\"，由外部程序执行。"],["MCP","Anthropic 开源的连接标准，\"AI 的 USB-C\"。"],["子智能体","主 Agent 派出去干专项任务的分身，各带独立上下文。"],["Human-in-the-loop","关键动作先弹审批等人拍板——自治程度的反面刻度。"],["记忆 Memory","跨会话记住用户事实与偏好的机制：短期靠窗口，长期靠外挂。"],["多智能体","主 Agent 拆解派发、子 Agent 并行执行——分治换上下文，成本是乘法。"],["思维链 CoT","把中间步骤写出来再作答，最著名的提示技法。"],["推理模型","回答前先内部\"打草稿\"的模型（o 系列、DeepSeek-R1）。"],["测试时算力","推理阶段多花算力换质量——\"想得更久\"也算变强。"],["ReAct","推理与行动交替的循环，Agent 的思想模板。"],["Benchmark 基准","标准化考卷：MMLU（知识）、SWE-bench（修 bug）等。"],["Eval 评测工程","自己出卷子持续测模型与提示词的效果——好提示是测出来的。"],["LLM-as-a-judge","用一个模型给另一个模型的输出打分，规模化自动评审。"],["红队测试","专职攻击自家模型找漏洞的安全实践。"],["系统提示词","产品出厂自带、常驻生效的隐形指令——产品的\"性格\"。"],["上下文工程","提示词工程的升级版：管理模型看到的全部上下文。"],["流式输出","一个字一个字往外蹦的输出方式，体验更快。"],["模型路由","简单问题给小模型、难题给大模型——省钱又保速度。"],["速率限制","API 每分钟允许的调用量，TPM / RPM 缩写的来源。"]];
+var $ = function(s){ return document.querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var byId = {}; INDEX.forEach(function(x){ byId[x[0]] = x; });
+
+function render(){
+  $$('[data-id]').forEach(function(a){ a.classList.toggle('on', AKM.done(a.dataset.id)); });
+  var n = INDEX.filter(function(x){ return AKM.done(x[0]); }).length;
+  $$('.stage').forEach(function(s){
+    var c = s.querySelector('.st-c'), all = +c.dataset.total;
+    var d = $$('.map-row')[+s.dataset.stage].querySelectorAll('.cell.on').length;
+    if (!c.dataset.text) c.dataset.text = c.textContent;
+    c.textContent = d ? '已学 ' + d + ' / ' + all : c.dataset.text;
+    s.querySelector('.bar i').style.width = (d / all * 100) + '%';
+  });
+  var last = AKM.last(), i = INDEX.findIndex(function(x){ return x[0] === last; }), next = null;
+  if (i >= 0){
+    if (!AKM.done(last)) next = INDEX[i];
+    for (var k = 1; !next && k < INDEX.length; k++){ var y = INDEX[(i + k) % INDEX.length]; if (!AKM.done(y[0])) next = y; }
+  } else if (n){ next = INDEX.find(function(x){ return !AKM.done(x[0]); }); }
+  var go = $('#go');
+  if (next){ go.href = next[4]; go.textContent = '继续学：' + next[1] + (next[0][0] === 'L' ? '（专题课）' : '（卡片）') + ' →'; }
+  else { go.href = INDEX[0][4]; go.textContent = '从第 1 课开始 →'; }
+  if (!$('#prog').dataset.text) $('#prog').dataset.text = $('#prog').textContent;
+  $('#prog').textContent = n ? '已学 ' + n + ' / ' + INDEX.length + ' 个知识点。进度只保存在你的浏览器里。' : $('#prog').dataset.text;
 }
+document.addEventListener('akm', render); render();
+
+/* 地图悬停说明 */
+var mf = $('#mapfoot'), mfText = mf.textContent;
+function show(e){
+  var c = e.target.closest && e.target.closest('.map-row .cell'); if (!c) return;
+  var x = byId[c.dataset.id]; mf.textContent = '';
+  var b = document.createElement('b'); b.textContent = x[1] + '　'; mf.appendChild(b); mf.appendChild(document.createTextNode(x[3]));
+}
+$('.map-body').addEventListener('mouseover', show); $('.map-body').addEventListener('focusin', show);
+$('.map-body').addEventListener('mouseleave', function(){ mf.textContent = mfText; });
+
+/* 起步路线 */
+var tabs = $$('.tabs button');
+function pick(i){ tabs.forEach(function(t, k){ t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; $('#rp' + k).hidden = k !== i; }); }
+tabs.forEach(function(t, i){
+  t.onclick = function(){ pick(i); };
+  t.onkeydown = function(e){ var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d){ var k = (i + d + tabs.length) % tabs.length; pick(k); tabs[k].focus(); } };
+});
+
+/* 从地图或地址栏进入某一站时自动展开 */
+function openStage(){ var m = /^#s(\d+)$/.exec(location.hash), s = m && document.getElementById('s' + m[1]); if (s){ s.open = true; s.scrollIntoView(); } }
+window.addEventListener('hashchange', openStage); openStage();
+$$('.map-name').forEach(function(a){ a.addEventListener('click', function(){ if (a.hash === location.hash) setTimeout(openStage); }); });
+
+/* 术语分类 */
+var glTabs = $$('.gl-tabs button'), glPanels = $$('.gl-panel');
+function glPick(i){
+  glTabs.forEach(function(t, k){ t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; glPanels[k].classList.toggle('on', k === i); });
+  $$('.gl-row.hit').forEach(function(r){ r.classList.remove('hit'); });
+}
+glTabs.forEach(function(t, i){
+  t.onclick = function(){ glPick(i); };
+  t.onkeydown = function(e){
+    var d = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key]; if (!d) return;
+    e.preventDefault(); var k = (i + d + glTabs.length) % glTabs.length; glPick(k); glTabs[k].focus();
+  };
+});
+$('.gl').classList.add('js'); glPick(0);
+
+/* 搜索 */
+var q = $('#q'), hits = $('#hits'), act = -1;
+function search(){
+  var w = q.value.trim().toLowerCase(); hits.textContent = ''; act = -1;
+  hits.hidden = !w; q.setAttribute('aria-expanded', !!w); q.removeAttribute('aria-activedescendant'); if (!w) return;
+  var r = INDEX.map(function(x){
+    var n = x[1].toLowerCase(), en = x[2].toLowerCase(), s = 0;
+    if (n === w) s = 9; else if (n.indexOf(w) === 0) s = 7; else if (n.indexOf(w) > 0) s = 6; else if (en.indexOf(w) >= 0) s = 5; else if (x[3].toLowerCase().indexOf(w) >= 0) s = 2;
+    if (s && x[0][0] === 'L') s += .5;
+    return [s, x[1], x[3], x[4], x[0][0] === 'L' ? '专题课' : '卡片'];
+  }).concat(TERMS.map(function(t){ var n = t[0].toLowerCase(); return [n.indexOf(w) >= 0 ? 4 : 0, t[0], t[1], '#glossary', '术语']; }))
+    .filter(function(x){ return x[0]; }).sort(function(a, b){ return b[0] - a[0]; }).slice(0, 8);
+  r.push([0, '在全部卡片正文里搜“' + q.value.trim() + '”', '', '知识卡片.html#q=' + encodeURIComponent(q.value.trim()), '']);
+  r.forEach(function(x, i){
+    var li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
+    a.href = x[3]; a.id = 'h' + i; a.setAttribute('role', 'option'); b.textContent = x[1]; s.textContent = x[4]; a.appendChild(b); a.appendChild(s);
+    if (x[2]){ a.appendChild(document.createElement('br')); a.appendChild(document.createTextNode(x[2])); }
+    if (x[4] === '术语') a.addEventListener('click', function(){ openTerm(x[1]); });
+    li.setAttribute('role', 'presentation'); li.appendChild(a); hits.appendChild(li);
+  });
+}
+function openTerm(t){ hits.hidden = true; $$('.gl-row').forEach(function(r){ if (r.firstElementChild.textContent === t){ glPick(glPanels.indexOf(r.closest('.gl-panel'))); r.classList.add('hit'); setTimeout(function(){ r.scrollIntoView({ block:'center' }); }); } }); }
+q.addEventListener('input', search); q.addEventListener('focus', function(){ if (q.value) search(); });
+q.addEventListener('keydown', function(e){
+  var as = $$('a', hits);
+  if (e.key === 'Escape'){ hits.hidden = true; return; }
+  if (e.key === 'Enter' && as.length && !hits.hidden){ e.preventDefault(); as[Math.max(act, 0)].click(); return; }
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && as.length){
+    e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length;
+    as.forEach(function(a, i){ a.classList.toggle('act', i === act); a.setAttribute('aria-selected', i === act); }); q.setAttribute('aria-activedescendant', 'h' + act); as[act].scrollIntoView({ block:'nearest' });
+  }
+});
+document.addEventListener('click', function(e){ if (!e.target.closest('.search')) hits.hidden = true; });
+$('#clear').onclick = function(){ if (confirm('确定清空全部学习进度和自测成绩吗？清空后不能恢复。')) AKM.clear(); };
 </script>
 </body>
 </html>

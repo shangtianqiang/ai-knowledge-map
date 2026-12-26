@@ -1,0 +1,43 @@
+{
+ "stages": ["brain", "message-circle-question", "library-big", "wrench", "workflow", "sliders-horizontal", "eye", "shield-check", "briefcase", "server"],
+ "roles": ["sprout", "briefcase-business", "lightbulb", "code-xml"],
+ "glossary": ["brain", "activity", "library-big", "wrench", "clipboard-check", "package"],
+ "lessons": {
+  "L01": "brain-circuit", "L02": "footprints", "L03": "message-square-text", "L04": "ghost", "L05": "book-open-text", "L06": "bot",
+  "L07": "scroll-text", "L08": "plug", "L09": "blocks", "L10": "fish", "L11": "terminal", "L12": "sliders-vertical",
+  "L13": "syringe", "L14": "scan-eye", "L15": "notebook-pen", "L16": "users-round", "L17": "compass", "L18": "hard-hat"
+ },
+ "cards": {
+  "14": "toy-brick", "4": "app-window", "5": "lightbulb", "16": "library", "17": "thumbs-up", "13": "layers", "15": "focus", "82": "trending-up", "18": "split",
+  "6": "message-square-text", "12": "footprints", "11": "ghost", "35": "wand-sparkles", "86": "notebook-tabs", "89": "gauge",
+  "1": "book-open-text", "9": "waypoints", "8": "database", "34": "scissors", "28": "blend", "47": "combine", "32": "arrow-down-wide-narrow", "36": "clipboard-check", "30": "scroll", "49": "telescope", "61": "search",
+  "2": "bot", "3": "square-function", "22": "list-checks", "31": "workflow", "50": "git-branch", "23": "plug", "40": "cable", "33": "blocks", "39": "store", "25": "clipboard-list",
+  "26": "notebook-pen", "44": "archive", "87": "brain-cog", "27": "handshake", "46": "git-merge", "60": "users-round", "65": "monitor-cog", "55": "trees", "88": "activity",
+  "7": "sliders-vertical", "20": "flask-conical", "19": "shrink", "29": "zap", "48": "rocket", "45": "smartphone", "83": "test-tubes", "84": "refresh-cw", "51": "cpu", "81": "coins",
+  "10": "scan-eye", "37": "palette", "21": "sparkles", "57": "mic", "58": "clapperboard", "70": "circle-user-round", "64": "newspaper", "59": "globe", "56": "person-standing",
+  "43": "trophy", "53": "microscope", "85": "ruler", "24": "heart-handshake", "41": "shield-plus", "90": "syringe", "93": "door-open", "91": "fence", "92": "swords", "63": "shield-check", "94": "crosshair", "95": "skull", "96": "venetian-mask", "97": "stamp", "98": "drama", "99": "scan-face",
+  "80": "flag", "38": "package-check", "52": "app-window-mac", "62": "code-xml", "67": "chart-column", "68": "repeat", "69": "headset", "72": "shopping-cart", "71": "heart", "73": "truck", "74": "factory", "75": "stethoscope", "76": "landmark", "77": "graduation-cap", "66": "hand-coins", "78": "building-2", "79": "map",
+  "42": "eye-off", "54": "gavel", "100": "fingerprint", "101": "audio-waveform", "102": "network", "103": "calculator", "104": "badge-check", "105": "lock", "106": "vault", "107": "scan-search", "108": "key-round", "109": "id-card", "110": "log-in", "111": "ticket-check", "112": "contact-round", "113": "ticket", "114": "file-badge", "115": "globe-lock", "116": "fast-forward", "117": "scale", "118": "traffic-cone", "119": "arrow-left-right", "120": "mails", "121": "hard-drive", "122": "container", "123": "ship"
+ },
+ "readers": {"零基础新手": "sprout", "学生": "graduation-cap", "产品经理": "lightbulb", "好奇者": "telescope", "开发者": "code-xml", "内容工作者": "pen-tool", "学生 / 研究者": "graduation-cap", "普通用户": "user-round", "管理者": "briefcase-business", "知识管理者": "library-big", "安全团队": "shield-check", "团队与组织": "users-round", "应用开发者": "code-xml", "工程负责人": "hard-hat", "研究者": "microscope", "团队": "users-round", "研究者 / 极客": "microscope", "行政 / 运营": "calendar-check", "团队负责人": "briefcase-business", "AI 玩家": "gamepad-2", "企业与团队": "building-2", "产品与决策者": "lightbulb", "个人玩家": "gamepad-2", "学生与研究者": "graduation-cap", "谨慎的使用者": "shield-question", "做 AI 产品的研发": "rocket", "技术决策者": "scale", "企业团队": "building-2", "builder / 极客": "hammer", "工程师": "wrench", "应届生": "graduation-cap", "创业者": "rocket", "企业采购方": "shopping-cart"},
+ "lessonBody": {
+  "L01": {"steps": ["toy-brick", "library-big", "sliders-horizontal", "app-window", "trending-up", "database-zap"], "cards": ["message-circle", "sparkles", "package-open"], "pillars": ["text-cursor-input", "file-archive", "rocket"]},
+  "L02": {"steps": ["list-ordered", "wand-sparkles", "vote", "refresh-cw", "brain-circuit", "timer"], "cards": ["scroll-text", "hammer", "cpu"], "pillars": ["notebook-pen", "search-check", "coins"]},
+  "L03": {"steps": ["message-square-text", "copy-check", "footprints", "drama", "braces", "link"], "cards": ["book-marked", "compass", "languages"], "pillars": ["pen-line", "copy-check", "gauge"]},
+  "L04": {"steps": ["dices", "trophy", "calendar-x", "book-open-check", "hand", "filter"], "cards": ["scale", "network", "wrench"], "pillars": ["cog", "trending-down", "shield-check"]},
+  "L05": {"steps": ["scissors", "waypoints", "database", "search", "puzzle", "quote"], "cards": ["building-2", "headset", "brain"], "pillars": ["plug", "link", "lock-keyhole"]},
+  "L06": {"steps": ["eye", "map", "wrench", "rotate-ccw", "sliders-horizontal", "users-round"], "cards": ["terminal", "monitor", "package-open"], "pillars": ["target", "wrench", "refresh-cw"]},
+  "L07": {"steps": ["file-text", "radar", "layers", "paperclip", "share-2", "pencil-ruler"], "cards": ["badge-check", "download", "library-big"], "pillars": ["recycle", "feather", "users-round"]},
+  "L08": {"steps": ["monitor", "server", "wrench", "folder-open", "message-square-text", "key-round"], "cards": ["landmark", "handshake", "git-branch"], "pillars": ["puzzle", "arrow-left-right", "globe"]},
+  "L09": {"steps": ["refresh-cw", "route", "app-window", "octagon-x", "box", "activity"], "cards": ["terminal", "code-xml", "blocks"], "pillars": ["eye", "hand", "timer"]},
+  "L10": {"steps": ["message-square-plus", "package", "wrench", "shield-check", "file-check"], "cards": ["calendar-clock", "bug", "file-search"], "pillars": ["plug", "scroll-text", "factory"]},
+  "L11": {"steps": ["send", "file-pen", "calendar-days", "table", "search-code"], "cards": ["newspaper", "file-pen", "calendar-clock"], "pillars": ["bot", "braces", "eye"]},
+  "L12": {"steps": ["graduation-cap", "layers-2", "thumbs-up", "scale", "database", "chart-line"], "cards": ["cloud", "package-open", "stethoscope"], "pillars": ["gem", "repeat", "shield-check"]},
+  "L13": {"steps": ["syringe", "globe", "shield-off", "list-ordered", "shield-check", "swords"], "cards": ["list-ordered", "flask-conical", "shield"], "pillars": ["fence", "key-round", "user-check"]},
+  "L14": {"steps": ["toy-brick", "link", "scan-eye", "sparkles", "palette", "ghost"], "cards": ["eye", "blend", "languages"], "pillars": ["toy-brick", "split", "triangle-alert"]},
+  "L15": {"steps": ["app-window", "file-archive", "hard-drive", "pen-line", "search", "eraser"], "cards": ["message-circle", "wrench", "package-open"], "pillars": ["search", "pen-line", "lock-keyhole"]},
+  "L16": {"steps": ["workflow", "box", "git-fork", "messages-square", "triangle-alert", "circle-help"], "cards": ["microscope", "blocks", "handshake"], "pillars": ["split", "workflow", "calculator"]},
+  "L17": {"steps": ["target", "brain", "shield-check", "puzzle", "coins", "arrow-right-left"], "cards": ["code-xml", "search", "blocks"], "pillars": ["map-pin", "combine", "luggage"]},
+  "L18": {"steps": ["flag", "clipboard-list", "id-card", "git-compare", "flame", "milestone"], "cards": ["landmark", "rocket", "flame"], "pillars": ["package-check", "refresh-cw", "handshake"]}
+ }
+}

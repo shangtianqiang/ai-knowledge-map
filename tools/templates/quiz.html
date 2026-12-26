@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FBFAF7">
+<title>自测 | AI 大模型知识地图</title>
+<meta name="description" content="@@NS@@ 站、@@NQ@@ 道 AI 知识自测题。每题附解释，答错时直接指向对应的课程或知识卡片。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317151F'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' fill='%23FFD166' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<!-- 本文件由 tools/build.py 生成，请改 tools/templates/ 或 data/，不要直接改这里 -->
+<style>
+/*@CSS*/
+  /* ---------- 进度 / 地图 ---------- */
+  .hero{padding:60px 0 76px}
+  .hero-grid{grid-template-columns:1fr 1fr;align-items:start}
+  @media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .search{position:relative;margin-bottom:22px;max-width:34em}
+  .search input{
+    width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--line-strong);
+    background:var(--paper);color:var(--ink);border-radius:0;
+  }
+  .search input::placeholder{color:rgba(23,21,31,.6)}
+  .hits{
+    position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--paper);border:1.5px solid var(--line-strong);border-top:0;
+    list-style:none;max-height:min(420px,60vh);overflow:auto;box-shadow:var(--shadow-card);
+  }
+  .hits a,.hits p{display:block;padding:11px 16px;text-decoration:none;font-size:14px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line)}
+  .hits li:first-child a,.hits li:first-child p{border-top:0}
+  .hits b{color:var(--ink);font-size:15px;margin-right:8px}
+  .hits small{font-size:12px;color:var(--muted)}
+  .hits a:hover,.hits a.act{background:var(--yellow);color:var(--ink)}
+  .hits a:hover small,.hits a.act small{color:var(--ink)}
+
+  .map-body{padding:16px 18px 14px}
+  .map-row{display:grid;grid-template-columns:172px minmax(0,1fr);gap:12px;align-items:start;padding:6px 0}
+  .map-name{color:rgba(251,250,247,.82);text-decoration:none;font-size:13px;line-height:20px}
+  .map-name b{font-family:var(--mono);color:var(--yellow);margin-right:9px;font-weight:700}
+  .map-name:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .cells{display:flex;flex-wrap:wrap;gap:4px}
+  .cell{width:16px;height:20px;border-radius:3px;background:rgba(251,250,247,.17);transition:background .15s}
+  .cell-l{width:30px;background:rgba(251,250,247,.17);box-shadow:inset 0 0 0 1.5px rgba(251,250,247,.62)}
+  .cell:hover,.cell:focus-visible{background:var(--cream)}
+  .cell.on{background:var(--yellow);box-shadow:none}
+  .cell.on:hover{background:#ffe3a1}
+  .map-foot{border-top:1px solid var(--cream-line);padding:12px 18px 14px;font-size:13px;color:rgba(251,250,247,.78);line-height:1.6;min-height:66px}
+  .map-foot b{color:var(--yellow);font-weight:700}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:rgba(251,250,247,.78);padding:0 18px 16px}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend .cell{height:14px;width:12px}.legend .cell-l{width:22px}
+  @media (max-width:520px){.map-row{grid-template-columns:1fr;gap:4px;padding:8px 0}.cell{width:21px;height:24px}.cell-l{width:38px}}
+
+  /* ---------- 起步路线 ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .tabs button{font:inherit;font-size:15px;font-weight:700;padding:10px 20px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .tabs button:hover{background:rgba(23,21,31,.08)}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+  .roles [role=tabpanel]>p{margin-bottom:16px;font-size:16px}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+  .steps li{counter-increment:s}
+  .steps a{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:var(--paper);padding:15px 16px;text-decoration:none;border-radius:8px;height:100%}
+  .steps a:hover{box-shadow:0 0 0 2px var(--ink)}
+  .steps i{grid-row:span 2;font-style:normal;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono)}
+  .steps i::before{content:counter(s)}
+  .steps a.on i{background:var(--ink);color:var(--yellow)}
+  .steps a.on i::before{content:"✓"}
+  .steps span{font-weight:700;font-size:15px;line-height:1.4}
+  .steps em{font-style:normal;font-size:12px;color:var(--muted)}
+
+  /* ---------- 十站 ---------- */
+  .stage{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;margin-bottom:14px}
+  .stage summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 168px 26px;gap:18px;align-items:center;padding:20px 24px}
+  .stage summary::-webkit-details-marker{display:none}
+  .st-no{font:700 22px var(--mono);color:var(--sc)}
+  .st-t strong{display:block;font-size:19px;line-height:1.4}
+  .st-t em{font-style:normal;font-size:14px;color:var(--muted);line-height:1.6;display:block}
+  .st-c{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .bar{display:block;height:6px;background:rgba(23,21,31,.12);border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--sc,var(--ink));transition:width .3s}
+  .stage .plus{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;transition:transform .2s}
+  .stage[open] .plus{background:var(--ink);color:var(--yellow);transform:rotate(45deg)}
+  .st-body{padding:6px 24px 28px;border-top:1px solid var(--line)}
+  .st-can{margin:20px 0 4px}
+  .st-can h4,.st-h{font-size:15px;font-weight:800}
+  .st-can ul{padding-left:1.2em;margin:8px 0;font-size:15px}
+  .st-can p{font-size:13.5px;color:var(--muted)}
+  .st-h{margin:28px 0 14px;display:flex;gap:10px;align-items:baseline}
+  .st-h span{font-size:13px;font-weight:500;color:var(--muted)}
+  .stage .path-card{box-shadow:none}
+  .stage .path-card:hover{transform:none;box-shadow:0 0 0 2px var(--pc)}
+  .path-card.on .p-act::before{content:"✓ "}
+  .k-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  .k-list a{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px;line-height:1.65;color:var(--muted);height:100%}
+  .k-list i{width:16px;height:16px;border:1.5px solid rgba(23,21,31,.5);border-radius:4px;margin-top:4px;font:700 11px/13px var(--mono);text-align:center}
+  .k-list a.on i{background:var(--sc,var(--ink));border-color:var(--sc,var(--ink));color:#fff}
+  .k-list a.on i::before{content:"✓"}
+  .k-list b{display:block;color:var(--ink);font-size:15px}
+  .k-list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .st-quiz{margin-top:26px}
+  @media (max-width:760px){
+    .k-list{grid-template-columns:1fr}
+    .stage summary{grid-template-columns:34px minmax(0,1fr) 26px;gap:12px;padding:18px 16px}
+    .st-p{grid-column:2;grid-row:2}.stage .plus{grid-column:3;grid-row:1}
+    .st-body{padding:4px 16px 24px}
+  }
+  .linkbtn{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:inherit}
+
+  @media (max-width:1319px){.wrap{max-width:820px}}
+  .wrap{padding-top:52px;padding-bottom:96px}
+  .wrap h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+  .wrap>p{color:var(--muted);margin-bottom:28px}
+  .qs{list-style:none}
+  .qs a{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:center;padding:18px 4px;border-top:1px solid var(--line);text-decoration:none}
+  .qs a:hover{background:var(--yellow)}
+  .qs b{font:700 20px var(--mono);color:var(--sc)}.qs a:hover b{color:var(--ink)}
+  .qs strong{display:block;font-size:17px}.qs span{font-size:14px;color:var(--muted)}
+  fieldset{border:0;margin:0 0 44px;min-width:0}
+  legend{font-size:19px;font-weight:700;line-height:1.6;margin-bottom:14px;padding:0}
+  .opt{display:flex;gap:12px;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.65;padding:13px 16px;margin-bottom:9px;background:var(--paper);border:1.5px solid rgba(23,21,31,.4);color:var(--ink);cursor:pointer}
+  .opt:hover:not([disabled]){border-color:var(--ink);background:rgba(255,209,102,.25)}
+  .opt[disabled]{cursor:default}
+  .opt.ok{border-color:#2B8A3E;background:#E6F4E9}.opt.no{border-color:#C92A2F;background:#FCEBEB}
+  .opt em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+  .why{padding:14px 18px;background:rgba(23,21,31,.06);font-size:15.5px}
+  .why a{font-weight:700;margin-right:14px;text-underline-offset:4px}
+  .res{background:var(--ink);color:var(--cream);padding:28px 30px}.res h2{font-size:28px;margin-bottom:8px}.res p{color:var(--cream-muted);margin-bottom:20px}
+  .res div{display:flex;flex-wrap:wrap;gap:12px}.res .btn{border-color:var(--cream);color:var(--cream)}.res .btn-primary{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+/*@ICONCSS*/
+  .qs a{grid-template-columns:28px 46px minmax(0,1fr) auto}
+  @media (max-width:520px){.qs a{grid-template-columns:24px 40px minmax(0,1fr) auto;gap:12px}.qs b{font-size:16px}.qs .st-ic{width:40px;height:40px;font-size:21px}}
+/*@WIDE*/
+</style>
+</head>
+<body id="top">
+<!--SPRITE-->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">&gt;_</span>AI 大模型知识地图</a>
+    <ul class="nav-links">
+      <li class="hide-sm"><a href="index.html#path">学习路线</a></li>
+      <li><a href="知识卡片.html">知识卡片</a></li>
+      <li><a href="自测.html">自测</a></li>
+      <li class="hide-sm"><a href="index.html#glossary">术语速查</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container wrap" id="main"><noscript><p>自测需要开启 JavaScript。</p></noscript></main>
+<script>
+/*@CORE*/
+var ST = /*@STAGES*/;
+var Q = /*@QUIZ*/;
+var N = /*@NAMES*/;
+var main = document.getElementById('main'), TITLE = document.title;
+function h(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function home(){
+  document.title = TITLE;
+  main.innerHTML = '<h1>自测</h1><p>每站几道题，选完立刻看解释。答错了，就顺着链接回去补一下。</p><ul class="qs">' + ST.map(function(s, i){
+    var b = AKM.quiz(i);
+    return '<li><a href="#s' + (i + 1) + '" style="--sc:' + s[1] + '"><b>' + (i < 9 ? '0' : '') + (i + 1) + '</b><i class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-' + s[3] + '"/></svg></i><div><strong>' + h(s[0]) + '</strong><span>' + h(s[2]) + '</span></div><span>' + (b === undefined ? Q[i].length + ' 题' : '最好成绩 ' + b + ' / ' + Q[i].length) + '</span></a></li>';
+  }).join('') + '</ul>';
+}
+function mix(n){ var a = [], i, j, t; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--){ j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function run(i){
+  var left = Q[i].length, right = 0;
+  document.title = '第 ' + (i + 1) + ' 站自测 | AI 大模型知识地图';
+  main.innerHTML = '<p style="margin-bottom:10px"><a href="#" style="color:var(--ink)">← 全部自测</a></p><h1>' + h(ST[i][0]) + '</h1><p>第 ' + (i + 1) + ' 站，共 ' + left + ' 题。</p>'
+    + Q[i].map(function(q, k){ return '<fieldset data-k="' + k + '"><legend>' + (k + 1) + '. ' + h(q.q) + '</legend>' + mix(q.o.length).map(function(o){ return '<button type="button" class="opt" data-o="' + o + '">' + h(q.o[o]) + '</button>'; }).join('') + '<div role="status"></div></fieldset>'; }).join('') + '<div id="res" role="status"></div>';
+  main.querySelectorAll('fieldset').forEach(function(f){
+    var q = Q[i][+f.dataset.k];
+    f.addEventListener('click', function(e){
+      var b = e.target.closest('.opt'); if (!b || b.disabled) return;
+      var good = +b.dataset.o === q.a; if (good) right++; left--;
+      f.querySelectorAll('.opt').forEach(function(x){
+        x.disabled = true;
+        if (+x.dataset.o === q.a){ x.classList.add('ok'); x.insertAdjacentHTML('beforeend', '<em>✓ 正确答案</em>'); }
+        else if (x === b){ x.classList.add('no'); x.insertAdjacentHTML('beforeend', '<em>✗ 你的选择</em>'); }
+      });
+      f.querySelector('[role=status]').innerHTML = '<div class="why"><strong>' + (good ? '答对了。' : '答错了。') + '</strong>' + h(q.why) + '<br>' + (good ? '延伸阅读：' : '回去看看：') + q.ref.map(function(r){ return '<a href="' + h(N[r][1]) + '">' + h(N[r][0]) + '</a>'; }).join('') + '</div>';
+      if (!left) finish(i, right);
+    });
+  });
+}
+function finish(i, r){
+  var n = Q[i].length; AKM.setQuiz(i, r);
+  document.getElementById('res').innerHTML = '<div class="res" style="display:block"><h2>答对 ' + r + ' / ' + n + ' 题</h2><p>' + (r === n ? '这一站的要点你都掌握了。' : '先看看答错的题指向的内容，再来一次。') + '</p><div>'
+    + (r < n ? '<button class="btn btn-primary" id="again" type="button">再做一次</button>' : '')
+    + (i + 1 < ST.length ? '<a class="btn ' + (r === n ? 'btn-primary' : 'btn-ghost') + '" href="index.html#s' + (i + 2) + '">去第 ' + (i + 2) + ' 站：' + h(ST[i + 1][0]) + '</a>' : '<a class="btn btn-primary" href="index.html">回到知识地图</a>') + '</div></div>';
+  var a = document.getElementById('again'); if (a) a.onclick = function(){ run(i); window.scrollTo(0, 0); };
+}
+function route(){ var m = /^#s(\d+)$/.exec(location.hash), i = m ? m[1] - 1 : -1; if (Q[i]) run(i); else home(); window.scrollTo(0, 0); }
+window.addEventListener('hashchange', route); route();
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FBFAF7">
+<title>AI 大模型知识地图 | 10 站路线，从零开始系统学 AI</title>
+<meta name="description" content="面向初学者的中文 AI 学习网站：@@NS@@ 站学习路线、@@NL@@ 节专题课、@@NC@@ 张知识卡片、@@NQ@@ 道自测题和术语速查。免费、无需注册，学习进度保存在本机。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317151F'/%3E%3Ctext x='16' y='22' font-size='15' font-family='monospace' fill='%23FFD166' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<!-- 本文件由 tools/build.py 生成，请改 tools/templates/ 或 data/，不要直接改这里 -->
+<style>
+/*@CSS*/
+  /* ---------- 进度 / 地图 ---------- */
+  .hero{padding:60px 0 76px}
+  .hero-grid{grid-template-columns:1fr 1fr;align-items:start}
+  @media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+  /* 主标题始终一行：整行约 8.1 个字宽，字号按左栏宽度取 */
+  .h1-box{container-type:inline-size;margin-bottom:22px}
+  .hero .h1-box h1{margin-bottom:0}
+  @supports (font-size:1cqi){.hero .h1-box h1{font-size:min(11.8cqi,104px);white-space:nowrap}}
+  /* 两栏时左栏相对地图垂直居中，间距放宽 */
+  @media (min-width:981px){
+    .hero-grid>:first-child{align-self:center}
+    .h1-box{margin-bottom:34px}
+    .hero .lead{margin-bottom:30px}
+    .hero .search{margin-bottom:28px}
+    .hero .hero-actions{margin-bottom:36px}
+  }
+  @media (min-width:981px) and (max-width:1199px){.hero-grid>:first-child{align-self:start;padding-top:56px}}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .search{position:relative;margin-bottom:22px;max-width:34em}
+  .search input{
+    width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--line-strong);
+    background:var(--paper);color:var(--ink);border-radius:0;
+  }
+  .search input::placeholder{color:rgba(23,21,31,.6)}
+  .hits{
+    position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--paper);border:1.5px solid var(--line-strong);border-top:0;
+    list-style:none;max-height:min(420px,60vh);overflow:auto;box-shadow:var(--shadow-card);
+  }
+  .hits a,.hits p{display:block;padding:11px 16px;text-decoration:none;font-size:14px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line)}
+  .hits li:first-child a,.hits li:first-child p{border-top:0}
+  .hits b{color:var(--ink);font-size:15px;margin-right:8px}
+  .hits small{font-size:12px;color:var(--muted)}
+  .hits a:hover,.hits a.act{background:var(--yellow);color:var(--ink)}
+  .hits a:hover small,.hits a.act small{color:var(--ink)}
+
+  .map-body{padding:16px 18px 14px}
+  .map-row{display:grid;grid-template-columns:172px minmax(0,1fr);gap:12px;align-items:start;padding:6px 0}
+  .map-name{color:rgba(251,250,247,.82);text-decoration:none;font-size:13px;line-height:20px}
+  .map-name b{font-family:var(--mono);color:var(--yellow);margin-right:9px;font-weight:700}
+  .map-name:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .cells{display:flex;flex-wrap:wrap;gap:4px}
+  .cell{width:16px;height:20px;border-radius:3px;background:rgba(251,250,247,.17);transition:background .15s}
+  .cell-l{width:30px;background:rgba(251,250,247,.17);box-shadow:inset 0 0 0 1.5px rgba(251,250,247,.62)}
+  .cell:hover,.cell:focus-visible{background:var(--cream)}
+  .cell.on{background:var(--yellow);box-shadow:none}
+  .cell.on:hover{background:#ffe3a1}
+  .map-foot{border-top:1px solid var(--cream-line);padding:12px 18px 14px;font-size:13px;color:rgba(251,250,247,.78);line-height:1.6;min-height:66px}
+  .map-foot b{color:var(--yellow);font-weight:700}
+  /* 两栏时说明区高度固定，鼠标划过格子时左栏不会跟着跳 */
+  @media (min-width:981px){.map-foot{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;height:90px;padding-bottom:0;border-bottom:14px solid transparent}}
+  @media (min-width:1440px){.map-foot{-webkit-line-clamp:2;height:70px}}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:rgba(251,250,247,.78);padding:0 18px 16px}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .legend .cell{height:14px;width:12px}.legend .cell-l{width:22px}
+  @media (max-width:520px){.map-row{grid-template-columns:1fr;gap:4px;padding:8px 0}.cell{width:21px;height:24px}.cell-l{width:38px}}
+
+  /* ---------- 起步路线 ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .tabs button{font:inherit;font-size:15px;font-weight:700;padding:10px 20px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .tabs button:hover{background:rgba(23,21,31,.08)}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+  .roles [role=tabpanel]>p{margin-bottom:16px;font-size:16px}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+  .steps li{counter-increment:s}
+  .steps a{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:var(--paper);padding:15px 16px;text-decoration:none;border-radius:8px;height:100%}
+  .steps a:hover{box-shadow:0 0 0 2px var(--ink)}
+  .steps i{grid-row:span 2;font-style:normal;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 13px var(--mono)}
+  .steps i::before{content:counter(s)}
+  .steps a.on i{background:var(--ink);color:var(--yellow)}
+  .steps a.on i::before{content:"✓"}
+  .steps span{font-weight:700;font-size:15px;line-height:1.4}
+  .steps em{font-style:normal;font-size:12px;color:var(--muted)}
+
+  /* ---------- 十站 ---------- */
+  .stage{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;margin-bottom:14px}
+  .stage summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 168px 26px;gap:18px;align-items:center;padding:20px 24px}
+  .stage summary::-webkit-details-marker{display:none}
+  .st-no{font:700 22px var(--mono);color:var(--sc)}
+  .st-t strong{display:block;font-size:19px;line-height:1.4}
+  .st-t em{font-style:normal;font-size:14px;color:var(--muted);line-height:1.6;display:block}
+  .st-c{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .bar{display:block;height:6px;background:rgba(23,21,31,.12);border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--sc,var(--ink));transition:width .3s}
+  .stage .plus{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;transition:transform .2s}
+  .stage[open] .plus{background:var(--ink);color:var(--yellow);transform:rotate(45deg)}
+  .st-body{padding:6px 24px 28px;border-top:1px solid var(--line)}
+  .st-can{margin:20px 0 4px}
+  .st-can h4,.st-h{font-size:15px;font-weight:800}
+  .st-can ul{padding-left:1.2em;margin:8px 0;font-size:15px}
+  .st-can p{font-size:13.5px;color:var(--muted)}
+  .st-h{margin:28px 0 14px;display:flex;gap:10px;align-items:baseline}
+  .st-h span{font-size:13px;font-weight:500;color:var(--muted)}
+  .stage .path-card{box-shadow:none}
+  .stage .path-card:hover{transform:none;box-shadow:0 0 0 2px var(--pc)}
+  .path-card.on .p-act::before{content:"✓ "}
+  .k-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  .k-list a{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px;line-height:1.65;color:var(--muted);height:100%}
+  .k-list i{width:16px;height:16px;border:1.5px solid rgba(23,21,31,.5);border-radius:4px;margin-top:4px;font:700 11px/13px var(--mono);text-align:center}
+  .k-list a.on i{background:var(--sc,var(--ink));border-color:var(--sc,var(--ink));color:#fff}
+  .k-list a.on i::before{content:"✓"}
+  .k-list b{display:block;color:var(--ink);font-size:15px}
+  .k-list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .st-quiz{margin-top:26px}
+  @media (max-width:760px){
+    .k-list{grid-template-columns:1fr}
+    .stage summary{grid-template-columns:34px minmax(0,1fr) 26px;gap:12px;padding:18px 16px}
+    .st-p{grid-column:2;grid-row:2}.stage .plus{grid-column:3;grid-row:1}
+    .st-body{padding:4px 16px 24px}
+  }
+  .linkbtn{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:inherit}
+/*@ICONCSS*/
+  /* 方格图每站一行：格子宽度按最长那一站的格数平分，全图统一大小；手机上格子要留够手指点的大小，仍然换行 */
+  .map-row{grid-template-columns:182px minmax(0,1fr)}
+  @media (min-width:1200px){.hero-grid:has(.map-body){grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}}
+  @media (max-width:767px),(min-width:981px) and (max-width:1199px){.map-row{grid-template-columns:minmax(0,1fr);gap:4px}}
+  @supports (width:1cqi){@media (min-width:521px){
+    .cells{container-type:inline-size;flex-wrap:nowrap;--g:3px;gap:var(--g)}
+    .map-row .cell{--w:min(var(--max,20px),(100cqi - (var(--n) - 1)*var(--g))/var(--n));width:var(--w);flex:none}
+    .map-row .cell-l{width:calc(var(--w)*1.85)}
+  }
+  @media (min-width:1600px){.cells{--g:4px}}}
+/*@WIDE*/
+</style>
+</head>
+<body id="top">
+<!--SPRITE-->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">&gt;_</span>AI 大模型知识地图</a>
+    <ul class="nav-links">
+      <li class="hide-sm"><a href="index.html#path">学习路线</a></li>
+      <li><a href="知识卡片.html">知识卡片</a></li>
+      <li><a href="自测.html">自测</a></li>
+      <li class="hide-sm"><a href="index.html#glossary">术语速查</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="h1-box"><h1>AI 大模型知识地图</h1></div>
+      <p class="lead">从“大模型是什么”开始，沿着 @@NS@@ 站路线，一步步学到能把 AI 用进工作。每一站都有专题课、知识卡片和自测。</p>
+      <div class="search">
+        <label for="q" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">搜索课程、卡片和术语</label>
+        <input id="q" type="search" placeholder="搜一个词，比如 token、RAG、幻觉" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <ul class="hits" id="hits" role="listbox" hidden></ul>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="go" href="lessons/什么是大模型.html">从第 1 课开始 →</a>
+        <a class="btn btn-ghost" href="#start">按身份选起点</a>
+      </div>
+      <p class="example" id="prog" style="margin-bottom:0">共 @@NL@@ 节专题课、@@NC@@ 张知识卡片。无需注册，学习进度只保存在你的浏览器里。</p>
+    </div>
+    <div class="terminal">
+      <div class="map-body" style="--n:@@MAPN@@"><!--@MAP--></div>
+      <div class="map-foot" id="mapfoot" aria-hidden="true">每一格是一个知识点，点开就能学。学过的会亮起来。</div>
+      <div class="legend" aria-hidden="true"><span><i class="cell cell-l"></i>专题课</span><span><i class="cell"></i>知识卡片</span><span><i class="cell on"></i>已学</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="section section-yellow" id="start" style="padding:76px 0">
+  <div class="container roles">
+    <div class="section-head" style="margin-bottom:30px">
+      <h2>先选一个起点</h2>
+      <p>每条路线 8 步，先建立基本认识。之后再沿 @@NS@@ 站路线补全。</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="按身份选择起步路线"><!--@ROLETABS--></div>
+    <!--@ROLEPANELS-->
+  </div>
+</section>
+
+<section class="section" id="path">
+  <div class="container">
+    <div class="section-head">
+      <h2>@@NS@@ 站学习路线</h2>
+      <p>前五站是主线，建议按顺序学。第六到第九站按需要选学，第十站给要做正式系统的人。</p>
+    </div>
+<!--@ROUTE-->
+  </div>
+</section>
+
+<!--@GLOSSARY-->
+
+<section class="section section-dark" id="about">
+  <div class="container">
+    <div class="section-head"><h2>关于本站</h2></div>
+    <div class="about-grid">
+      <div>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-file-search"/></svg>内容从哪来</h3>
+        <p>@@NL@@ 节专题课整理自官方文档、论文与权威媒体，并做过一轮事实核对。@@NC@@ 张知识卡片来自作者的每日学习笔记，2026 年 12 月做过一轮事实核对并更正了发现的问题，仍可能有遗漏，或随时间过时的说法，具体数字和产品现状请以官方信息为准。</p>
+      </div>
+      <div>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-footprints"/></svg>怎么学</h3>
+        <p>先读专题课建立框架，再用卡片补细节，最后做自测。答错的题会指向对应的课程或卡片。进度只存在当前浏览器，换设备或清理浏览器数据后不会保留。<br><button class="linkbtn" type="button" id="clear">清空我的学习进度</button></p>
+      </div>
+      <div>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>怎么维护</h3>
+        <p>所有页面都是单文件 HTML，没有外部依赖，下载后可离线阅读。源码在 <a href="https://github.com/shangtianqiang/ai-knowledge-map" target="_blank" rel="noopener">GitHub 仓库</a>，如果这个项目对你有用的话，欢迎 Star。本站是独立学习指南，与所提及的各家公司没有关联。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:0 0 36px">
+  <div class="container">
+    <div class="foot-bottom" style="color:var(--cream-muted)"><span>内容整理自公开资料与个人学习笔记</span><span>卡片更新至 @@UPDATED@@</span><!--@SOCIAL--></div>
+  </div>
+</footer>
+
+<script>
+/*@CORE*/
+var INDEX = /*@INDEX*/;
+var TERMS = /*@TERMS*/;
+var $ = function(s){ return document.querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var byId = {}; INDEX.forEach(function(x){ byId[x[0]] = x; });
+
+function render(){
+  $$('[data-id]').forEach(function(a){ a.classList.toggle('on', AKM.done(a.dataset.id)); });
+  var n = INDEX.filter(function(x){ return AKM.done(x[0]); }).length;
+  $$('.stage').forEach(function(s){
+    var c = s.querySelector('.st-c'), all = +c.dataset.total;
+    var d = $$('.map-row')[+s.dataset.stage].querySelectorAll('.cell.on').length;
+    if (!c.dataset.text) c.dataset.text = c.textContent;
+    c.textContent = d ? '已学 ' + d + ' / ' + all : c.dataset.text;
+    s.querySelector('.bar i').style.width = (d / all * 100) + '%';
+  });
+  var last = AKM.last(), i = INDEX.findIndex(function(x){ return x[0] === last; }), next = null;
+  if (i >= 0){
+    if (!AKM.done(last)) next = INDEX[i];
+    for (var k = 1; !next && k < INDEX.length; k++){ var y = INDEX[(i + k) % INDEX.length]; if (!AKM.done(y[0])) next = y; }
+  } else if (n){ next = INDEX.find(function(x){ return !AKM.done(x[0]); }); }
+  var go = $('#go');
+  if (next){ go.href = next[4]; go.textContent = '继续学：' + next[1] + (next[0][0] === 'L' ? '（专题课）' : '（卡片）') + ' →'; }
+  else { go.href = INDEX[0][4]; go.textContent = '从第 1 课开始 →'; }
+  if (!$('#prog').dataset.text) $('#prog').dataset.text = $('#prog').textContent;
+  $('#prog').textContent = n ? '已学 ' + n + ' / ' + INDEX.length + ' 个知识点。进度只保存在你的浏览器里。' : $('#prog').dataset.text;
+}
+document.addEventListener('akm', render); render();
+
+/* 地图悬停说明 */
+var mf = $('#mapfoot'), mfText = mf.textContent;
+function show(e){
+  var c = e.target.closest && e.target.closest('.map-row .cell'); if (!c) return;
+  var x = byId[c.dataset.id]; mf.textContent = '';
+  var b = document.createElement('b'); b.textContent = x[1] + '　'; mf.appendChild(b); mf.appendChild(document.createTextNode(x[3]));
+}
+$('.map-body').addEventListener('mouseover', show); $('.map-body').addEventListener('focusin', show);
+$('.map-body').addEventListener('mouseleave', function(){ mf.textContent = mfText; });
+
+/* 起步路线 */
+var tabs = $$('.tabs button');
+function pick(i){ tabs.forEach(function(t, k){ t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; $('#rp' + k).hidden = k !== i; }); }
+tabs.forEach(function(t, i){
+  t.onclick = function(){ pick(i); };
+  t.onkeydown = function(e){ var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d){ var k = (i + d + tabs.length) % tabs.length; pick(k); tabs[k].focus(); } };
+});
+
+/* 从地图或地址栏进入某一站时自动展开 */
+function openStage(){ var m = /^#s(\d+)$/.exec(location.hash), s = m && document.getElementById('s' + m[1]); if (s){ s.open = true; s.scrollIntoView(); } }
+window.addEventListener('hashchange', openStage); openStage();
+$$('.map-name').forEach(function(a){ a.addEventListener('click', function(){ if (a.hash === location.hash) setTimeout(openStage); }); });
+
+/* 术语分类 */
+var glTabs = $$('.gl-tabs button'), glPanels = $$('.gl-panel');
+function glPick(i){
+  glTabs.forEach(function(t, k){ t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; glPanels[k].classList.toggle('on', k === i); });
+  $$('.gl-row.hit').forEach(function(r){ r.classList.remove('hit'); });
+}
+glTabs.forEach(function(t, i){
+  t.onclick = function(){ glPick(i); };
+  t.onkeydown = function(e){
+    var d = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key]; if (!d) return;
+    e.preventDefault(); var k = (i + d + glTabs.length) % glTabs.length; glPick(k); glTabs[k].focus();
+  };
+});
+$('.gl').classList.add('js'); glPick(0);
+
+/* 搜索 */
+var q = $('#q'), hits = $('#hits'), act = -1;
+function search(){
+  var w = q.value.trim().toLowerCase(); hits.textContent = ''; act = -1;
+  hits.hidden = !w; q.setAttribute('aria-expanded', !!w); q.removeAttribute('aria-activedescendant'); if (!w) return;
+  var r = INDEX.map(function(x){
+    var n = x[1].toLowerCase(), en = x[2].toLowerCase(), s = 0;
+    if (n === w) s = 9; else if (n.indexOf(w) === 0) s = 7; else if (n.indexOf(w) > 0) s = 6; else if (en.indexOf(w) >= 0) s = 5; else if (x[3].toLowerCase().indexOf(w) >= 0) s = 2;
+    if (s && x[0][0] === 'L') s += .5;
+    return [s, x[1], x[3], x[4], x[0][0] === 'L' ? '专题课' : '卡片'];
+  }).concat(TERMS.map(function(t){ var n = t[0].toLowerCase(); return [n.indexOf(w) >= 0 ? 4 : 0, t[0], t[1], '#glossary', '术语']; }))
+    .filter(function(x){ return x[0]; }).sort(function(a, b){ return b[0] - a[0]; }).slice(0, 8);
+  r.push([0, '在全部卡片正文里搜“' + q.value.trim() + '”', '', '知识卡片.html#q=' + encodeURIComponent(q.value.trim()), '']);
+  r.forEach(function(x, i){
+    var li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('small');
+    a.href = x[3]; a.id = 'h' + i; a.setAttribute('role', 'option'); b.textContent = x[1]; s.textContent = x[4]; a.appendChild(b); a.appendChild(s);
+    if (x[2]){ a.appendChild(document.createElement('br')); a.appendChild(document.createTextNode(x[2])); }
+    if (x[4] === '术语') a.addEventListener('click', function(){ openTerm(x[1]); });
+    li.setAttribute('role', 'presentation'); li.appendChild(a); hits.appendChild(li);
+  });
+}
+function openTerm(t){ hits.hidden = true; $$('.gl-row').forEach(function(r){ if (r.firstElementChild.textContent === t){ glPick(glPanels.indexOf(r.closest('.gl-panel'))); r.classList.add('hit'); setTimeout(function(){ r.scrollIntoView({ block:'center' }); }); } }); }
+q.addEventListener('input', search); q.addEventListener('focus', function(){ if (q.value) search(); });
+q.addEventListener('keydown', function(e){
+  var as = $$('a', hits);
+  if (e.key === 'Escape'){ hits.hidden = true; return; }
+  if (e.key === 'Enter' && as.length && !hits.hidden){ e.preventDefault(); as[Math.max(act, 0)].click(); return; }
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && as.length){
+    e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length;
+    as.forEach(function(a, i){ a.classList.toggle('act', i === act); a.setAttribute('aria-selected', i === act); }); q.setAttribute('aria-activedescendant', 'h' + act); as[act].scrollIntoView({ block:'nearest' });
+  }
+});
+document.addEventListener('click', function(e){ if (!e.target.closest('.search')) hits.hidden = true; });
+$('#clear').onclick = function(){ if (confirm('确定清空全部学习进度和自测成绩吗？清空后不能恢复。')) AKM.clear(); };
+</script>
+</body>
+</html>

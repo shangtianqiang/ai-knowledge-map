@@ -1,0 +1,32 @@
+.akm-top{background:#17151F;color:rgba(251,250,247,.8);font-size:13px}.akm-top>div,.akm-end>div{max-width:1128px;margin:0 auto;padding:9px 24px}.akm-top>div{display:flex;flex-wrap:wrap;gap:4px 10px}.akm-top a{color:#FBFAF7;text-underline-offset:3px}.akm-top b{color:#FFD166}.akm-end{background:#FFD166;color:#17151F}.akm-end>div{padding-top:64px;padding-bottom:64px}.akm-end h2{margin-bottom:22px}.akm-end h3{margin:40px 0 14px}.akm-act{display:flex;flex-wrap:wrap;gap:12px}.akm-act a,.akm-act button{font:inherit;font-size:15px;font-weight:700;padding:12px 22px;border:1.5px solid #17151F;background:transparent;color:#17151F;text-decoration:none;cursor:pointer}.akm-act button{background:#17151F;color:#FBFAF7}.akm-act button[aria-pressed=true]{background:#FBFAF7;color:#17151F}.akm-act a:hover{background:#17151F;color:#FBFAF7}.akm-end ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}@media (max-width:1100px){.akm-end ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}.akm-end li a{display:grid;grid-template-columns:38px minmax(0,1fr);gap:13px;align-content:start;height:100%;background:#fff;color:#17151F;padding:16px 18px;border-radius:8px;text-decoration:none}.akm-end li a:hover{box-shadow:0 0 0 2px #17151F}.akm-end li b{display:block;font-size:15.5px;color:#17151F}.akm-end li a.on b::after{content:" ✓"}.akm-end li span{font-size:13.5px;line-height:1.65;color:rgba(23,21,31,.72);display:block}
+.akm-end li i{display:grid;place-items:center;width:38px;height:38px;margin-top:2px;border-radius:9px;font-size:20px;color:var(--sc);background:color-mix(in srgb,var(--sc) 11%,#fff)}.akm-end li a.on i{background:var(--sc);color:#fff}
+  .ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  /* 主标题尽量一行：--hw 是整行约几个字宽，由 build.py 算出 */
+  .hero h1 span{display:inline-block}
+  @supports (font-size:1cqi){
+    .hero-grid>:first-child{container-type:inline-size}
+    .hero .hero-grid h1{font-size:max(var(--hmin),min(clamp(54px,4vw,92px),calc(96cqi / var(--hw))))}
+  }
+  /* 条目图标 */
+  .card .akm-ic,.aud-card .akm-ic{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:10px;font-size:22px;color:var(--lc);background:color-mix(in srgb,var(--lc) 11%,#fff)}
+  .card .tag-row{align-items:center}.card .tag-row .akm-ic{margin-left:auto}
+  .aud-card{position:relative}.aud-card .akm-ic{position:absolute;top:20px;right:20px}.aud-card h3{padding-right:48px}
+  .pillar .p-no{display:flex;align-items:center;gap:12px}.pillar .akm-ic{display:grid;font-size:26px}.pillar .akm-ic .ic{stroke-width:1.75}
+  .part-btn>.ic,.skill-btn>.ic,.journey-btn>.ic,.task-btn>.ic{margin-left:auto;font-size:24px;stroke-width:1.75;color:var(--lc)}
+  /* 步骤区：右侧面板和左侧列表一样高，备注落在底部 */
+  @media (min-width:901px){
+    .parts-layout,.skills-layout,.journey-layout,.task-layout{align-items:stretch}
+    .parts-terminal,.skills-terminal,.journey-terminal,.task-terminal{position:static}
+    :is(.parts-terminal,.skills-terminal,.journey-terminal,.task-terminal) .terminal{height:100%;display:flex;flex-direction:column}
+    :is(.parts-terminal,.skills-terminal,.journey-terminal,.task-terminal) .terminal-body{flex:1;display:flex;flex-direction:column;padding:24px 28px 26px;font-size:15px;line-height:2}
+    :is(.parts-terminal,.skills-terminal,.journey-terminal,.task-terminal) .t-note{margin-top:auto;padding-top:14px;font-size:13.5px}
+  }
+  footer{padding:0 0 36px}
+  .foot-bottom{color:var(--cream-muted)}
+  .source-item>*{min-width:0}.source-item .s-t,.source-item .s-d{overflow-wrap:anywhere}.source-item .s-no,.source-item .s-arrow{flex:none}
+  /* 常见问题：标题在上，问题两张一排；总数为奇数时最后一张占满一行 */
+  @media (min-width:821px){
+    .faq-list{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(16px,1.4vw,28px);align-items:start}
+    .faq-item{margin-bottom:0}
+    .faq-item:last-child:nth-child(odd){grid-column:1/-1}
+  }
